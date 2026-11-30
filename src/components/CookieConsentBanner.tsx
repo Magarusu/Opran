@@ -46,11 +46,11 @@ export const CookieConsentBanner: React.FC<{ locale: Locale }> = ({ locale }) =>
     <div
       role="dialog"
       aria-label="GDPR Cookie Consent"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-[#001931]/95 backdrop-blur-md text-white border-t border-[#5584b1]/40 shadow-2xl"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-[#0A241F]/95 backdrop-blur-md text-white border-t border-[#2D7A68]/40 shadow-2xl"
     >
       <div className="container py-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start gap-3 max-w-3xl">
-          <ShieldCheck className="w-5 h-5 text-[#85c1e5] shrink-0 mt-0.5" />
+          <ShieldCheck className="w-5 h-5 text-[#8ED1C0] shrink-0 mt-0.5" />
           <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{t.message}</p>
         </div>
         <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto justify-end">
@@ -64,7 +64,7 @@ export const CookieConsentBanner: React.FC<{ locale: Locale }> = ({ locale }) =>
           <button
             type="button"
             onClick={() => handleChoice(true)}
-            className="px-4 py-1.5 text-xs font-semibold rounded bg-[#5584b1] hover:bg-[#46739f] text-white transition-colors"
+            className="px-4 py-1.5 text-xs font-semibold rounded bg-[#2D7A68] hover:bg-[#236152] text-white transition-colors"
           >
             {t.acceptAll}
           </button>

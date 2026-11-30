@@ -124,8 +124,8 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
     return (
       <div className="bg-white border border-slate-200 rounded-md p-8 shadow-sm text-center max-w-2xl mx-auto space-y-5">
         <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-        <h3 className="text-2xl font-semibold text-[#003261]">{c.successTitle}</h3>
-        <div className="bg-[#ebeff3] rounded p-4 text-sm text-slate-700 space-y-1 text-left">
+        <h3 className="text-2xl font-semibold text-[#113931]">{c.successTitle}</h3>
+        <div className="bg-[#EFF5F2] rounded p-4 text-sm text-slate-700 space-y-1 text-left">
           <p>
             <strong>{mode === 'video' ? c.modeVideo : c.modeClinic}</strong> — {service}
           </p>
@@ -135,8 +135,8 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
           {name && <p>{name}</p>}
         </div>
         {mode === 'video' && (
-          <div className="bg-[#003261] text-white rounded p-4 text-xs space-y-1">
-            <p className="text-[#85c1e5] font-semibold">{c.videoLinkNote}</p>
+          <div className="bg-[#113931] text-white rounded p-4 text-xs space-y-1">
+            <p className="text-[#8ED1C0] font-semibold">{c.videoLinkNote}</p>
             <p className="font-mono break-all">
               https://meet.opran.ro/room/demo-{date.replaceAll('-', '')}-{slot.replace(':', '')}
             </p>
@@ -146,7 +146,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="px-5 py-2.5 bg-[#003261] text-white text-sm font-semibold rounded-sm hover:bg-[#001931]"
+          className="px-5 py-2.5 bg-[#113931] text-white text-sm font-semibold rounded-sm hover:bg-[#0A241F]"
         >
           {c.resetBtn}
         </button>
@@ -159,12 +159,12 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
       onSubmit={handleSubmit}
       className="bg-white border border-slate-200 rounded-md shadow-sm overflow-hidden"
     >
-      <div className="bg-[#003261] text-white p-6 sm:p-8 space-y-2">
-        <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#5584b1]/40 text-[#85c1e5] px-2.5 py-1 rounded">
+      <div className="bg-[#113931] text-white p-6 sm:p-8 space-y-2">
+        <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#2D7A68]/40 text-[#8ED1C0] px-2.5 py-1 rounded">
           {c.badge}
         </span>
         <h2 className="text-2xl font-semibold flex items-center gap-2.5">
-          <Calendar className="w-6 h-6 text-[#85c1e5]" />
+          <Calendar className="w-6 h-6 text-[#8ED1C0]" />
           <span>{c.title}</span>
         </h2>
         <p className="text-sm text-slate-200 max-w-2xl">{c.subtitle}</p>
@@ -177,7 +177,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
               onClick={() => setMode('video')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-colors ${
                 mode === 'video'
-                  ? 'bg-white text-[#003261] border-white'
+                  ? 'bg-white text-[#113931] border-white'
                   : 'bg-transparent text-slate-200 border-white/30 hover:border-white'
               }`}
             >
@@ -189,7 +189,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
               onClick={() => setMode('clinic')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-colors ${
                 mode === 'clinic'
-                  ? 'bg-white text-[#003261] border-white'
+                  ? 'bg-white text-[#113931] border-white'
                   : 'bg-transparent text-slate-200 border-white/30 hover:border-white'
               }`}
             >
@@ -201,9 +201,9 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
           <div className="flex items-center gap-2 text-xs">
             <a
               href={CLINIC_CONTACT.phoneHref}
-              className="inline-flex items-center gap-1.5 bg-[#001931] px-3 py-2 rounded-sm text-white hover:bg-black/40"
+              className="inline-flex items-center gap-1.5 bg-[#0A241F] px-3 py-2 rounded-sm text-white hover:bg-black/40"
             >
-              <Phone className="w-3.5 h-3.5 text-[#85c1e5]" />
+              <Phone className="w-3.5 h-3.5 text-[#8ED1C0]" />
               <span>{CLINIC_CONTACT.phoneDisplay}</span>
             </a>
             <a
@@ -221,7 +221,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
 
       <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#003261]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#113931]">
             {c.stepService}
           </label>
           <select
@@ -238,7 +238,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#003261]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#113931]">
             {c.stepDoctor}
           </label>
           <select
@@ -255,7 +255,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#003261]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#113931]">
             {c.stepSlot}
           </label>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -273,8 +273,8 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
                   onClick={() => setSlot(s)}
                   className={`px-3 py-2 rounded text-xs font-semibold border ${
                     slot === s
-                      ? 'bg-[#003261] text-white border-[#003261]'
-                      : 'bg-white text-slate-700 border-slate-300 hover:border-[#003261]'
+                      ? 'bg-[#113931] text-white border-[#113931]'
+                      : 'bg-white text-slate-700 border-slate-300 hover:border-[#113931]'
                   }`}
                 >
                   {s}
@@ -285,7 +285,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         </div>
 
         <div className="space-y-3">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#003261]">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#113931]">
             {c.stepContact}
           </label>
           <input
@@ -326,13 +326,13 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
               className="mt-0.5"
             />
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#5584b1] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#2D7A68] shrink-0" />
               {c.gdprLabel}
             </span>
           </label>
           <button
             type="submit"
-            className="px-6 py-3 bg-[#003261] hover:bg-[#001931] text-white text-sm font-semibold rounded-sm transition-colors shrink-0"
+            className="px-6 py-3 bg-[#113931] hover:bg-[#0A241F] text-white text-sm font-semibold rounded-sm transition-colors shrink-0"
           >
             {c.submitBtn}
           </button>

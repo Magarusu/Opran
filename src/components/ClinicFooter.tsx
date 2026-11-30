@@ -13,7 +13,7 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
   const ft = FOOTER_LABELS[locale]
 
   return (
-    <footer className="bg-[#001931] text-slate-200 border-t border-[#5584b1]/30">
+    <footer className="bg-[#0A241F] text-slate-200 border-t border-[#2D7A68]/30">
       <div className="container py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Col 1: Brand & Philosophy */}
         <div className="space-y-4">
@@ -27,14 +27,14 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
               <p className="font-semibold text-white tracking-wide uppercase text-sm">
                 Clinica Stomatologică Opran
               </p>
-              <p className="text-xs text-[#85c1e5]">Fondată în 2000 • București</p>
+              <p className="text-xs text-[#8ED1C0]">Fondată în 2000 • București</p>
             </div>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">{ft.tagline}</p>
           <div className="pt-2">
             <Link
               href={localizedPath(locale, '/proiect-ue')}
-              className="inline-flex items-center gap-2 text-xs text-[#85c1e5] hover:text-white underline underline-offset-4"
+              className="inline-flex items-center gap-2 text-xs text-[#8ED1C0] hover:text-white underline underline-offset-4"
             >
               {ft.euProjectLink}
             </Link>
@@ -43,7 +43,7 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         {/* Col 2: Quick Links */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-[#85c1e5] mb-4">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-[#8ED1C0] mb-4">
             {ft.navigationTitle}
           </h3>
           <ul className="space-y-2.5 text-sm">
@@ -85,16 +85,16 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         {/* Col 3: Contact & Location */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-[#85c1e5] mb-4">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-[#8ED1C0] mb-4">
             {ft.contactTitle}
           </h3>
           <ul className="space-y-3 text-sm text-slate-300">
             <li className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-[#85c1e5] shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-[#8ED1C0] shrink-0 mt-0.5" />
               <span>Str. Știrbei Vodă nr. 94, et. 1, ap. 2, Sector 1, București (lângă Parcul Cișmigiu)</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-[#85c1e5] shrink-0" />
+              <Phone className="w-4 h-4 text-[#8ED1C0] shrink-0" />
               <a href={CLINIC_CONTACT.phoneHref} className="hover:text-white">
                 {CLINIC_CONTACT.phoneDisplay}
               </a>
@@ -111,7 +111,7 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
               </a>
             </li>
             <li className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-[#85c1e5] shrink-0" />
+              <Mail className="w-4 h-4 text-[#8ED1C0] shrink-0" />
               <a href={CLINIC_CONTACT.emailHref} className="hover:text-white break-all">
                 {CLINIC_CONTACT.email}
               </a>
@@ -121,14 +121,14 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         {/* Col 4: Schedule & Legal */}
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-[#85c1e5] mb-4">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-[#8ED1C0] mb-4">
             {ft.hoursTitle}
           </h3>
           <div className="flex items-start gap-2.5 text-sm text-slate-300 mb-5">
-            <Clock className="w-4 h-4 text-[#85c1e5] shrink-0 mt-0.5" />
+            <Clock className="w-4 h-4 text-[#8ED1C0] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p>{ft.weekdays}</p>
-              <p className="text-xs text-[#85c1e5]">{ft.reception}</p>
+              <p className="text-xs text-[#8ED1C0]">{ft.reception}</p>
               <p>{ft.weekend}</p>
             </div>
           </div>
@@ -141,7 +141,7 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
       </div>
 
       {/* Bottom Legal Bar (No agency/developer credit per MIV p. 23 & p. 39) */}
-      <div className="bg-[#001224] border-t border-white/10">
+      <div className="bg-[#061714] border-t border-white/10">
         <div className="container py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} CLINICA STOMATOLOGICA OPRAN S.R.L. {ft.rights}</p>
           <p className="text-slate-400">{ft.euNotice}</p>

@@ -46,7 +46,7 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
   const c = BANNER_COPY[locale]
 
   return (
-    <section className="py-12 bg-[#ebeff3]" aria-label={c.title}>
+    <section className="py-12 bg-[#EFF5F2]" aria-label={c.title}>
       <div className="container">
         <Link
           href={localizedPath(locale, '/proiect-ue')}
@@ -77,15 +77,15 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
           </div>
 
           {/* Center Visual Area */}
-          <div className="bg-gradient-to-r from-[#003261] via-[#0d457a] to-[#113931] text-white px-6 sm:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="bg-gradient-to-r from-[#113931] via-[#1A5246] to-[#113931] text-white px-6 sm:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#85c1e5] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#8ED1C0] font-semibold">
                 {c.eyebrow}
               </p>
               <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{c.title}</h3>
               <p className="text-sm text-slate-200 leading-relaxed">{c.subtitle}</p>
             </div>
-            <span className="inline-flex items-center gap-2 bg-white text-[#003261] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-sm group-hover:bg-[#85c1e5] group-hover:text-[#001931] transition-colors shrink-0">
+            <span className="inline-flex items-center gap-2 bg-white text-[#113931] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-sm group-hover:bg-[#8ED1C0] group-hover:text-[#0A241F] transition-colors shrink-0">
               <span>{c.cta}</span>
               <ArrowRight className="w-4 h-4" />
             </span>
@@ -103,7 +103,7 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
                 Clinica Stomatologică Opran
               </span>
             </div>
-            <span className="text-xs sm:text-sm font-semibold text-[#003261]">www.opran.ro</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#113931]">www.opran.ro</span>
           </div>
         </Link>
       </div>

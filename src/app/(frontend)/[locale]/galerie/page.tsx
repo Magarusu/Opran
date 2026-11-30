@@ -34,10 +34,10 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
     <div className="bg-white py-14 sm:py-20">
       <div className="container max-w-5xl space-y-10">
         <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5584b1]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2D7A68]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#003261]">{c.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#113931]">{c.title}</h1>
           <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
         </div>
 
@@ -55,7 +55,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
                 />
               </div>
               <div className="p-4">
-                <p className="text-sm font-medium text-[#003261]">{item.label[loc]}</p>
+                <p className="text-sm font-medium text-[#113931]">{item.label[loc]}</p>
               </div>
             </div>
           ))}
