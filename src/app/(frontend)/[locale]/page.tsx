@@ -187,14 +187,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div>
-      {/* 1. NYSI-Inspired Full-Width Hero with Real Clinic Slide & Angled Bottom Divider */}
+      {/* 1. NYSI-Inspired 3-Panel Lifestyle Smile Triptych Hero with Angled Bottom Divider */}
       <section className="relative bg-[#235446] text-white nysi-triangle-bottom pb-24 pt-16 sm:pt-24 overflow-hidden">
-        <img
-          src="/images/clinic/slides/slide-1.jpg"
-          alt="Clinica Stomatologică Opran"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#235446]/90 via-[#2E6B5A]/85 to-[#235446]/90" />
+        <div className="absolute inset-0 grid grid-cols-3">
+          <img
+            src="/images/clinic/hero/smile-1.jpg"
+            alt="Natural radiant smile"
+            className="w-full h-full object-cover object-top"
+          />
+          <img
+            src="/images/clinic/hero/smile-2.jpg"
+            alt="Confident natural smile"
+            className="w-full h-full object-cover object-top"
+          />
+          <img
+            src="/images/clinic/hero/smile-3.jpg"
+            alt="Healthy vibrant smile"
+            className="w-full h-full object-cover object-top"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#235446]/75 via-[#2E6B5A]/65 to-[#235446]/85" />
 
         <div className="container relative z-10 max-w-4xl text-center space-y-6">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
