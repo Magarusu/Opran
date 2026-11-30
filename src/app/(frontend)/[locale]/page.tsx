@@ -187,54 +187,56 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div>
-      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (No Gradient Overlay) */}
+      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (Top 75%+ completely clean) */}
       <section className="w-full bg-white overflow-hidden">
-        <div className="grid grid-cols-3 h-[260px] sm:h-[380px] lg:h-[480px]">
+        <div className="grid grid-cols-3 h-[360px] sm:h-[500px] lg:h-[620px]">
           <img
             src="/images/clinic/hero/smile-1.jpg"
             alt="Natural radiant smile"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-[center_20%]"
           />
           <img
             src="/images/clinic/hero/smile-2.jpg"
             alt="Confident natural smile"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-[center_20%]"
           />
           <img
             src="/images/clinic/hero/smile-3.jpg"
             alt="Healthy vibrant smile"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-[center_20%]"
           />
         </div>
       </section>
 
-      {/* 2. Hero Headline & CTA Band Below Banner (Warm Sage-Green Gradient + NYSI Angled Bottom) */}
-      <section className="bg-gradient-to-br from-[#235446] via-[#2E6B5A] to-[#235446] text-white nysi-triangle-bottom pt-12 sm:pt-16 pb-24">
-        <div className="container max-w-4xl text-center space-y-5">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
-            {c.heroEyebrow}
-          </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
-            {c.heroTitle}
-          </h1>
-          <p className="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
-            {c.heroSubtitle}
-          </p>
-          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link
-              href={localizedPath(loc, '/programari')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-lg"
-            >
-              <Video className="w-4 h-4" />
-              <span>{c.heroCtaPrimary}</span>
-            </Link>
-            <Link
-              href={localizedPath(loc, '/calculator-costuri')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>{c.heroCtaSecondary}</span>
-            </Link>
+      {/* 2. Hero Headline & CTA Band: straddles ~25% over bottom of images and continues below (50/50) */}
+      <section className="relative z-10 -mt-24 sm:-mt-32 lg:-mt-40 pb-6">
+        <div className="container max-w-5xl">
+          <div className="bg-gradient-to-br from-[#235446]/95 via-[#2E6B5A]/95 to-[#235446]/95 backdrop-blur-sm text-white rounded-sm shadow-2xl px-6 sm:px-12 py-10 sm:py-12 text-center space-y-5">
+            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
+              {c.heroEyebrow}
+            </p>
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
+              {c.heroTitle}
+            </h1>
+            <p className="text-sm sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
+              {c.heroSubtitle}
+            </p>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <Link
+                href={localizedPath(loc, '/programari')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-lg"
+              >
+                <Video className="w-4 h-4" />
+                <span>{c.heroCtaPrimary}</span>
+              </Link>
+              <Link
+                href={localizedPath(loc, '/calculator-costuri')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>{c.heroCtaSecondary}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
