@@ -1,7 +1,8 @@
 import React from 'react'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-import { MapPin, Phone, Mail, Train, Bus } from 'lucide-react'
+import { CLINIC_CONTACT, FOOTER_LABELS } from '@/data/clinic-content'
+import { MapPin, Phone, Mail, Train, Bus, MessageCircle, Clock } from 'lucide-react'
 
 const COPY: Record<
   Locale,
@@ -16,28 +17,28 @@ const COPY: Record<
   }
 > = {
   ro: {
-    eyebrow: 'CONTACT & ACCES',
+    eyebrow: 'CONTACT & PROGRAMĂRI TELEFONICE / WHATSAPP',
     title: 'Contactați Clinica Stomatologică Opran',
-    subtitle: 'Situată central, în apropierea Parcului Cișmigiu, cu acces facil din tot Bucureștiul.',
+    subtitle: 'Recepția răspunde solicitărilor în română și engleză de luni până joi, între 10:00 și 19:00.',
     addressTitle: 'Sediu & Date de Contact',
     transportTitle: 'Mijloace de transport',
     metro: 'Metrou: Stația Eroilor (M1, M3) sau Izvor',
     bus: 'Autobuze: Stația Cișmigiu (122, 126, 137, 138, 168, 178, 226, 268, 368)',
   },
   en: {
-    eyebrow: 'CONTACT & DIRECTIONS',
+    eyebrow: 'CONTACT & PHONE / WHATSAPP APPOINTMENTS',
     title: 'Contact Opran Dental Clinic',
-    subtitle: 'Centrally located near Cișmigiu Park in Bucharest, 25 minutes from Henri Coandă Airport.',
-    addressTitle: 'Clinic Address & Phone',
+    subtitle: 'Reception answers inquiries in Romanian and English, Monday to Thursday, 10:00 – 19:00.',
+    addressTitle: 'Clinic Address & Direct Booking',
     transportTitle: 'Public Transit',
     metro: 'Metro: Eroilor Station (M1, M3) or Izvor',
     bus: 'Bus: Cișmigiu Stop (122, 126, 137, 138, 168, 178, 226, 268, 368)',
   },
   fr: {
-    eyebrow: 'CONTACT & ACCÈS',
+    eyebrow: 'CONTACT & RENDEZ-VOUS TÉLÉPHONE / WHATSAPP',
     title: 'Contacter la Clinique Dentaire Opran',
-    subtitle: 'Située au centre de Bucarest, près du Parc Cișmigiu, à 25 minutes de l’aéroport.',
-    addressTitle: 'Adresse & Téléphone',
+    subtitle: 'La réception répond en roumain et en anglais du lundi au jeudi, de 10h00 à 19h00.',
+    addressTitle: 'Adresse & Contact Direct',
     transportTitle: 'Transports en commun',
     metro: 'Métro : Station Eroilor (M1, M3) ou Izvor',
     bus: 'Bus : Arrêt Cișmigiu (122, 126, 137, 138, 168, 178, 226, 268, 368)',
@@ -47,7 +48,9 @@ const COPY: Record<
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isValidLocale(locale)) notFound()
-  const c = COPY[locale as Locale]
+  const loc = locale as Locale
+  const c = COPY[loc]
+  const ft = FOOTER_LABELS[loc]
 
   return (
     <div className="bg-white py-14 sm:py-20">
@@ -66,19 +69,37 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <ul className="space-y-3 text-sm text-slate-700">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#5584b1] shrink-0 mt-0.5" />
-                <span>Str. Știrbei Vodă nr. 94, et. 1, ap. 2, Sector 1, 010118 București</span>
+                <span>{CLINIC_CONTACT.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#5584b1] shrink-0" />
-                <a href="tel:+40213134082" className="font-semibold text-[#003261]">
-                  +40 21 313 40 82
+                <a href={CLINIC_CONTACT.phoneHref} className="font-semibold text-[#003261]">
+                  {CLINIC_CONTACT.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                <a
+                  href={CLINIC_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-emerald-700 hover:underline"
+                >
+                  WhatsApp: {CLINIC_CONTACT.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#5584b1] shrink-0" />
-                <a href="mailto:clinicastomatologicaopran@gmail.com" className="text-[#003261]">
-                  clinicastomatologicaopran@gmail.com
+                <a href={CLINIC_CONTACT.emailHref} className="text-[#003261]">
+                  {CLINIC_CONTACT.email}
                 </a>
+              </li>
+              <li className="flex items-start gap-2.5 pt-2">
+                <Clock className="w-4 h-4 text-[#5584b1] shrink-0 mt-0.5" />
+                <div className="text-xs space-y-1 text-slate-600">
+                  <p>{ft.weekdays}</p>
+                  <p>{ft.reception}</p>
+                </div>
               </li>
             </ul>
 

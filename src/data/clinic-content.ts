@@ -1,5 +1,16 @@
 import type { Locale } from '@/lib/i18n'
 
+export const CLINIC_CONTACT = {
+  phoneDisplay: '+40 721 842 904',
+  phoneHref: 'tel:+40721842904',
+  whatsappHref: 'https://wa.me/40721842904',
+  email: 'florina@opran.ro',
+  emailHref: 'mailto:florina@opran.ro',
+  address: 'Str. Știrbei Vodă nr. 94, et. 1, ap. 2, Sector 1, 010118 București',
+  foundedYear: '2000',
+  suitesCount: 3,
+}
+
 export const NAV_LABELS: Record<
   Locale,
   {
@@ -36,7 +47,7 @@ export const NAV_LABELS: Record<
     about: 'About Us',
     services: 'Procedures',
     team: 'The Doctors',
-    gallery: 'Smile Gallery',
+    gallery: 'Gallery',
     tariffs: 'Fees',
     international: 'Dental Tourism',
     blog: 'Blog',
@@ -70,6 +81,7 @@ export const FOOTER_LABELS: Record<
     contactTitle: string
     hoursTitle: string
     weekdays: string
+    reception: string
     weekend: string
     rights: string
     euNotice: string
@@ -77,37 +89,40 @@ export const FOOTER_LABELS: Record<
 > = {
   ro: {
     tagline:
-      'Tradiție stomatologică din 1991. Clinică, radiologie digitală și laborator propriu de tehnică dentară în centrul Bucureștiului.',
+      'Clinică stomatologică înființată în anul 2000. 3 cabinete funcționale, estetică dentară, implantologie, radiologie și laborator de tehnică dentară în centrul Bucureștiului.',
     euProjectLink: 'Proiect cofinanțat UE — MySMIS 339392 →',
     navigationTitle: 'Navigare',
-    contactTitle: 'Contact & Locație',
-    hoursTitle: 'Program Clinică',
-    weekdays: 'Luni – Vineri: 09:00 – 20:00 (de confirmat)',
-    weekend: 'Sâmbătă – Duminică: Închis (de confirmat)',
+    contactTitle: 'Contact & Programări',
+    hoursTitle: 'Program Clinică & Recepție',
+    weekdays: 'Clinică: Luni – Vineri, 09:00 – 20:00',
+    reception: 'Recepție (RO / EN): Luni – Joi, 10:00 – 19:00',
+    weekend: 'Sâmbătă – Duminică: Închis',
     rights: 'Toate drepturile rezervate.',
     euNotice: 'Proiect cofinanțat de Uniunea Europeană prin PR București-Ilfov 2021–2027.',
   },
   en: {
     tagline:
-      'Dental excellence since 1991. Clinical dentistry, digital radiology, and in-house dental laboratory in central Bucharest.',
+      'Dental clinic established in 2000. Three fully equipped treatment suites specializing in aesthetic dentistry and implantology in central Bucharest.',
     euProjectLink: 'EU Co-Funded Project — MySMIS 339392 →',
     navigationTitle: 'Navigation',
-    contactTitle: 'Contact & Location',
-    hoursTitle: 'Opening Hours',
-    weekdays: 'Monday – Friday: 09:00 – 20:00 (TBC)',
-    weekend: 'Saturday – Sunday: Closed (TBC)',
+    contactTitle: 'Contact & Appointments',
+    hoursTitle: 'Clinic & Reception Hours',
+    weekdays: 'Clinic: Monday – Friday, 09:00 – 20:00',
+    reception: 'Reception (RO / EN): Monday – Thursday, 10:00 – 19:00',
+    weekend: 'Saturday – Sunday: Closed',
     rights: 'All rights reserved.',
     euNotice: 'Project co-funded by the European Union via PR București-Ilfov 2021–2027.',
   },
   fr: {
     tagline:
-      'Tradition dentaire depuis 1991. Clinique, radiologie numérique et laboratoire de prothèse dentaire intégré au cœur de Bucarest.',
+      'Clinique dentaire fondée en 2000. Trois salles de soins dédiées à l’esthétique dentaire et à l’implantologie au cœur de Bucarest.',
     euProjectLink: 'Projet cofinancé par l’UE — MySMIS 339392 →',
     navigationTitle: 'Navigation',
-    contactTitle: 'Contact & Accès',
-    hoursTitle: 'Horaires',
-    weekdays: 'Lundi – Vendredi : 09h00 – 20h00 (à confirmer)',
-    weekend: 'Samedi – Dimanche : Fermé (à confirmer)',
+    contactTitle: 'Contact & Rendez-vous',
+    hoursTitle: 'Horaires Clinique & Réception',
+    weekdays: 'Clinique : Lundi – Vendredi, 09h00 – 20h00',
+    reception: 'Réception (RO / EN) : Lundi – Jeudi, 10h00 – 19h00',
+    weekend: 'Samedi – Dimanche : Fermé',
     rights: 'Tous droits réservés.',
     euNotice: 'Projet cofinancé par l’Union Européenne via PR București-Ilfov 2021–2027.',
   },
@@ -146,97 +161,104 @@ export interface ProcedureCard {
   title: string
   subtitle: string
   description: string
+  featured?: boolean
 }
 
 export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
   ro: [
     {
-      slug: 'implantologie',
-      title: 'Implantologie Dentară',
-      subtitle: 'Reabilitare funcțională și estetică',
+      slug: 'estetica-dentara',
+      title: 'Estetică Dentară & Fațete',
+      subtitle: 'Specialitate prioritară',
       description:
-        'Soluții moderne de înlocuire a dinților lipsă prin implanturi dentare și planificare digitală, adaptate fiecărui caz clinic în urma evaluării.',
+        'Fațete ceramice Emax, albire profesională în cabinet sau acasă și restaurări fizionomice personalizate pentru un zâmbet natural.',
+      featured: true,
     },
     {
-      slug: 'estetica-dentara',
-      title: 'Estetică & Fațete Dentare',
-      subtitle: 'Armonie naturală a zâmbetului',
+      slug: 'implantologie',
+      title: 'Implantologie Dentară',
+      subtitle: 'Specialitate prioritară',
       description:
-        'Fațete ceramice, albire profesională și restaurări fizionomice concepute personalizat pentru un aspect natural și echilibrat.',
+        'Implanturi dentare, sinus lift, adiție osoasă, PRGF și reabilitări complete de tip All-on-4 pe infrastructură Titan sau Cr-Co cu zirconiu.',
+      featured: true,
     },
     {
       slug: 'protetica-laborator',
-      title: 'Protetică & Laborator Propriu',
-      subtitle: 'Flux integrat 3-în-1',
+      title: 'Protetică Dentară',
+      subtitle: 'Zirconiu & Ceramică Emax',
       description:
-        'Coroane pe zirconiu și ceramică integrală realizate în colaborare directă cu laboratorul nostru propriu de tehnică dentară, optimizând timpul petrecut în clinică.',
+        'Coroane full zirconiu, ceramică Emax și lucrări protetice pe implanturi realizate cu precizie, optimizând timpul de tratament.',
     },
     {
-      slug: 'chirurgie-minim-invaziva',
-      title: 'Chirurgie & Endodonție',
-      subtitle: 'Precizie și confort clinic',
+      slug: 'ortodontie-parodontologie',
+      title: 'Ortodonție, Endo & Chirurgie',
+      subtitle: 'Echipă multidisciplinară',
       description:
-        'Intervenții chirurgicale, tratamente endodontice asistate și protocoale orientate spre reducerea disconfortului și a timpului de recuperare.',
+        'Echipă completă de medici specialiști în parodontologie, ortodonție (inclusiv alignere), endodonție la cald și chirurgie maxilo-facială.',
     },
   ],
   en: [
     {
-      slug: 'implantology',
-      title: 'Implant Dentistry',
-      subtitle: 'Durable functional restoration',
-      description:
-        'Modern dental implant solutions and digital treatment planning tailored to each patient following a thorough clinical evaluation.',
-    },
-    {
       slug: 'cosmetic-dentistry',
       title: 'Aesthetic Dentistry & Veneers',
-      subtitle: 'Natural, balanced smiles',
+      subtitle: 'Primary Focus',
       description:
-        'Custom porcelain veneers, professional whitening, and aesthetic composite restorations designed for natural harmony.',
+        'Emax porcelain veneers, in-office and take-home whitening, and bespoke aesthetic restorations designed for natural smile harmony.',
+      featured: true,
     },
     {
-      slug: 'prosthetics-inhouse-lab',
-      title: 'Prosthetics & In-House Lab',
-      subtitle: '3-in-1 integrated workflow',
+      slug: 'implantology',
+      title: 'Implant Dentistry & All-on-4',
+      subtitle: 'Primary Focus',
       description:
-        'Zirconia and all-ceramic crowns crafted seamlessly alongside our on-site dental laboratory to minimize treatment turnaround time.',
+        'Single dental implants, sinus lift, bone grafting, PRGF, and full-arch All-on-4 restorations on Titanium or Cr-Co with Zirconia.',
+      featured: true,
     },
     {
-      slug: 'minimally-invasive-surgery',
-      title: 'Minimally Invasive Surgery',
-      subtitle: 'Precision & patient comfort',
+      slug: 'prosthetics',
+      title: 'Prosthodontics & Crowns',
+      subtitle: 'Full Zirconia & Emax',
       description:
-        'Oral surgery, endodontic therapy, and periodontal care focused on clinical safety, clarity, and gentle recovery.',
+        'Full zirconia and Emax ceramic crowns, implant-supported prostheses, and rapid turnaround tailored for international patients.',
+    },
+    {
+      slug: 'multidisciplinary',
+      title: 'Ortho, Endo & Oral Surgery',
+      subtitle: 'Specialist Team',
+      description:
+        'Dedicated specialists in periodontics, orthodontics (fixed & clear aligners), warm-condensation endodontics, and oral surgery.',
     },
   ],
   fr: [
     {
-      slug: 'implantologie',
-      title: 'Implantologie Dentaire',
-      subtitle: 'Réhabilitation fonctionnelle durable',
-      description:
-        'Solutions implantaires modernes et planification clinique personnalisée après examen complet et imagerie numérique.',
-    },
-    {
       slug: 'esthetique-dentaire',
-      title: 'Esthétique & Facettes Céramiques',
-      subtitle: 'Harmonie naturelle du sourire',
+      title: 'Esthétique Dentaire & Facettes',
+      subtitle: 'Spécialité prioritaire',
       description:
-        'Facettes en céramique, éclaircissement professionnel et restaurations esthétiques sur mesure pour un rendu naturel.',
+        'Facettes en céramique Emax, éclaircissement professionnel et restaurations esthétiques sur mesure pour un sourire naturel.',
+      featured: true,
     },
     {
-      slug: 'prothese-laboratoire',
-      title: 'Prothèse & Laboratoire Intégré',
-      subtitle: 'Parcours clinique 3-en-1',
+      slug: 'implantologie',
+      title: 'Implantologie & All-on-4',
+      subtitle: 'Spécialité prioritaire',
       description:
-        'Couronnes en zircone et tout-céramique réalisées en lien direct avec notre laboratoire interne, réduisant les délais pour les patients voyageant à Bucarest.',
+        'Implants dentaires, sinus lift, greffes osseuses, PRGF et réhabilitations complètes All-on-4 sur Titane ou Cr-Co avec Zircone.',
+      featured: true,
     },
     {
-      slug: 'chirurgie-endodontie',
-      title: 'Chirurgie & Endodontie',
-      subtitle: 'Précision et sérénité',
+      slug: 'prothese',
+      title: 'Prothèse Dentaire',
+      subtitle: 'Zircone & Céramique Emax',
       description:
-        'Interventions chirurgicales, soins endodontiques et parodontologie selon des protocoles rigoureux d’hygiène et de confort.',
+        'Couronnes tout-zircone, céramique Emax et prothèses sur implants adaptées aux délais des patients internationaux.',
+    },
+    {
+      slug: 'equipe-specialisee',
+      title: 'Orthodontie, Endo & Chirurgie',
+      subtitle: 'Équipe pluridisciplinaire',
+      description:
+        'Spécialistes dédiés en parodontologie, orthodontie (multi-attaches et aligneurs), endodontie et chirurgie maxillo-faciale.',
     },
   ],
 }
@@ -244,188 +266,711 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
 export const ALL_SPECIALTIES: Record<Locale, { title: string; summary: string }[]> = {
   ro: [
     {
-      title: 'Estetică și cosmetică dentară',
-      summary: 'Fațete ceramice, albire profesională, reconstrucții estetice minim invazive.',
+      title: 'Estetică Dentară & Albire',
+      summary: 'Fațete ceramice Emax, albire profesională în cabinet (lampa Zoom) sau la domiciliu.',
     },
     {
-      title: 'Chirurgie și Implantologie',
-      summary: 'Implanturi dentare, extracții complexe, adiții osoase și chirurgie orală.',
+      title: 'Implantologie & Reabilitare All-on-4',
+      summary: 'Implanturi dentare, sinus lift, adiție osoasă, PRGF și lucrări fixe All-on-4.',
     },
     {
       title: 'Protetică Dentară',
-      summary: 'Coroane și punți pe zirconiu sau ceramică integrală cu laborator propriu.',
+      summary: 'Coroane full zirconiu, ceramică Emax și coroane pe implant.',
+    },
+    {
+      title: 'Parodontologie',
+      summary: 'Parodontometrie, chiuretaj subgingival în câmp închis/deschis și grefe gingivale.',
+    },
+    {
+      title: 'Ortodonție și Ortopedie Dento-Facială',
+      summary: 'Aparate fixe metalice/fizionomice și tratamente cu alignere transparente.',
     },
     {
       title: 'Endodonție',
-      summary: 'Tratamente și retratamente de canal realizate cu precizie clinică.',
+      summary: 'Tratamente endodontice cu condensare la cald (1–3 canale) și drenaj endodontic.',
     },
     {
-      title: 'Ortodonție',
-      summary: 'Corectarea anomaliilor dento-maxilare și a ocluziei pentru copii și adulți.',
+      title: 'Chirurgie Orală și Maxilo-Facială',
+      summary: 'Extracții simple/chirurgicale, molari de minte incluși și rezecții apicale.',
     },
     {
-      title: 'Parodontologie',
-      summary: 'Profilaxie, detartraj cu ultrasunete, tratamente parodontale și mentenanță.',
-    },
-    {
-      title: 'Profilaxie și Pedodonție',
-      summary: 'Controale periodice, sigilări, fluorizări și îngrijire blândă pentru copii.',
-    },
-    {
-      title: 'Radiologie Digitală & Tehnică Dentară',
-      summary: 'Imagistică digitală integrată și laborator propriu în aceeași locație.',
+      title: 'Profilaxie, Odontoterapie & Pedodonție',
+      summary: 'Igienizare completă (ultrasunete, airflow, fluorizare), obturații și îngrijire copii.',
     },
   ],
   en: [
     {
-      title: 'Cosmetic & Aesthetic Dentistry',
-      summary: 'Porcelain veneers, professional whitening, and minimally invasive smile design.',
+      title: 'Aesthetic Dentistry & Whitening',
+      summary: 'Emax porcelain veneers, professional in-office Zoom whitening, and take-home kits.',
     },
     {
-      title: 'Oral Surgery & Implantology',
-      summary: 'Dental implants, wisdom tooth extractions, bone grafting, and surgical care.',
+      title: 'Implantology & All-on-4',
+      summary: 'Dental implants, sinus lifts, bone augmentation, PRGF, and full-arch All-on-4.',
     },
     {
-      title: 'Prosthodontics & Crowns',
-      summary: 'Zirconia and all-ceramic crowns crafted with our on-site dental laboratory.',
-    },
-    {
-      title: 'Endodontics',
-      summary: 'Root canal therapy and retreatment performed with high clinical precision.',
-    },
-    {
-      title: 'Orthodontics',
-      summary: 'Alignment and bite correction for adolescents and adults.',
+      title: 'Prosthodontics',
+      summary: 'Full zirconia crowns, Emax ceramic restorations, and implant-supported crowns.',
     },
     {
       title: 'Periodontics',
-      summary: 'Ultrasonic scaling, periodontal therapy, and long-term gum maintenance.',
+      summary: 'Periodontal charting, closed/open subgingival curettage, and gum grafting.',
     },
     {
-      title: 'Prevention & Pediatric Care',
-      summary: 'Routine check-ups, sealants, and gentle care for younger patients.',
+      title: 'Orthodontics & Dentofacial Orthopedics',
+      summary: 'Fixed metal/aesthetic braces and clear aligner therapy.',
     },
     {
-      title: 'Digital Radiology & In-House Lab',
-      summary: 'On-site digital diagnostics and dental laboratory under one roof.',
+      title: 'Endodontics',
+      summary: 'Warm vertical condensation root canal therapy (1–3 canals).',
+    },
+    {
+      title: 'Oral & Maxillofacial Surgery',
+      summary: 'Simple/surgical extractions, impacted wisdom teeth, and apicoectomy.',
+    },
+    {
+      title: 'Prevention, Restorative & Pediatric Care',
+      summary: 'Ultrasonic scaling, Airflow, composite fillings, and gentle pediatric dentistry.',
     },
   ],
   fr: [
     {
-      title: 'Esthétique et Cosmétique Dentaire',
-      summary: 'Facettes en céramique, blanchiment professionnel et design du sourire.',
+      title: 'Esthétique Dentaire & Blanchiment',
+      summary: 'Facettes céramiques Emax et éclaircissement professionnel au fauteuil ou à domicile.',
     },
     {
-      title: 'Chirurgie Orale et Implantologie',
-      summary: 'Implants dentaires, extractions complexes et greffes osseuses.',
+      title: 'Implantologie & All-on-4',
+      summary: 'Implants dentaires, sinus lift, greffes osseuses, PRGF et prothèses complètes All-on-4.',
     },
     {
       title: 'Prothèse Dentaire',
-      summary: 'Couronnes zircone et tout-céramique en synergie avec notre laboratoire.',
-    },
-    {
-      title: 'Endodontie',
-      summary: 'Traitements et retraitements canalaires réalisés avec précision.',
-    },
-    {
-      title: 'Orthodontie',
-      summary: 'Correction de l’alignement dentaire et de l’occlusion.',
+      summary: 'Couronnes tout-zircone, céramique Emax et couronnes sur implant.',
     },
     {
       title: 'Parodontologie',
-      summary: 'Détartrage ultrasonique, soins parodontaux et suivi préventif.',
+      summary: 'Bilan parodontal, curetage sous-gingival et greffes gingivales.',
     },
     {
-      title: 'Prophylaxie et Pédodontie',
-      summary: 'Bilans réguliers et soins adaptés aux enfants.',
+      title: 'Orthodontie',
+      summary: 'Appareils fixes métalliques/esthétiques et aligneurs transparents.',
     },
     {
-      title: 'Radiologie Numérique & Laboratoire',
-      summary: 'Imagerie intégrée et laboratoire de prothèse sur place.',
+      title: 'Endodontie',
+      summary: 'Traitements canalaires par condensation à chaud (1 à 3 canaux).',
+    },
+    {
+      title: 'Chirurgie Orale et Maxillo-Faciale',
+      summary: 'Extractions simples et chirurgicales, dents de sagesse incluses, résections apicales.',
+    },
+    {
+      title: 'Prophylaxie, Soins Conservateurs & Pédodontie',
+      summary: 'Détartrage ultrasonique, Airflow, composites et soins pour enfants.',
     },
   ],
 }
 
-export const TEAM_MEMBERS = [
+export interface TeamMember {
+  name: string
+  initials: string
+  photo: string | null
+  role: Record<Locale, string>
+  languages: Record<Locale, string>
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Dr. Radu-Eremia Opran',
+    initials: 'RO',
+    photo: '/images/clinic/doctors/dr-radu-opran.jpg',
     role: {
-      ro: 'Medic Dentist Specialist • Competențe Implantologie • Administrator',
-      en: 'Specialist Dental Surgeon • Implantology • Managing Director',
-      fr: 'Chirurgien-Dentiste Spécialiste • Implantologie • Directeur',
+      ro: 'Medic Specialist • Competență Implantologie',
+      en: 'Specialist Dental Surgeon • Implantology',
+      fr: 'Chirurgien-Dentiste Spécialiste • Implantologie',
     },
-    languages: 'RO, EN, FR (de confirmat)',
-    bio: {
-      ro: 'Continuă tradiția Clinicii Opran fondate în 1991 de Dr. Matei Opran, coordonând tratamentele complexe de implantologie și reabilitare orală.',
-      en: 'Carrying forward the Opran Clinic tradition founded in 1991 by Dr. Matei Opran, leading implantology and complex oral rehabilitation cases.',
-      fr: 'Poursuivant la tradition de la Clinique Opran fondée en 1991 par le Dr Matei Opran, il coordonne les plans d’implantologie et de réhabilitation.',
-    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
   },
   {
     name: 'Dr. Adriana-Ioana Sterie',
+    initials: 'AS',
+    photo: '/images/clinic/doctors/dr-adriana-sterie.jpg',
     role: {
-      ro: 'Medic Dentist • Coordonator Calitate & Proiect',
-      en: 'Dental Surgeon • Quality & Clinical Coordinator',
-      fr: 'Chirurgien-Dentiste • Coordinatrice Clinique',
+      ro: 'Medic Specialist • Estetică și Protetică Dentară',
+      en: 'Specialist • Aesthetic & Prosthetic Dentistry',
+      fr: 'Spécialiste • Esthétique et Prothèse Dentaire',
     },
-    languages: 'RO, EN (de confirmat)',
-    bio: {
-      ro: 'Dedicată tratamentelor personalizate și comunicării clare cu pacienții în fiecare etapă a planului de tratament.',
-      en: 'Dedicated to personalized care and transparent communication at every step of the patient treatment journey.',
-      fr: 'Dédiée aux soins personnalisés et à une communication claire à chaque étape du parcours de soins.',
-    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
   },
   {
     name: 'Dr. Mariana Smădu',
+    initials: 'MS',
+    photo: '/images/clinic/doctors/dr-mariana-smadu.jpg',
     role: {
-      ro: 'Medic Primar Ortodont • Competențe Radiologie-Diagnostic (2014 — de confirmat)',
-      en: 'Senior Orthodontist • Diagnostic Radiology (2014 archive — TBC)',
-      fr: 'Orthodontiste Senior • Radiologie Diagnostique (archive 2014 — à confirmer)',
+      ro: 'Medic Primar Ortodont • Competență Radiologie-Diagnostic',
+      en: 'Senior Orthodontist • Diagnostic Radiology',
+      fr: 'Orthodontiste Senior • Radiologie Diagnostique',
     },
-    languages: 'RO (de confirmat)',
-    bio: {
-      ro: 'Profil preluat din arhiva clinicii pentru confirmare și actualizare în Etapa I.',
-      en: 'Profile carried over from legacy clinic archive pending 2026 roster confirmation.',
-      fr: 'Profil repris de l’archive historique de la clinique, en attente de confirmation 2026.',
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+  },
+  {
+    name: 'Dr. Virginia Pungaru',
+    initials: 'VP',
+    photo: '/images/clinic/doctors/dr-virginia-pungaru.jpg',
+    role: {
+      ro: 'Medic Dentist',
+      en: 'General Dental Surgeon',
+      fr: 'Chirurgien-Dentiste',
     },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+  },
+  {
+    name: 'Dr. Ana Mindrican',
+    initials: 'AM',
+    photo: null,
+    role: {
+      ro: 'Medic Specialist • Parodontologie',
+      en: 'Specialist • Periodontics',
+      fr: 'Spécialiste • Parodontologie',
+    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+  },
+  {
+    name: 'Dr. Andrei Grama',
+    initials: 'AG',
+    photo: null,
+    role: {
+      ro: 'Medic Specialist • Ortodonție și Ortopedie Dento-Facială',
+      en: 'Specialist • Orthodontics & Dentofacial Orthopedics',
+      fr: 'Spécialiste • Orthodontie',
+    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+  },
+  {
+    name: 'Dr. Tudor Dogărescu',
+    initials: 'TD',
+    photo: null,
+    role: {
+      ro: 'Medic Specialist • Endodonție',
+      en: 'Specialist • Endodontics',
+      fr: 'Spécialiste • Endodontie',
+    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+  },
+  {
+    name: 'Dr. George Stuparu',
+    initials: 'GS',
+    photo: null,
+    role: {
+      ro: 'Medic Specialist • Chirurgie Orală și Maxilo-Facială',
+      en: 'Specialist • Oral & Maxillofacial Surgery',
+      fr: 'Spécialiste • Chirurgie Orale et Maxillo-Faciale',
+    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
   },
 ]
 
-export const DEMO_TARIFFS: Record<
-  Locale,
-  { id: string; category: string; name: string; priceRon: number; priceEur: number }[]
-> = {
-  ro: [
-    { id: 'consult', category: 'Diagnostic', name: 'Consultație stomatologică & plan tratament', priceRon: 200, priceEur: 40 },
-    { id: 'scaling', category: 'Profilaxie', name: 'Detartraj ultrasunete + periaj profesional', priceRon: 350, priceEur: 70 },
-    { id: 'filling', category: 'Odontoterapie', name: 'Obturație fizionomică compozit', priceRon: 400, priceEur: 80 },
-    { id: 'endo', category: 'Endodonție', name: 'Tratament endodontic dinte pluriradicular', priceRon: 950, priceEur: 190 },
-    { id: 'veneer', category: 'Estetică', name: 'Fațetă ceramică E-max (per dinte)', priceRon: 2200, priceEur: 440 },
-    { id: 'crown', category: 'Protetică', name: 'Coroană ceramică pe zirconiu', priceRon: 1900, priceEur: 380 },
-    { id: 'implant', category: 'Implantologie', name: 'Implant dentar (etapa chirurgicală)', priceRon: 3500, priceEur: 700 },
-    { id: 'whitening', category: 'Estetică', name: 'Albire dentară profesională în cabinet', priceRon: 1400, priceEur: 280 },
-  ],
-  en: [
-    { id: 'consult', category: 'Diagnostics', name: 'Comprehensive dental exam & treatment plan', priceRon: 200, priceEur: 40 },
-    { id: 'scaling', category: 'Prevention', name: 'Ultrasonic scaling & professional polishing', priceRon: 350, priceEur: 70 },
-    { id: 'filling', category: 'Restorative', name: 'Aesthetic composite filling', priceRon: 400, priceEur: 80 },
-    { id: 'endo', category: 'Endodontics', name: 'Multi-rooted root canal therapy', priceRon: 950, priceEur: 190 },
-    { id: 'veneer', category: 'Aesthetics', name: 'E-max porcelain veneer (per tooth)', priceRon: 2200, priceEur: 440 },
-    { id: 'crown', category: 'Prosthetics', name: 'Zirconia ceramic crown', priceRon: 1900, priceEur: 380 },
-    { id: 'implant', category: 'Implantology', name: 'Dental implant (surgical phase)', priceRon: 3500, priceEur: 700 },
-    { id: 'whitening', category: 'Aesthetics', name: 'In-office professional teeth whitening', priceRon: 1400, priceEur: 280 },
-  ],
-  fr: [
-    { id: 'consult', category: 'Diagnostic', name: 'Bilan dentaire complet & plan de traitement', priceRon: 200, priceEur: 40 },
-    { id: 'scaling', category: 'Prophylaxie', name: 'Détartrage ultrasonique & polissage', priceRon: 350, priceEur: 70 },
-    { id: 'filling', category: 'Soins conservateurs', name: 'Restauration esthétique en composite', priceRon: 400, priceEur: 80 },
-    { id: 'endo', category: 'Endodontie', name: 'Traitement endodontique pluriradiculaire', priceRon: 950, priceEur: 190 },
-    { id: 'veneer', category: 'Esthétique', name: 'Facette céramique E-max (par dent)', priceRon: 2200, priceEur: 440 },
-    { id: 'crown', category: 'Prothèse', name: 'Couronne céramo-zircone', priceRon: 1900, priceEur: 380 },
-    { id: 'implant', category: 'Implantologie', name: 'Implant dentaire (phase chirurgicale)', priceRon: 3500, priceEur: 700 },
-    { id: 'whitening', category: 'Esthétique', name: 'Éclaircissement dentaire au fauteuil', priceRon: 1400, priceEur: 280 },
-  ],
+export interface TariffItem {
+  id: string
+  category: Record<Locale, string>
+  name: Record<Locale, string>
+  priceLabel: string
+  unitPriceRon: number
+  unitPriceEur: number
+  isRange?: boolean
+  calculatorEnabled?: boolean
 }
+
+export const TARIFF_CATALOG: TariffItem[] = [
+  // 1. Consultație și diagnostic
+  {
+    id: 'consultatie',
+    category: { ro: 'Consultație și diagnostic', en: 'Consultation & Diagnostics', fr: 'Consultation & Diagnostic' },
+    name: { ro: 'Consultație stomatologică', en: 'Dental Consultation', fr: 'Consultation dentaire' },
+    priceLabel: '200 lei',
+    unitPriceRon: 200,
+    unitPriceEur: 40,
+    calculatorEnabled: true,
+  },
+  // 2. Profilaxie
+  {
+    id: 'profilaxie',
+    category: { ro: 'Profilaxie', en: 'Prevention & Prophylaxis', fr: 'Prophylaxie' },
+    name: {
+      ro: 'Profilaxie (detartraj cu ultrasunete, airflow, periaj profesional, fluorizare și indicații igienă orală)',
+      en: 'Complete Prophylaxis (ultrasonic scaling, airflow, professional polishing, fluoridation)',
+      fr: 'Prophylaxie complète (détartrage ultrasonique, airflow, polissage, fluoration)',
+    },
+    priceLabel: '370 lei',
+    unitPriceRon: 370,
+    unitPriceEur: 74,
+    calculatorEnabled: true,
+  },
+  // 3. Tratament albire profesională
+  {
+    id: 'albire-zoom',
+    category: { ro: 'Albire profesională', en: 'Professional Whitening', fr: 'Blanchiment professionnel' },
+    name: {
+      ro: 'Albire dentară profesională lampă Zoom Philips',
+      en: 'In-office professional teeth whitening (Philips Zoom)',
+      fr: 'Éclaircissement dentaire professionnel au fauteuil (Zoom Philips)',
+    },
+    priceLabel: '1.450 lei',
+    unitPriceRon: 1450,
+    unitPriceEur: 290,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'albire-acasa',
+    category: { ro: 'Albire profesională', en: 'Professional Whitening', fr: 'Blanchiment professionnel' },
+    name: {
+      ro: 'Albire dentară profesională cu gel în gutiere (acasă)',
+      en: 'Take-home professional tray whitening',
+      fr: 'Éclaircissement dentaire par gouttières à domicile',
+    },
+    priceLabel: '950 lei',
+    unitPriceRon: 950,
+    unitPriceEur: 190,
+    calculatorEnabled: true,
+  },
+  // 4. Implantologie
+  {
+    id: 'implant-anyridge',
+    category: { ro: 'Implantologie', en: 'Implantology', fr: 'Implantologie' },
+    name: { ro: 'Implant dentar Anyridge (Megagen)', en: 'Anyridge (Megagen) Dental Implant', fr: 'Implant dentaire Anyridge (Megagen)' },
+    priceLabel: '3.000 lei',
+    unitPriceRon: 3000,
+    unitPriceEur: 600,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'implant-bredent',
+    category: { ro: 'Implantologie', en: 'Implantology', fr: 'Implantologie' },
+    name: { ro: 'Implant dentar Bredent', en: 'Bredent Dental Implant', fr: 'Implant dentaire Bredent' },
+    priceLabel: '4.000 lei',
+    unitPriceRon: 4000,
+    unitPriceEur: 800,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'sinus-lift',
+    category: { ro: 'Implantologie', en: 'Implantology', fr: 'Implantologie' },
+    name: { ro: 'Sinus lift', en: 'Sinus lift', fr: 'Élévation sinusienne (Sinus lift)' },
+    priceLabel: '2.500 lei',
+    unitPriceRon: 2500,
+    unitPriceEur: 500,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'aditie-os',
+    category: { ro: 'Implantologie', en: 'Implantology', fr: 'Implantologie' },
+    name: { ro: 'Adiție os / membrană', en: 'Bone graft / membrane', fr: 'Greffe osseuse / membrane' },
+    priceLabel: '2.000 – 3.500 lei',
+    unitPriceRon: 2000,
+    unitPriceEur: 400,
+    isRange: true,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'prgf',
+    category: { ro: 'Implantologie', en: 'Implantology', fr: 'Implantologie' },
+    name: { ro: 'PRGF', en: 'PRGF (Plasma Rich in Growth Factors)', fr: 'PRGF (Plasma riche en facteurs de croissance)' },
+    priceLabel: '1.100 lei',
+    unitPriceRon: 1100,
+    unitPriceEur: 220,
+    calculatorEnabled: true,
+  },
+  // 5. Protetică
+  {
+    id: 'coroana-zirconiu',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Coroană full zirconiu', en: 'Full zirconia crown', fr: 'Couronne tout-zircone' },
+    priceLabel: '1.500 lei',
+    unitPriceRon: 1500,
+    unitPriceEur: 300,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'coroana-emax',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Coroană ceramică Emax', en: 'Emax ceramic crown', fr: 'Couronne céramique Emax' },
+    priceLabel: '1.900 lei',
+    unitPriceRon: 1900,
+    unitPriceEur: 380,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'fateta-emax',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Fațetă dentară Emax', en: 'Emax porcelain veneer', fr: 'Facette dentaire Emax' },
+    priceLabel: '1.900 lei',
+    unitPriceRon: 1900,
+    unitPriceEur: 380,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'coroana-zirconiu-implant',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Coroană full zirconiu pe implant', en: 'Full zirconia crown on implant', fr: 'Couronne tout-zircone sur implant' },
+    priceLabel: '2.400 lei',
+    unitPriceRon: 2400,
+    unitPriceEur: 480,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'coroana-mc-implant',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Coroană metaloceramică pe implant', en: 'Porcelain-fused-to-metal crown on implant', fr: 'Couronne céramo-métallique sur implant' },
+    priceLabel: '1.800 lei',
+    unitPriceRon: 1800,
+    unitPriceEur: 360,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'coroana-mc',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Coroană metaloceramică', en: 'Porcelain-fused-to-metal crown', fr: 'Couronne céramo-métallique' },
+    priceLabel: '950 lei',
+    unitPriceRon: 950,
+    unitPriceEur: 190,
+  },
+  {
+    id: 'coroana-provizorie',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: { ro: 'Coroană provizorie', en: 'Temporary crown', fr: 'Couronne provisoire' },
+    priceLabel: '200 lei',
+    unitPriceRon: 200,
+    unitPriceEur: 40,
+  },
+  {
+    id: 'allon4-titan-compozit',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: {
+      ro: 'Lucrare protetică finală ALL-ON-4 — Infrastructură TITAN, coroane compozit fizionomic',
+      en: 'Final ALL-ON-4 prosthesis — Titanium bar with aesthetic composite teeth',
+      fr: 'Prothèse définitive ALL-ON-4 — Infrastructure Titane, dents composite esthétique',
+    },
+    priceLabel: 'de la 14.000 lei',
+    unitPriceRon: 14000,
+    unitPriceEur: 2800,
+    isRange: true,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'allon4-crco-zirconiu',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: {
+      ro: 'Lucrare protetică finală ALL-ON-4 — Infrastructură Cr-Co, coroane din ZIRCONIU',
+      en: 'Final ALL-ON-4 prosthesis — Cr-Co bar with Zirconia crowns',
+      fr: 'Prothèse définitive ALL-ON-4 — Infrastructure Cr-Co, couronnes Zircone',
+    },
+    priceLabel: 'de la 16.000 lei',
+    unitPriceRon: 16000,
+    unitPriceEur: 3200,
+    isRange: true,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'allon4-titan-zirconiu',
+    category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
+    name: {
+      ro: 'Lucrare protetică finală ALL-ON-4 — Infrastructură TITAN, coroane din ZIRCONIU',
+      en: 'Final ALL-ON-4 prosthesis — Titanium bar with Zirconia crowns',
+      fr: 'Prothèse définitive ALL-ON-4 — Infrastructure Titane, couronnes Zircone',
+    },
+    priceLabel: 'de la 21.000 lei',
+    unitPriceRon: 21000,
+    unitPriceEur: 4200,
+    isRange: true,
+    calculatorEnabled: true,
+  },
+  // 6. Parodontologie
+  {
+    id: 'paro-consultatie',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Consultație parodontologie', en: 'Periodontal consultation', fr: 'Consultation parodontale' },
+    priceLabel: '200 lei',
+    unitPriceRon: 200,
+    unitPriceEur: 40,
+  },
+  {
+    id: 'paro-igienizare',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Igienizare supragingivală', en: 'Supragingival scaling', fr: 'Détartrage supragingival' },
+    priceLabel: '370 lei',
+    unitPriceRon: 370,
+    unitPriceEur: 74,
+  },
+  {
+    id: 'parodontometrie',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Parodontometrie', en: 'Periodontal charting', fr: 'Bilan parodontal (parodontométrie)' },
+    priceLabel: '150 lei',
+    unitPriceRon: 150,
+    unitPriceEur: 30,
+  },
+  {
+    id: 'chiuretaj-inchis',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Chiuretaj subgingival / dinte (câmp închis)', en: 'Closed subgingival curettage / tooth', fr: 'Curetage sous-gingival fermé / dent' },
+    priceLabel: '100 lei',
+    unitPriceRon: 100,
+    unitPriceEur: 20,
+  },
+  {
+    id: 'chiuretaj-deschis',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Chiuretaj subgingival / dinte (câmp deschis)', en: 'Open flap curettage / tooth', fr: 'Curetage sous-gingival ouvert / dent' },
+    priceLabel: '200 lei',
+    unitPriceRon: 200,
+    unitPriceEur: 40,
+  },
+  {
+    id: 'grefa-simpla',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Grefă gingie simplă', en: 'Simple gum graft', fr: 'Greffe gingivale simple' },
+    priceLabel: '1.500 lei',
+    unitPriceRon: 1500,
+    unitPriceEur: 300,
+  },
+  {
+    id: 'grefa-complexa',
+    category: { ro: 'Parodontologie', en: 'Periodontics', fr: 'Parodontologie' },
+    name: { ro: 'Grefă gingie complexă', en: 'Complex gum graft', fr: 'Greffe gingivale complexe' },
+    priceLabel: '2.000 lei',
+    unitPriceRon: 2000,
+    unitPriceEur: 400,
+  },
+  // 7. Ortodonție
+  {
+    id: 'orto-metalic',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Tratament ortodontic aparat fix metalic / arcadă', en: 'Fixed metal braces / arch', fr: 'Appareil fixe métallique / arcade' },
+    priceLabel: '1.000 EUR',
+    unitPriceRon: 5000,
+    unitPriceEur: 1000,
+  },
+  {
+    id: 'orto-fizionomic',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Tratament ortodontic aparat fix fizionomic / arcadă', en: 'Fixed aesthetic braces / arch', fr: 'Appareil fixe esthétique / arcade' },
+    priceLabel: '1.300 EUR',
+    unitPriceRon: 6500,
+    unitPriceEur: 1300,
+  },
+  {
+    id: 'orto-conventional',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Tratament ortodontic cu aparat fix convențional / arcadă', en: 'Conventional fixed appliance / arch', fr: 'Appareil fixe conventionnel / arcade' },
+    priceLabel: '3.000 lei',
+    unitPriceRon: 3000,
+    unitPriceEur: 600,
+  },
+  {
+    id: 'orto-spark',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Tratament ortodontic cu alignere SPARK', en: 'SPARK clear aligners treatment', fr: 'Traitement par aligneurs SPARK' },
+    priceLabel: 'de la 9.000 lei',
+    unitPriceRon: 9000,
+    unitPriceEur: 1800,
+    isRange: true,
+    calculatorEnabled: true,
+  },
+  {
+    id: 'orto-indepartat',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Îndepărtat aparat fix', en: 'Fixed braces removal', fr: 'Dépose d’appareil fixe' },
+    priceLabel: '250 lei',
+    unitPriceRon: 250,
+    unitPriceEur: 50,
+  },
+  {
+    id: 'orto-retainer',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Retainer', en: 'Fixed retainer', fr: 'Contention fixe (retainer)' },
+    priceLabel: '800 lei',
+    unitPriceRon: 800,
+    unitPriceEur: 160,
+  },
+  {
+    id: 'orto-gutiera',
+    category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
+    name: { ro: 'Gutieră de contenție', en: 'Retention tray', fr: 'Gouttière de contention' },
+    priceLabel: '800 lei',
+    unitPriceRon: 800,
+    unitPriceEur: 160,
+  },
+  // 8. Odontoterapie
+  {
+    id: 'obturatie-1',
+    category: { ro: 'Odontoterapie', en: 'Restorative Dentistry', fr: 'Soins conservateurs' },
+    name: { ro: 'Obturație compozit 1 suprafață', en: '1-surface composite filling', fr: 'Composite 1 face' },
+    priceLabel: '300 lei',
+    unitPriceRon: 300,
+    unitPriceEur: 60,
+  },
+  {
+    id: 'obturatie-2',
+    category: { ro: 'Odontoterapie', en: 'Restorative Dentistry', fr: 'Soins conservateurs' },
+    name: { ro: 'Obturație compozit 2 suprafețe', en: '2-surface composite filling', fr: 'Composite 2 faces' },
+    priceLabel: '320 lei',
+    unitPriceRon: 320,
+    unitPriceEur: 64,
+  },
+  {
+    id: 'obturatie-3',
+    category: { ro: 'Odontoterapie', en: 'Restorative Dentistry', fr: 'Soins conservateurs' },
+    name: { ro: 'Obturație compozit 3 suprafețe', en: '3-surface composite filling', fr: 'Composite 3 faces' },
+    priceLabel: '350 lei',
+    unitPriceRon: 350,
+    unitPriceEur: 70,
+  },
+  {
+    id: 'obturatie-fibra',
+    category: { ro: 'Odontoterapie', en: 'Restorative Dentistry', fr: 'Soins conservateurs' },
+    name: { ro: 'Obturație compozit și fibră de sticlă', en: 'Composite & fiberglass restoration', fr: 'Composite et fibre de verre' },
+    priceLabel: '380 lei',
+    unitPriceRon: 380,
+    unitPriceEur: 76,
+  },
+  // 9. Endodonție
+  {
+    id: 'endo-1',
+    category: { ro: 'Endodonție', en: 'Endodontics', fr: 'Endodontie' },
+    name: { ro: 'Tratament endodontic 1 canal (condensare la cald)', en: 'Single-canal root canal therapy', fr: 'Traitement canalaire 1 canal' },
+    priceLabel: '550 lei',
+    unitPriceRon: 550,
+    unitPriceEur: 110,
+  },
+  {
+    id: 'endo-23',
+    category: { ro: 'Endodonție', en: 'Endodontics', fr: 'Endodontie' },
+    name: { ro: 'Tratament endodontic 2–3 canale (condensare la cald)', en: '2–3 canal root canal therapy', fr: 'Traitement canalaire 2–3 canaux' },
+    priceLabel: '650 lei',
+    unitPriceRon: 650,
+    unitPriceEur: 130,
+  },
+  {
+    id: 'endo-drenaj',
+    category: { ro: 'Endodonție', en: 'Endodontics', fr: 'Endodontie' },
+    name: { ro: 'Drenaj endodontic', en: 'Endodontic drainage', fr: 'Drainage endodontique' },
+    priceLabel: '150 lei',
+    unitPriceRon: 150,
+    unitPriceEur: 30,
+  },
+  // 10. Chirurgie dentară
+  {
+    id: 'extractie-simpla',
+    category: { ro: 'Chirurgie dentară', en: 'Oral Surgery', fr: 'Chirurgie dentaire' },
+    name: { ro: 'Extracție simplă', en: 'Simple extraction', fr: 'Extraction simple' },
+    priceLabel: '300 lei',
+    unitPriceRon: 300,
+    unitPriceEur: 60,
+  },
+  {
+    id: 'extractie-molar-minte',
+    category: { ro: 'Chirurgie dentară', en: 'Oral Surgery', fr: 'Chirurgie dentaire' },
+    name: { ro: 'Extracție molar de minte', en: 'Wisdom tooth extraction', fr: 'Extraction dent de sagesse' },
+    priceLabel: '350 lei',
+    unitPriceRon: 350,
+    unitPriceEur: 70,
+  },
+  {
+    id: 'extractie-chirurgicala',
+    category: { ro: 'Chirurgie dentară', en: 'Oral Surgery', fr: 'Chirurgie dentaire' },
+    name: { ro: 'Extracție chirurgicală', en: 'Surgical extraction', fr: 'Extraction chirurgicale' },
+    priceLabel: '400 lei',
+    unitPriceRon: 400,
+    unitPriceEur: 80,
+  },
+  {
+    id: 'molar-semiinclus',
+    category: { ro: 'Chirurgie dentară', en: 'Oral Surgery', fr: 'Chirurgie dentaire' },
+    name: { ro: 'Extracție molar de minte semiinclus', en: 'Partially impacted wisdom tooth', fr: 'Dent de sagesse semi-incluse' },
+    priceLabel: '450 lei',
+    unitPriceRon: 450,
+    unitPriceEur: 90,
+  },
+  {
+    id: 'molar-inclus',
+    category: { ro: 'Chirurgie dentară', en: 'Oral Surgery', fr: 'Chirurgie dentaire' },
+    name: { ro: 'Extracție molar de minte inclus', en: 'Fully impacted wisdom tooth', fr: 'Dent de sagesse incluse' },
+    priceLabel: '650 lei',
+    unitPriceRon: 650,
+    unitPriceEur: 130,
+  },
+  {
+    id: 'rezectie-apicala',
+    category: { ro: 'Chirurgie dentară', en: 'Oral Surgery', fr: 'Chirurgie dentaire' },
+    name: { ro: 'Rezecție apicală (fără material)', en: 'Apicoectomy (excluding graft material)', fr: 'Résection apicale (hors matériau)' },
+    priceLabel: '650 lei',
+    unitPriceRon: 650,
+    unitPriceEur: 130,
+  },
+  // 11. Pedodonție
+  {
+    id: 'pedo-profilaxie',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Profilaxie copil (periaj profesional, airflow, fluorizare)', en: 'Child prophylaxis (polishing, airflow, fluoride)', fr: 'Prophylaxie enfant' },
+    priceLabel: '290 lei',
+    unitPriceRon: 290,
+    unitPriceEur: 58,
+  },
+  {
+    id: 'pedo-obturatie',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Obturație dinte temporar', en: 'Primary tooth filling', fr: 'Obturation dent temporaire' },
+    priceLabel: '250 lei',
+    unitPriceRon: 250,
+    unitPriceEur: 50,
+  },
+  {
+    id: 'pedo-sigilare-temp',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Sigilare dinte temporar', en: 'Primary tooth sealant', fr: 'Scellement dent temporaire' },
+    priceLabel: '160 lei',
+    unitPriceRon: 160,
+    unitPriceEur: 32,
+  },
+  {
+    id: 'pedo-sigilare-perm',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Sigilare dinte permanent', en: 'Permanent tooth sealant', fr: 'Scellement dent permanente' },
+    priceLabel: '180 lei',
+    unitPriceRon: 180,
+    unitPriceEur: 36,
+  },
+  {
+    id: 'pedo-canal',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Tratament de canal dinte temporar', en: 'Primary tooth root canal', fr: 'Traitement canalaire dent temporaire' },
+    priceLabel: '250 lei',
+    unitPriceRon: 250,
+    unitPriceEur: 50,
+  },
+  {
+    id: 'pedo-drenaj',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Drenaj (pedodonție)', en: 'Pediatric drainage', fr: 'Drainage (pédodontie)' },
+    priceLabel: '150 lei',
+    unitPriceRon: 150,
+    unitPriceEur: 30,
+  },
+  {
+    id: 'pedo-coafaj',
+    category: { ro: 'Pedodonție', en: 'Pediatric Dentistry', fr: 'Pédodontie' },
+    name: { ro: 'Coafaj', en: 'Pulp capping', fr: 'Coiffage pulpaire' },
+    priceLabel: '150 lei',
+    unitPriceRon: 150,
+    unitPriceEur: 30,
+  },
+]
+
+export const GALLERY_ITEMS = [
+  { src: '/images/clinic/gallery/cabinet-1.jpg', label: { ro: 'Cabinet Stomatologic 1', en: 'Dental Suite 1', fr: 'Salle de soins 1' } },
+  { src: '/images/clinic/gallery/cabinet-2.jpg', label: { ro: 'Cabinet Stomatologic 2', en: 'Dental Suite 2', fr: 'Salle de soins 2' } },
+  { src: '/images/clinic/gallery/radiologie-1.jpg', label: { ro: 'Radiologie Digitală', en: 'Digital Radiology', fr: 'Radiologie numérique' } },
+  { src: '/images/clinic/gallery/tehnica-dentara.jpg', label: { ro: 'Laborator Tehnică Dentară', en: 'Dental Laboratory', fr: 'Laboratoire dentaire' } },
+  { src: '/images/clinic/gallery/servicii-1.jpg', label: { ro: 'Echipamente Moderne', en: 'Modern Equipment', fr: 'Équipements modernes' } },
+  { src: '/images/clinic/gallery/fatada.jpg', label: { ro: 'Sediul Clinicii — Str. Știrbei Vodă 94', en: 'Clinic Entrance — Str. Știrbei Vodă 94', fr: 'Entrée de la clinique — Str. Știrbei Vodă 94' } },
+]
 
 export const DEMO_TESTIMONIALS = [
   {
@@ -450,7 +995,7 @@ export const PROJECT_EU_DATA = {
   totalValue: '1.433.499,77 lei',
   eligibleValue: '1.424.811,72 lei',
   euContribution: '455.935,06 lei – valoarea eligibilă nerambursabilă din partea Uniunii Europene (Fondul European de Dezvoltare Regională)',
-  nationalContribution: '683.902,59 lei – valoarea eligibilă nerambursabilă din bugetul de stat',
+  nationalContribution: '683.902,59 lei – valoarea eligibilă nerambursabilă din buget de stat',
   ownContribution: '284.974,07 lei – contribuția proprie a Beneficiarului la cheltuielile eligibile; 8.688,05 lei – cheltuieli neeligibile suportate de Beneficiar',
   generalObjective:
     'Creșterea competitivității și sustenabilității CLINICA STOMATOLOGICĂ OPRAN S.R.L. prin modernizarea infrastructurii medicale, achiziția de echipamente de ultimă generație, adoptarea unor soluții sustenabile și eficiente energetic și dezvoltarea vizibilității clinicii pe piețele internaționale.',

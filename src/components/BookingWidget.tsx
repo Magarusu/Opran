@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react'
 import { type Locale } from '@/lib/i18n'
-import { TEAM_MEMBERS, ALL_SPECIALTIES } from '@/data/clinic-content'
-import { Calendar, Video, Building2, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { TEAM_MEMBERS, ALL_SPECIALTIES, CLINIC_CONTACT } from '@/data/clinic-content'
+import { Calendar, Video, Building2, CheckCircle2, ShieldCheck, Phone, MessageCircle } from 'lucide-react'
 
 const COPY: Record<
   Locale,
@@ -169,32 +169,53 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         </h2>
         <p className="text-sm text-slate-200 max-w-2xl">{c.subtitle}</p>
 
-        {/* Mode Toggle */}
-        <div className="pt-3 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => setMode('video')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-colors ${
-              mode === 'video'
-                ? 'bg-white text-[#003261] border-white'
-                : 'bg-transparent text-slate-200 border-white/30 hover:border-white'
-            }`}
-          >
-            <Video className="w-4 h-4" />
-            <span>{c.modeVideo}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('clinic')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-colors ${
-              mode === 'clinic'
-                ? 'bg-white text-[#003261] border-white'
-                : 'bg-transparent text-slate-200 border-white/30 hover:border-white'
-            }`}
-          >
-            <Building2 className="w-4 h-4" />
-            <span>{c.modeClinic}</span>
-          </button>
+        {/* Mode Toggle + Direct Reception Callout (Detalii .docx) */}
+        <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => setMode('video')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-colors ${
+                mode === 'video'
+                  ? 'bg-white text-[#003261] border-white'
+                  : 'bg-transparent text-slate-200 border-white/30 hover:border-white'
+              }`}
+            >
+              <Video className="w-4 h-4" />
+              <span>{c.modeVideo}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('clinic')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold border transition-colors ${
+                mode === 'clinic'
+                  ? 'bg-white text-[#003261] border-white'
+                  : 'bg-transparent text-slate-200 border-white/30 hover:border-white'
+              }`}
+            >
+              <Building2 className="w-4 h-4" />
+              <span>{c.modeClinic}</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs">
+            <a
+              href={CLINIC_CONTACT.phoneHref}
+              className="inline-flex items-center gap-1.5 bg-[#001931] px-3 py-2 rounded-sm text-white hover:bg-black/40"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#85c1e5]" />
+              <span>{CLINIC_CONTACT.phoneDisplay}</span>
+            </a>
+            <a
+              href={CLINIC_CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-emerald-700 px-3 py-2 rounded-sm text-white hover:bg-emerald-800"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -227,7 +248,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
           >
             {TEAM_MEMBERS.map((m) => (
               <option key={m.name} value={m.name}>
-                {m.name} ({m.languages})
+                {m.name} ({m.languages[locale]})
               </option>
             ))}
           </select>

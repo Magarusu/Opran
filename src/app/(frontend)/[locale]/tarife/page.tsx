@@ -2,43 +2,40 @@ import React from 'react'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-import { DEMO_TARIFFS } from '@/data/clinic-content'
+import { TARIFF_CATALOG } from '@/data/clinic-content'
 import { Calculator } from 'lucide-react'
 
 const COPY: Record<
   Locale,
-  { eyebrow: string; title: string; subtitle: string; colCat: string; colProc: string; colRon: string; colEur: string; cta: string }
+  { eyebrow: string; title: string; subtitle: string; colProc: string; colRon: string; colEur: string; cta: string }
 > = {
   ro: {
-    eyebrow: 'LISTĂ TARIFE • VALORI DEMO ORIENTATIVE DE CONFIRMAT',
-    title: 'Tarife Orientative',
+    eyebrow: 'LISTĂ DE PREȚURI 2026 • CLINICA STOMATOLOGICĂ OPRAN',
+    title: 'Tarife Servicii Stomatologice 2026',
     subtitle:
-      'Tabelul de mai jos conține valori demo orientative (în arhiva 2014 prețurile erau marcate cu „xxx Lei”). Valorile finale vor fi confirmate de clinică.',
-    colCat: 'Specialitate',
-    colProc: 'Procedură',
-    colRon: 'Tarif (RON)',
+      'Tarifele oficiale ale clinicii pentru consultații, profilaxie, albire, implantologie, protetică, parodontologie, ortodonție, odontoterapie, endodonție, chirurgie și pedodonție.',
+    colProc: 'Procedură / Tratament',
+    colRon: 'Tarif',
     colEur: 'Echivalent (~EUR)',
     cta: 'Deschide calculatorul interactiv de costuri',
   },
   en: {
-    eyebrow: 'FEES • INDICATIVE DEMO FIGURES TBC',
-    title: 'Indicative Fee Schedule',
+    eyebrow: '2026 FEE SCHEDULE • OPRAN DENTAL CLINIC',
+    title: '2026 Dental Treatment Fees',
     subtitle:
-      'Below are indicative demo figures pending final clinic tariff confirmation. International patients receive a personalized written treatment plan.',
-    colCat: 'Specialty',
-    colProc: 'Procedure',
-    colRon: 'Fee (RON)',
+      'Official clinic price list across all 10 dental specialties. International patients receive a personalized written treatment plan following evaluation.',
+    colProc: 'Procedure / Treatment',
+    colRon: 'Fee',
     colEur: 'Approx. (EUR)',
     cta: 'Open Interactive Cost Estimator',
   },
   fr: {
-    eyebrow: 'TARIFS • VALEURS DÉMO INDICATIVES À CONFIRMER',
-    title: 'Tarifs Indicatifs',
+    eyebrow: 'GRILLE TARIFAIRE 2026 • CLINIQUE DENTAIRE OPRAN',
+    title: 'Tarifs des Soins Dentaires 2026',
     subtitle:
-      'Ces montants de démonstration seront remplacés par la grille officielle validée par la clinique. Un devis détaillé est remis après évaluation.',
-    colCat: 'Spécialité',
-    colProc: 'Acte dentaire',
-    colRon: 'Tarif (RON)',
+      'Grille officielle de la clinique couvrant nos 10 spécialités. Un devis détaillé est remis après examen clinique.',
+    colProc: 'Acte / Soin dentaire',
+    colRon: 'Tarif',
     colEur: 'Équivalent (~EUR)',
     cta: 'Ouvrir le simulateur de coût',
   },
@@ -49,7 +46,8 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
   if (!isValidLocale(locale)) notFound()
   const loc = locale as Locale
   const c = COPY[loc]
-  const rows = DEMO_TARIFFS[loc]
+
+  const categories = Array.from(new Set(TARIFF_CATALOG.map((item) => item.category[loc])))
 
   return (
     <div className="bg-white py-14 sm:py-20">
@@ -62,29 +60,39 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
           <p className="text-slate-600">{c.subtitle}</p>
         </div>
 
-        <div className="overflow-x-auto border border-slate-200 rounded-md">
-          <table className="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr className="bg-[#003261] text-white">
-                <th className="p-4 font-semibold">{c.colCat}</th>
-                <th className="p-4 font-semibold">{c.colProc}</th>
-                <th className="p-4 font-semibold text-right">{c.colRon}</th>
-                <th className="p-4 font-semibold text-right">{c.colEur}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.id} className="border-b border-slate-200 hover:bg-[#ebeff3]/40">
-                  <td className="p-4 text-xs font-semibold uppercase tracking-wider text-[#5584b1]">
-                    {r.category}
-                  </td>
-                  <td className="p-4 font-medium text-slate-900">{r.name}</td>
-                  <td className="p-4 text-right font-semibold text-[#003261]">{r.priceRon} lei</td>
-                  <td className="p-4 text-right text-slate-600">~€{r.priceEur}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="space-y-8">
+          {categories.map((cat) => {
+            const rows = TARIFF_CATALOG.filter((item) => item.category[loc] === cat)
+            return (
+              <div key={cat} className="overflow-x-auto border border-slate-200 rounded-md">
+                <div className="bg-[#003261] text-white px-4 py-3 text-sm font-semibold uppercase tracking-wider">
+                  {cat}
+                </div>
+                <table className="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr className="bg-[#ebeff3] text-[#003261] text-xs uppercase tracking-wider">
+                      <th className="p-3.5 font-semibold">{c.colProc}</th>
+                      <th className="p-3.5 font-semibold text-right w-40">{c.colRon}</th>
+                      <th className="p-3.5 font-semibold text-right w-36">{c.colEur}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.id} className="border-t border-slate-200 hover:bg-[#ebeff3]/40">
+                        <td className="p-3.5 font-medium text-slate-900">{r.name[loc]}</td>
+                        <td className="p-3.5 text-right font-semibold text-[#003261] whitespace-nowrap">
+                          {r.priceLabel}
+                        </td>
+                        <td className="p-3.5 text-right text-slate-600 whitespace-nowrap">
+                          {r.priceLabel.includes('EUR') ? r.priceLabel : `~€${r.unitPriceEur}`}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          })}
         </div>
 
         <div>

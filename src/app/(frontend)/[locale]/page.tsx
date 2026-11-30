@@ -6,6 +6,8 @@ import {
   FEATURED_PROCEDURES,
   TEAM_MEMBERS,
   DEMO_TESTIMONIALS,
+  GALLERY_ITEMS,
+  CLINIC_CONTACT,
 } from '@/data/clinic-content'
 import { MivProjectBanner } from '@/components/MivProjectBanner'
 import {
@@ -18,6 +20,7 @@ import {
   Star,
   MapPin,
   Phone,
+  MessageCircle,
 } from 'lucide-react'
 
 const HOME_COPY: Record<
@@ -49,127 +52,127 @@ const HOME_COPY: Record<
   }
 > = {
   ro: {
-    heroEyebrow: 'CLINICA STOMATOLOGICĂ OPRAN • BUCUREȘTI • EST. 1991',
-    heroTitle: 'Stomatologie de Precizie & Estetică Dentară Personalizată',
+    heroEyebrow: 'CLINICA STOMATOLOGICĂ OPRAN • BUCUREȘTI • EST. 2000',
+    heroTitle: 'Estetică Dentară & Implantologie de Precizie în Centrul Bucureștiului',
     heroSubtitle:
-      'Clinică stomatologică, radiologie digitală și laborator propriu de tehnică dentară — într-un singur loc, în centrul Bucureștiului, pentru pacienți locali și internaționali.',
-    heroCtaPrimary: 'Programează o consultație video',
+      '3 cabinete funcționale, echipă de 8 medici specialiști, radiologie și laborator de tehnică dentară — pentru pacienți din țară și din străinătate.',
+    heroCtaPrimary: 'Programare / Consultație Video',
     heroCtaSecondary: 'Calculator orientativ costuri',
     introTitle: 'Conceptul 3 în 1: Timpul și confortul dvs. sunt prioritare',
     introBody:
-      'Fondată în 1991 de Dr. Matei Opran și condusă astăzi de Dr. Radu-Eremia Opran, clinica noastră îmbină tradiția medicală cu fluxul digital complet: diagnostic clinic, radiologie și laborator propriu sub același acoperiș.',
+      'Înființată în anul 2000 și condusă de Dr. Radu-Eremia Opran, clinica noastră îmbină experiența unei echipe de 8 medici specialiști cu fluxul integrat clinică, radiologie și laborator dentar.',
     pillars: [
       {
-        title: 'Vizită 3 în 1',
-        text: 'Clinică stomatologică, radiologie digitală și laborator propriu de tehnică dentară.',
+        title: '3 Cabinete Funcționale',
+        text: 'Echipă completă de 8 medici specialiști cu consultații în română și engleză.',
       },
       {
-        title: 'Tratamente personalizate',
-        text: 'Comunicare transparentă și plan terapeutic explicat clar înainte de fiecare etapă.',
+        title: 'Estetică & Implantologie',
+        text: 'Fațete Emax, albire Zoom, implanturi Anyridge/Bredent și reabilitări All-on-4.',
       },
       {
         title: 'Locație centrală',
-        text: 'Str. Știrbei Vodă 94, lângă Parcul Cișmigiu — acces rapid din orice zonă și de la aeroport.',
+        text: 'Str. Știrbei Vodă 94, lângă Parcul Cișmigiu — program clinică L–V 09:00–20:00.',
       },
     ],
     proceduresTitle: 'Proceduri Principale',
-    proceduresSub: 'Abordare multidisciplinară pentru sănătatea și estetica zâmbetului dvs.',
+    proceduresSub: 'Focus clinic pe Estetică Dentară și Implantologie pentru rezultate durabile.',
     learnMore: 'Află mai multe',
-    teamTitle: 'Echipa Medicală',
-    teamSub: 'Medici dedicați excelenței clinice și comunicării clare în RO, EN și FR.',
-    teamCta: 'Vezi întreaga echipă',
-    founderEyebrow: 'TRADIȚIE DIN 1991',
-    founderTitle: 'Experiența Opran — Peste 35 de ani de practică medicală',
+    teamTitle: 'Echipa Medicală (8 Medici)',
+    teamSub: 'Consultații în limbile română și engleză, acoperind toate specialitățile stomatologice.',
+    teamCta: 'Vezi toți cei 8 medici',
+    founderEyebrow: 'TRADIȚIE DIN ANUL 2000',
+    founderTitle: 'Experiența Opran — Peste 25 de ani de continuitate clinică',
     founderBody:
-      'Fiecare pacient este un partener. Echipa noastră lucrează după protocoale aliniate standardelor europene, cu respect pentru timpul pacientului și siguranța fiecărei intervenții.',
-    galleryTitle: 'Galerie & Cazuri Clinice',
-    gallerySub: 'Spațiu pregătit pentru fotografii clinice și cazuri aprobate GDPR/CMSR.',
+      'Fiecare pacient este un partener. Recepția noastră vă stă la dispoziție prin telefon și WhatsApp (0721 842 904) de luni până joi între 10:00 și 19:00.',
+    galleryTitle: 'Clinica & Galerie Foto',
+    gallerySub: 'Cabinete moderne, radiologie digitală și laborator de tehnică dentară pe Str. Știrbei Vodă 94.',
     galleryCta: 'Explorează galeria',
     reviewsTitle: 'Experiența Pacienților',
     contactTitle: 'Ne găsiți în centrul Bucureștiului',
-    contactSub: 'Str. Știrbei Vodă nr. 94, et. 1, Sector 1, București (lângă Parcul Cișmigiu)',
+    contactSub: CLINIC_CONTACT.address,
   },
   en: {
-    heroEyebrow: 'OPRAN DENTAL CLINIC • BUCHAREST • EST. 1991',
-    heroTitle: 'Cosmetic, Implant & Restorative Dentistry in Central Bucharest',
+    heroEyebrow: 'OPRAN DENTAL CLINIC • BUCHAREST • EST. 2000',
+    heroTitle: 'Aesthetic Dentistry & Implantology in Central Bucharest',
     heroSubtitle:
-      'Clinical dentistry, digital radiology, and an in-house dental laboratory under one roof — designed for local patients and international dental travelers.',
-    heroCtaPrimary: 'Schedule a Virtual Consultation',
+      'Three modern treatment suites, 8 specialist doctors consulting in Romanian & English, and integrated dental care for local and international patients.',
+    heroCtaPrimary: 'Book / Virtual Consultation',
     heroCtaSecondary: 'Interactive Cost Estimator',
     introTitle: '3-in-1 Integrated Care: Respecting Your Time & Comfort',
     introBody:
-      'Founded in 1991 by Dr. Matei Opran and led today by Dr. Radu-Eremia Opran, our clinic pairs three decades of medical heritage with a streamlined digital workflow.',
+      'Established in 2000 and led by Dr. Radu-Eremia Opran, our clinic brings together 8 dental specialists, digital radiology, and prosthetic precision under one roof.',
     pillars: [
       {
-        title: '3-in-1 Visit',
-        text: 'Dental clinic, digital intraoral radiology, and in-house dental laboratory in one location.',
+        title: '3 Treatment Suites',
+        text: 'Multidisciplinary team of 8 specialists consulting in English and Romanian.',
       },
       {
-        title: 'Personalized Care',
-        text: 'Clear communication, written treatment plans, and transparent timelines before every visit.',
+        title: 'Aesthetics & Implants',
+        text: 'Emax veneers, Zoom whitening, dental implants, and full-arch All-on-4.',
       },
       {
         title: 'Central Location',
-        text: 'Str. Știrbei Vodă 94, steps from Cișmigiu Park — 25 minutes from Bucharest Airport.',
+        text: 'Str. Știrbei Vodă 94, near Cișmigiu Park — Clinic open Mon–Fri 09:00–20:00.',
       },
     ],
     proceduresTitle: 'Featured Procedures',
-    proceduresSub: 'Multidisciplinary dental care tailored to long-term function and natural aesthetics.',
+    proceduresSub: 'Dedicated focus on Aesthetic Dentistry and Implantology.',
     learnMore: 'Learn More',
-    teamTitle: 'Meet Our Team',
-    teamSub: 'Experienced clinicians committed to gentle care in English, French, and Romanian.',
-    teamCta: 'Meet All Doctors',
-    founderEyebrow: 'HERITAGE SINCE 1991',
-    founderTitle: 'The Opran Standard — Over 35 Years of Clinical Continuity',
+    teamTitle: 'Meet Our 8 Specialists',
+    teamSub: 'Every doctor provides consultations in both English and Romanian.',
+    teamCta: 'View all 8 doctors',
+    founderEyebrow: 'ESTABLISHED IN 2000',
+    founderTitle: 'The Opran Standard — Clinical Continuity & Personal Care',
     founderBody:
-      'We treat every patient as an informed partner, combining Western European clinical protocols with fast, coordinated prosthetic turnaround through our on-site lab.',
-    galleryTitle: 'Smile Gallery',
-    gallerySub: 'Dedicated showcase ready for GDPR & CMSR-consented clinical case photography.',
-    galleryCta: 'Visit Smile Gallery',
+      'Our reception desk answers phone and WhatsApp inquiries (+40 721 842 904) Monday through Thursday, 10:00 – 19:00.',
+    galleryTitle: 'Inside Our Clinic',
+    gallerySub: 'Modern treatment suites, digital radiology, and our Bucharest facility.',
+    galleryCta: 'Visit Photo Gallery',
     reviewsTitle: 'Patient Testimonials',
     contactTitle: 'Visit Our Bucharest Clinic',
-    contactSub: 'Str. Știrbei Vodă 94, 1st Floor, Sector 1, Bucharest (Cișmigiu Park area)',
+    contactSub: CLINIC_CONTACT.address,
   },
   fr: {
-    heroEyebrow: 'CLINIQUE DENTAIRE OPRAN • BUCAREST • EST. 1991',
-    heroTitle: 'Dentisterie Esthétique, Implantologie & Prothèse sur Mesure',
+    heroEyebrow: 'CLINIQUE DENTAIRE OPRAN • BUCAREST • EST. 2000',
+    heroTitle: 'Esthétique Dentaire & Implantologie au Cœur de Bucarest',
     heroSubtitle:
-      'Clinique dentaire, radiologie numérique et laboratoire de prothèse intégré au cœur de Bucarest — un parcours optimisé pour nos patients de France et d’Europe.',
-    heroCtaPrimary: 'Planifier une Téléconsultation',
+      'Trois salles de soins modernes, 8 praticiens spécialistes (roumain & anglais) et un parcours optimisé pour les patients internationaux.',
+    heroCtaPrimary: 'RDV / Téléconsultation',
     heroCtaSecondary: 'Simulateur de Coût',
     introTitle: 'Parcours 3-en-1 : Votre temps et votre sérénité au cœur de nos soins',
     introBody:
-      'Fondée en 1991 par le Dr Matei Opran et dirigée par le Dr Radu-Eremia Opran, la clinique réunit soins dentaires, imagerie et laboratoire interne sous un même toit.',
+      'Fondée en 2000 et dirigée par le Dr Radu-Eremia Opran, la clinique réunit 8 spécialistes, imagerie numérique et prothèse de haute précision.',
     pillars: [
       {
-        title: 'Clinique 3-en-1',
-        text: 'Soins cliniques, radiologie numérique et laboratoire de prothèse intégré sur place.',
+        title: '3 Salles de Soins',
+        text: 'Équipe complète de 8 praticiens spécialistes (consultations en roumain et anglais).',
       },
       {
-        title: 'Transparence totale',
-        text: 'Devis détaillé, explication claire des étapes et accompagnement administratif.',
+        title: 'Esthétique & Implants',
+        text: 'Facettes Emax, blanchiment Zoom, implants dentaires et réhabilitations All-on-4.',
       },
       {
         title: 'Au cœur de Bucarest',
-        text: 'Str. Știrbei Vodă 94, près du Parc Cișmigiu — à 25 minutes de l’aéroport Henri Coandă.',
+        text: 'Str. Știrbei Vodă 94, près du Parc Cișmigiu — Clinique ouverte Lun–Ven 09h00–20h00.',
       },
     ],
     proceduresTitle: 'Soins & Spécialités',
-    proceduresSub: 'Une approche pluridisciplinaire alliant fonction, confort et esthétique naturelle.',
+    proceduresSub: 'Priorité clinique à l’Esthétique Dentaire et à l’Implantologie.',
     learnMore: 'En savoir plus',
-    teamTitle: 'Notre Équipe Médicale',
-    teamSub: 'Des praticiens attentifs à votre écoute en français, anglais et roumain.',
-    teamCta: 'Découvrir l’équipe',
-    founderEyebrow: 'TRADITION DEPUIS 1991',
-    founderTitle: 'L’Exigence Opran — Plus de 35 ans d’expertise clinique',
+    teamTitle: 'Notre Équipe (8 Praticiens)',
+    teamSub: 'Consultations assurées en roumain et en anglais.',
+    teamCta: 'Voir les 8 praticiens',
+    founderEyebrow: 'FONDÉE EN 2000',
+    founderTitle: 'L’Exigence Opran — Plus de 25 ans de continuité clinique',
     founderBody:
-      'Chaque patient est un partenaire. Nous appliquons des protocoles cliniques européens rigoureux afin de réduire les délais tout en garantissant sécurité et précision.',
-    galleryTitle: 'Galerie Sourires',
-    gallerySub: 'Espace dédié aux cas cliniques approuvés (RGPD & déontologie médicale).',
+      'Notre réception vous répond par téléphone et WhatsApp (+40 721 842 904) du lundi au jeudi de 10h00 à 19h00.',
+    galleryTitle: 'La Clinique en Images',
+    gallerySub: 'Salles de soins, radiologie numérique et laboratoire intégré.',
     galleryCta: 'Voir la galerie',
     reviewsTitle: 'Témoignages de Patients',
     contactTitle: 'Nous trouver à Bucarest',
-    contactSub: 'Str. Știrbei Vodă 94, 1er étage, Secteur 1, Bucarest (Parc Cișmigiu)',
+    contactSub: CLINIC_CONTACT.address,
   },
 }
 
@@ -179,11 +182,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const loc = locale as Locale
   const c = HOME_COPY[loc]
   const procedures = FEATURED_PROCEDURES[loc]
+  const featuredDoctors = TEAM_MEMBERS.slice(0, 4)
+  const previewGallery = GALLERY_ITEMS.slice(0, 3)
 
   return (
     <div>
-      {/* 1. NYSI-Inspired Full-Width Hero with Angled Bottom Divider */}
-      <section className="relative bg-gradient-to-br from-[#001931] via-[#003261] to-[#113931] text-white nysi-triangle-bottom pb-24 pt-16 sm:pt-24">
+      {/* 1. NYSI-Inspired Full-Width Hero with Real Clinic Slide & Angled Bottom Divider */}
+      <section className="relative bg-[#001931] text-white nysi-triangle-bottom pb-24 pt-16 sm:pt-24 overflow-hidden">
+        <img
+          src="/images/clinic/slides/slide-1.jpg"
+          alt="Clinica Stomatologică Opran"
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#001931]/90 via-[#003261]/85 to-[#001931]/90" />
+
         <div className="container relative z-10 max-w-4xl text-center space-y-6">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#85c1e5]">
             {c.heroEyebrow}
@@ -240,7 +252,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* 3. Featured Procedures Grid (NYSI Parallax Section Equivalent) */}
+      {/* 3. Featured Procedures Grid */}
       <section className="py-16 bg-[#003261] text-white">
         <div className="container space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-6">
@@ -283,7 +295,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* 4. Meet Our Team + Founder Spotlight */}
+      {/* 4. Meet Our Team (Real Portraits) + Founder Spotlight */}
       <section className="py-16 bg-white">
         <div className="container space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -300,32 +312,31 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TEAM_MEMBERS.map((member) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredDoctors.map((member) => (
               <div
                 key={member.name}
                 className="border border-slate-200 rounded-md overflow-hidden bg-white shadow-sm"
               >
-                <div className="h-44 bg-gradient-to-br from-[#ebeff3] to-slate-200 flex flex-col items-center justify-center text-slate-500 p-4 text-center">
-                  <img
-                    src="/brand/opran-logo.png"
-                    alt={member.name}
-                    className="h-12 w-12 object-contain opacity-30 mb-2"
-                  />
-                  <span className="text-[11px] uppercase tracking-wider font-medium">
-                    Demo Portrait Placeholder
-                  </span>
+                <div className="h-52 bg-[#ebeff3] overflow-hidden">
+                  {member.photo ? (
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : null}
                 </div>
-                <div className="p-5 space-y-2">
-                  <h3 className="text-lg font-semibold text-[#003261]">{member.name}</h3>
+                <div className="p-5 space-y-1.5">
+                  <h3 className="text-base font-semibold text-[#003261]">{member.name}</h3>
                   <p className="text-xs font-medium text-[#5584b1]">{member.role[loc]}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">{member.bio[loc]}</p>
+                  <p className="text-xs text-slate-500">{member.languages[loc]}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Founder Spotlight (NYSI "Dr. Dean Experience" Equivalent) */}
+          {/* Founder Spotlight */}
           <div className="bg-[#ebeff3] rounded-md p-8 sm:p-10 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5584b1]">
@@ -336,17 +347,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {c.founderBody}
               </p>
             </div>
-            <Link
-              href={localizedPath(loc, '/despre-noi')}
-              className="shrink-0 px-6 py-3 bg-[#003261] hover:bg-[#001931] text-white text-sm font-semibold rounded-sm transition-colors"
+            <a
+              href={CLINIC_CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[#003261] hover:bg-[#001931] text-white text-sm font-semibold rounded-sm transition-colors"
             >
-              {c.learnMore}
-            </Link>
+              <MessageCircle className="w-4 h-4 text-emerald-400" />
+              <span>WhatsApp: {CLINIC_CONTACT.phoneDisplay}</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 5. Smile Gallery Section with NYSI Angled Top Divider */}
+      {/* 5. Clinic Gallery Section with NYSI Angled Top Divider */}
       <section className="bg-[#001931] text-white nysi-triangle-top pt-20 pb-16">
         <div className="container space-y-8 text-center">
           <div className="max-w-2xl mx-auto space-y-2">
@@ -354,13 +368,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="text-sm text-slate-300">{c.gallerySub}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[1, 2, 3].map((slot) => (
+            {previewGallery.map((item) => (
               <div
-                key={slot}
-                className="h-48 rounded-md bg-white/5 border border-white/15 flex flex-col items-center justify-center p-6 text-slate-300 text-xs"
+                key={item.src}
+                className="rounded-md overflow-hidden border border-white/15 bg-white/5"
               >
-                <Sparkles className="w-6 h-6 text-[#85c1e5] mb-2" />
-                <span>Smile Gallery Case #{slot} (Demo Placeholder)</span>
+                <img
+                  src={item.src}
+                  alt={item.label[loc]}
+                  className="w-full h-48 object-cover"
+                />
+                <p className="py-3 px-4 text-xs font-medium text-slate-200">{item.label[loc]}</p>
               </div>
             ))}
           </div>
@@ -406,10 +424,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <MapPin className="w-4 h-4 text-[#5584b1] shrink-0" />
               <span>{c.contactSub}</span>
             </p>
-            <p className="text-sm text-slate-600 flex items-center gap-2">
-              <Phone className="w-4 h-4 text-[#5584b1] shrink-0" />
-              <a href="tel:+40213134082" className="font-semibold text-[#003261] hover:underline">
-                +40 21 313 40 82
+            <p className="text-sm text-slate-600 flex items-center gap-4">
+              <a
+                href={CLINIC_CONTACT.phoneHref}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#003261] hover:underline"
+              >
+                <Phone className="w-4 h-4 text-[#5584b1]" />
+                <span>{CLINIC_CONTACT.phoneDisplay}</span>
+              </a>
+              <a
+                href={CLINIC_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
               </a>
             </p>
             <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm h-72 bg-slate-100">

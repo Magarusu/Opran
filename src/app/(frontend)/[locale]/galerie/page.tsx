@@ -1,57 +1,34 @@
 import React from 'react'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-import { Sparkles } from 'lucide-react'
+import { GALLERY_ITEMS } from '@/data/clinic-content'
 
-const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; items: string[] }> = {
+const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
   ro: {
-    eyebrow: 'GALERIE CLINICĂ & CAZURI • DEMO',
-    title: 'Galerie Foto & Cazuri Clinice',
+    eyebrow: 'GALERIE FOTO • CLINICA OPRAN',
+    title: 'Cabinete, Radiologie & Laborator',
     subtitle:
-      'Spațiu pregătit pentru fotografiile clinicii moderne, laboratorului dentar și cazurilor înainte/după aprobate GDPR și CMSR.',
-    items: [
-      'Cabinet stomatologic modern — București',
-      'Cabinete de radiologie digitală',
-      'Laborator propriu de tehnică dentară',
-      'Reabilitare estetică cu fațete ceramice (Demo)',
-      'Reabilitare pe implanturi dentare (Demo)',
-      'Recepție și zonă pacienți internaționali',
-    ],
+      'Imagini din clinica noastră situată pe Str. Știrbei Vodă nr. 94, dotată cu 3 cabinete funcționale, radiologie și laborator de tehnică dentară.',
   },
   en: {
-    eyebrow: 'SMILE GALLERY & CLINIC TOUR • DEMO',
-    title: 'Smile Gallery & Clinical Cases',
+    eyebrow: 'PHOTO GALLERY • OPRAN CLINIC',
+    title: 'Clinical Suites, Radiology & Dental Lab',
     subtitle:
-      'Structured showcase ready for clinic interior photography and GDPR/CMSR-consented before-and-after cases.',
-    items: [
-      'Modern Dental Suite — Bucharest',
-      'Digital Radiology Room',
-      'In-House Dental Laboratory',
-      'Porcelain Veneers Case Study (Demo)',
-      'Implant Restoration Case Study (Demo)',
-      'Patient Reception & Lounge',
-    ],
+      'Inside our central Bucharest clinic on Str. Știrbei Vodă 94 featuring 3 treatment suites, digital radiology, and our dental laboratory.',
   },
   fr: {
-    eyebrow: 'GALERIE SOURIRES & CLINIQUE • DÉMO',
-    title: 'Galerie Sourires & Cas Cliniques',
+    eyebrow: 'GALERIE PHOTO • CLINIQUE OPRAN',
+    title: 'Salles de Soins, Radiologie & Laboratoire',
     subtitle:
-      'Espace prêt pour les photographies de la clinique et les cas avant/après avec consentement RGPD.',
-    items: [
-      'Salle de soins moderne — Bucarest',
-      'Espace de radiologie numérique',
-      'Laboratoire de prothèse dentaire intégré',
-      'Cas esthétique par facettes céramiques (Démo)',
-      'Réhabilitation implantaire (Démo)',
-      'Accueil des patients internationaux',
-    ],
+      'Découvrez notre clinique située Str. Știrbei Vodă 94 à Bucarest : 3 salles de soins, radiologie et laboratoire intégré.',
   },
 }
 
 export default async function GalleryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isValidLocale(locale)) notFound()
-  const c = COPY[locale as Locale]
+  const loc = locale as Locale
+  const c = COPY[loc]
 
   return (
     <div className="bg-white py-14 sm:py-20">
@@ -65,13 +42,21 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {c.items.map((label) => (
+          {GALLERY_ITEMS.map((item) => (
             <div
-              key={label}
-              className="h-56 rounded-md bg-[#ebeff3] border border-slate-200 flex flex-col items-center justify-center p-6 text-center space-y-3"
+              key={item.src}
+              className="rounded-md overflow-hidden border border-slate-200 bg-white shadow-sm group"
             >
-              <Sparkles className="w-7 h-7 text-[#5584b1]" />
-              <p className="text-sm font-medium text-[#003261]">{label}</p>
+              <div className="h-48 overflow-hidden bg-slate-100">
+                <img
+                  src={item.src}
+                  alt={item.label[loc]}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-4">
+                <p className="text-sm font-medium text-[#003261]">{item.label[loc]}</p>
+              </div>
             </div>
           ))}
         </div>

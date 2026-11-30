@@ -1,8 +1,8 @@
 import React from 'react'
 import Link from 'next/link'
 import { type Locale, localizedPath } from '@/lib/i18n'
-import { NAV_LABELS, FOOTER_LABELS } from '@/data/clinic-content'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { NAV_LABELS, FOOTER_LABELS, CLINIC_CONTACT } from '@/data/clinic-content'
+import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
 
 /**
  * NYSI-inspired structured footer.
@@ -27,7 +27,7 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
               <p className="font-semibold text-white tracking-wide uppercase text-sm">
                 Clinica Stomatologică Opran
               </p>
-              <p className="text-xs text-[#85c1e5]">Fondată în 1991 • București</p>
+              <p className="text-xs text-[#85c1e5]">Fondată în 2000 • București</p>
             </div>
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">{ft.tagline}</p>
@@ -95,14 +95,25 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-[#85c1e5] shrink-0" />
-              <a href="tel:+40213134082" className="hover:text-white">
-                +40 21 313 40 82
+              <a href={CLINIC_CONTACT.phoneHref} className="hover:text-white">
+                {CLINIC_CONTACT.phoneDisplay}
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+              <a
+                href={CLINIC_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                WhatsApp: {CLINIC_CONTACT.phoneDisplay}
               </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-[#85c1e5] shrink-0" />
-              <a href="mailto:clinicastomatologicaopran@gmail.com" className="hover:text-white break-all">
-                clinicastomatologicaopran@gmail.com
+              <a href={CLINIC_CONTACT.emailHref} className="hover:text-white break-all">
+                {CLINIC_CONTACT.email}
               </a>
             </li>
           </ul>
@@ -117,6 +128,7 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
             <Clock className="w-4 h-4 text-[#85c1e5] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p>{ft.weekdays}</p>
+              <p className="text-xs text-[#85c1e5]">{ft.reception}</p>
               <p>{ft.weekend}</p>
             </div>
           </div>

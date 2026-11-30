@@ -17,10 +17,10 @@ const COPY: Record<
   }
 > = {
   ro: {
-    eyebrow: 'DESPRE CLINICA OPRAN • DIN 1991',
+    eyebrow: 'DESPRE CLINICA OPRAN • DIN ANUL 2000',
     title: 'Misiune, Tradiție și Excelență Stomatologică',
-    p1: 'Clinica Stomatologică Opran a fost fondată în anul 1991 de Dr. Specialist Matei Opran. Astăzi, tradiția medicală este dusă mai departe de Dr. Specialist Radu-Eremia Opran și echipa clinicii.',
-    p2: 'Țelul nostru este de a oferi tratamente la un înalt standard calitativ, într-un timp optim petrecut de pacient în clinică, prin integrarea cabinetelor clinice, a radiologiei digitale și a laboratorului propriu de tehnică dentară.',
+    p1: 'Clinica Stomatologică Opran a fost înființată în anul 2000 și este condusă de Dr. Radu-Eremia Opran împreună cu o echipă de 8 medici specialiști.',
+    p2: 'Țelul nostru este de a oferi tratamente la un înalt standard calitativ, într-un timp optim petrecut de pacient în cele 3 cabinete funcționale, prin integrarea cabinetelor clinice, a radiologiei și a laboratorului de tehnică dentară.',
     p3: 'Fiecare pacient este un partener: dezvoltăm relația terapeutică pe comunicare clară, explicarea completă a etapelor și acordul informat al pacientului.',
     points: [
       'Tratamente stomatologice personalizate și documentate clar;',
@@ -31,10 +31,10 @@ const COPY: Record<
     cta: 'Programează o consultație',
   },
   en: {
-    eyebrow: 'ABOUT OPRAN DENTAL CLINIC • EST. 1991',
+    eyebrow: 'ABOUT OPRAN DENTAL CLINIC • EST. 2000',
     title: 'Heritage, Precision & Patient-Centered Dentistry',
-    p1: 'Opran Dental Clinic was founded in 1991 by Dr. Matei Opran. Today, the family medical tradition is carried forward by Specialist Dental Surgeon Dr. Radu-Eremia Opran and our multidisciplinary team.',
-    p2: 'Our goal is to deliver high-precision treatments while minimizing chair time through our 3-in-1 model: clinical suites, digital intraoral imaging, and an on-site dental laboratory.',
+    p1: 'Opran Dental Clinic was established in 2000 and is led by Specialist Dental Surgeon Dr. Radu-Eremia Opran alongside a multidisciplinary team of 8 doctors.',
+    p2: 'Our goal is to deliver high-precision treatments across our 3 modern treatment suites while minimizing chair time through integrated clinical care, radiology, and dental lab coordination.',
     p3: 'Every patient is treated as an informed partner through clear communication, transparent treatment plans, and unhurried clinical care.',
     points: [
       'Personalized treatment plans with clear timelines;',
@@ -45,10 +45,10 @@ const COPY: Record<
     cta: 'Schedule a Consultation',
   },
   fr: {
-    eyebrow: 'À PROPOS DE LA CLINIQUE OPRAN • DEPUIS 1991',
+    eyebrow: 'À PROPOS DE LA CLINIQUE OPRAN • DEPUIS 2000',
     title: 'Tradition Médicale et Dentisterie de Précision',
-    p1: 'La Clinique Dentaire Opran a été fondée en 1991 par le Dr Matei Opran. Aujourd’hui, cette tradition d’excellence est poursuivie par le Dr Radu-Eremia Opran et son équipe.',
-    p2: 'Notre objectif est d’offrir des soins de haut niveau tout en optimisant le temps passé au fauteuil grâce à notre modèle intégré 3-en-1 : clinique, imagerie numérique et laboratoire de prothèse.',
+    p1: 'La Clinique Dentaire Opran a été fondée en 2000 et est dirigée par le Dr Radu-Eremia Opran entouré de 8 praticiens spécialistes.',
+    p2: 'Notre objectif est d’offrir des soins de haut niveau au sein de nos 3 salles de soins fonctionnelles tout en optimisant le temps passé au fauteuil.',
     p3: 'Chaque patient est un partenaire : nous privilégions une communication transparente, l’explication détaillée des actes et le consentement éclairé.',
     points: [
       'Plans de traitement personnalisés et devis transparents ;',

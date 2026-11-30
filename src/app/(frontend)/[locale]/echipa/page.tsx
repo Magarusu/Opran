@@ -5,25 +5,25 @@ import { TEAM_MEMBERS } from '@/data/clinic-content'
 
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; langLabel: string }> = {
   ro: {
-    eyebrow: 'ECHIPA MEDICALĂ • DEMO DE CONFIRMAT',
-    title: 'Medici Specialiști & Echipă Clinică',
+    eyebrow: 'ECHIPA MEDICALĂ • 8 MEDICI SPECIALIȘTI',
+    title: 'Echipa Medicală Clinica Opran',
     subtitle:
-      'Lista de mai jos combină datele confirmate din documentele proiectului și arhiva clinicii (2014), urmând a fi actualizată cu fotografiile și biografiile aprobate.',
-    langLabel: 'Limbi vorbite:',
+      'Toți medicii clinicii asigură consultații și tratamente atât în limba română, cât și în limba engleză, în cele 3 cabinete funcționale.',
+    langLabel: 'Limbi consultație:',
   },
   en: {
-    eyebrow: 'MEDICAL TEAM • DEMO ROSTER TBC',
+    eyebrow: 'MEDICAL TEAM • 8 SPECIALIST DOCTORS',
     title: 'Our Doctors & Clinical Team',
     subtitle:
-      'Combining verified project leadership with legacy archive profiles pending 2026 portrait photography and confirmed biographies.',
-    langLabel: 'Languages:',
+      'All 8 doctors provide consultations in both Romanian and English across our 3 modern treatment suites.',
+    langLabel: 'Consultation languages:',
   },
   fr: {
-    eyebrow: 'ÉQUIPE MÉDICALE • LISTE DÉMO À CONFIRMER',
+    eyebrow: 'ÉQUIPE MÉDICALE • 8 PRATICIENS SPÉCIALISTES',
     title: 'Nos Praticiens & Équipe Clinique',
     subtitle:
-      'Profils combinant la direction médicale actuelle et les archives historiques en attente des portraits et biographies 2026 approuvés.',
-    langLabel: 'Langues parlées :',
+      'Nos 8 médecins assurent les consultations en roumain et en anglais au sein de nos 3 salles de soins.',
+    langLabel: 'Langues de consultation :',
   },
 }
 
@@ -35,7 +35,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="bg-white py-14 sm:py-20">
-      <div className="container max-w-5xl space-y-10">
+      <div className="container max-w-6xl space-y-10">
         <div className="space-y-3 border-b border-slate-200 pb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5584b1]">
             {c.eyebrow}
@@ -44,24 +44,33 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
           <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {TEAM_MEMBERS.map((m) => (
-            <div key={m.name} className="border border-slate-200 rounded-md overflow-hidden bg-white">
-              <div className="h-52 bg-[#ebeff3] flex flex-col items-center justify-center text-slate-500 p-4">
-                <img
-                  src="/brand/opran-logo.png"
-                  alt={m.name}
-                  className="h-14 w-14 object-contain opacity-30 mb-2"
-                />
-                <span className="text-[11px] uppercase tracking-wider">Portrait Placeholder</span>
+            <div key={m.name} className="border border-slate-200 rounded-md overflow-hidden bg-white shadow-sm">
+              <div className="h-56 bg-[#ebeff3] flex flex-col items-center justify-center overflow-hidden">
+                {m.photo ? (
+                  <img
+                    src={m.photo}
+                    alt={m.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center text-[#003261] p-4">
+                    <span className="w-16 h-16 rounded-full bg-[#003261] text-white font-semibold text-xl flex items-center justify-center mb-2">
+                      {m.initials}
+                    </span>
+                    <span className="text-[11px] uppercase tracking-wider text-slate-500">
+                      Foto în curs de actualizare
+                    </span>
+                  </div>
+                )}
               </div>
-              <div className="p-5 space-y-2.5">
-                <h2 className="text-lg font-semibold text-[#003261]">{m.name}</h2>
-                <p className="text-xs font-medium text-[#5584b1]">{m.role[loc]}</p>
-                <p className="text-xs text-slate-500">
-                  <strong>{c.langLabel}</strong> {m.languages}
+              <div className="p-5 space-y-2">
+                <h2 className="text-base font-semibold text-[#003261]">{m.name}</h2>
+                <p className="text-xs font-medium text-[#5584b1] leading-snug">{m.role[loc]}</p>
+                <p className="text-xs text-slate-500 pt-1">
+                  <strong>{c.langLabel}</strong> {m.languages[loc]}
                 </p>
-                <p className="text-sm text-slate-600 leading-relaxed">{m.bio[loc]}</p>
               </div>
             </div>
           ))}

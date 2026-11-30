@@ -3,8 +3,8 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { type Locale, localizedPath } from '@/lib/i18n'
-import { DEMO_TARIFFS } from '@/data/clinic-content'
-import { Calculator, Check, RotateCcw, ArrowRight, Info } from 'lucide-react'
+import { TARIFF_CATALOG, CLINIC_CONTACT } from '@/data/clinic-content'
+import { Calculator, Check, RotateCcw, ArrowRight, Info, Phone } from 'lucide-react'
 
 const COPY: Record<
   Locale,
@@ -13,61 +13,61 @@ const COPY: Record<
     title: string
     subtitle: string
     selectHint: string
-    currencyLabel: string
     estimatedTotal: string
     reset: string
     requestPlan: string
+    callWhatsapp: string
     disclaimer: string
     selectedCount: string
   }
 > = {
   ro: {
-    badge: 'DEMO INTERACTIV ETAPA II • TARIFE ORIENTATIVE DE CONFIRMAT',
+    badge: 'CALCULATOR ORIENTATIV • TARIFE 2026 CLINICA OPRAN',
     title: 'Calculator orientativ de costuri',
     subtitle:
       'Selectați procedurile de interes pentru a obține o estimare orientativă transparentă. Nicio selecție nu este transmisă către platforme publicitare.',
     selectHint: 'Selectați procedurile și cantitățile:',
-    currencyLabel: 'Monedă afișată:',
     estimatedTotal: 'Estimare orientativă totală',
     reset: 'Resetează',
     requestPlan: 'Solicită evaluare personalizată',
+    callWhatsapp: 'Sună / WhatsApp',
     disclaimer:
-      'Notă medicală și financiară: Valorile afișate sunt pur orientative (date demo), nu constituie o ofertă medicală sau financiară angajantă și pot varia în urma consultației clinice și a investigațiilor radiologice.',
+      'Notă medicală și financiară: Valorile afișate sunt pur orientative (începând de la, în cazul lucrărilor complexe), nu constituie o ofertă medicală sau financiară angajantă și pot varia în urma consultației clinice.',
     selectedCount: 'proceduri selectate',
   },
   en: {
-    badge: 'STAGE II INTERACTIVE DEMO • INDICATIVE FEES TBC',
+    badge: 'INDICATIVE ESTIMATOR • 2026 OPRAN FEES',
     title: 'Interactive Treatment Cost Estimator',
     subtitle:
       'Select procedures to view a transparent indicative estimate. Your selections stay strictly in your browser and are never shared with ad platforms.',
     selectHint: 'Select procedures and quantities:',
-    currencyLabel: 'Display currency:',
     estimatedTotal: 'Indicative Estimated Total',
     reset: 'Reset',
-    requestPlan: 'Request Personalized Treatment Plan',
+    requestPlan: 'Request Personalized Plan',
+    callWhatsapp: 'Call / WhatsApp',
     disclaimer:
-      'Medical & Financial Notice: Displayed figures are indicative demo estimates only, do not constitute a binding medical or financial offer, and are finalized following clinical examination.',
+      'Medical & Financial Notice: Displayed figures are indicative estimates only ("starting from" for complex restorations), do not constitute a binding offer, and are finalized following clinical examination.',
     selectedCount: 'procedures selected',
   },
   fr: {
-    badge: 'DÉMO INTERACTIVE ÉTAPE II • TARIFS INDICATIFS À CONFIRMER',
+    badge: 'SIMULATEUR INDICATIF • TARIFS 2026 CLINIQUE OPRAN',
     title: 'Simulateur indicatif de coût',
     subtitle:
-      'Sélectionnez les soins souhaités pour obtenir une estimation transparente. Aucune donnée de santé n’est transmise aux plateformes publicitaires.',
+      'Sélectionnez les soins souhaités pour obtenir une estimation transparente. Aucune donnée de santé n’est transmise aux régies publicitaires.',
     selectHint: 'Sélectionnez les actes et quantités :',
-    currencyLabel: 'Devise affichée :',
     estimatedTotal: 'Estimation indicative totale',
     reset: 'Réinitialiser',
     requestPlan: 'Demander un devis personnalisé',
+    callWhatsapp: 'Appeler / WhatsApp',
     disclaimer:
-      'Mention médicale et financière : Les montants affichés sont purement indicatifs (données de démonstration) et ne constituent pas un devis contractuel avant examen clinique.',
+      'Mention médicale et financière : Les montants affichés sont purement indicatifs (« à partir de » pour les réhabilitations complexes) et ne constituent pas un devis contractuel avant examen clinique.',
     selectedCount: 'actes sélectionnés',
   },
 }
 
 export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const c = COPY[locale]
-  const items = DEMO_TARIFFS[locale]
+  const items = TARIFF_CATALOG.filter((t) => t.calculatorEnabled)
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [currency, setCurrency] = useState<'EUR' | 'RON'>(locale === 'ro' ? 'RON' : 'EUR')
 
@@ -91,8 +91,8 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
     })
   }
 
-  const totalRon = items.reduce((sum, item) => sum + item.priceRon * (quantities[item.id] || 0), 0)
-  const totalEur = items.reduce((sum, item) => sum + item.priceEur * (quantities[item.id] || 0), 0)
+  const totalRon = items.reduce((sum, item) => sum + item.unitPriceRon * (quantities[item.id] || 0), 0)
+  const totalEur = items.reduce((sum, item) => sum + item.unitPriceEur * (quantities[item.id] || 0), 0)
   const count = Object.values(quantities).reduce((a, b) => a + b, 0)
 
   return (
@@ -132,7 +132,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
       </div>
 
       <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-3">
+        <div className="lg:col-span-2 space-y-2.5">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
             {c.selectHint}
           </p>
@@ -142,7 +142,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
             return (
               <div
                 key={item.id}
-                className={`flex items-center justify-between gap-4 p-4 rounded border transition-colors ${
+                className={`flex items-center justify-between gap-4 p-3.5 rounded border transition-colors ${
                   active
                     ? 'border-[#003261] bg-[#ebeff3]/60'
                     : 'border-slate-200 hover:border-slate-300'
@@ -164,15 +164,19 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
                   </span>
                   <div>
                     <span className="block text-[11px] uppercase tracking-wider text-[#5584b1] font-semibold">
-                      {item.category}
+                      {item.category[locale]}
                     </span>
-                    <span className="block text-sm font-medium text-slate-900">{item.name}</span>
+                    <span className="block text-sm font-medium text-slate-900">
+                      {item.name[locale]}
+                    </span>
                   </div>
                 </button>
 
                 <div className="flex items-center gap-4 shrink-0">
                   <span className="text-sm font-semibold text-[#003261]">
-                    {currency === 'RON' ? `${item.priceRon} lei` : `~€${item.priceEur}`}
+                    {currency === 'RON'
+                      ? item.priceLabel
+                      : `${item.isRange ? 'from ' : '~'}€${item.unitPriceEur.toLocaleString()}`}
                   </span>
                   {active && (
                     <div className="flex items-center border border-slate-300 rounded bg-white">
@@ -200,7 +204,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
         </div>
 
         {/* Summary Box */}
-        <div className="bg-[#ebeff3] rounded-md p-6 flex flex-col justify-between gap-6 h-fit border border-slate-200">
+        <div className="bg-[#ebeff3] rounded-md p-6 flex flex-col justify-between gap-6 h-fit border border-slate-200 lg:sticky lg:top-24">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#003261]">
               {c.estimatedTotal}
@@ -216,7 +220,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <Link
               href={localizedPath(locale, '/programari')}
               className="w-full inline-flex items-center justify-center gap-2 bg-[#003261] hover:bg-[#001931] text-white text-sm font-semibold px-4 py-3 rounded-sm transition-colors"
@@ -224,6 +228,17 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
               <span>{c.requestPlan}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+            <a
+              href={CLINIC_CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-4 py-2.5 rounded-sm transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              <span>
+                {c.callWhatsapp}: {CLINIC_CONTACT.phoneDisplay}
+              </span>
+            </a>
             <button
               type="button"
               onClick={() => setQuantities({})}

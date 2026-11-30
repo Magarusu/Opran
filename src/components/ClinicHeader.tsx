@@ -4,9 +4,9 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LOCALES, LOCALE_LABELS, type Locale, localizedPath } from '@/lib/i18n'
-import { NAV_LABELS } from '@/data/clinic-content'
+import { NAV_LABELS, CLINIC_CONTACT } from '@/data/clinic-content'
 import { MivHeaderBand } from './MivHeaderBand'
-import { Menu, X, Phone, Video, Calculator } from 'lucide-react'
+import { Menu, X, Phone, Video, Calculator, MessageCircle } from 'lucide-react'
 
 export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -56,13 +56,22 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
         {/* Top Utility Strip (NYSI action bar equivalent) */}
         <div className="border-b border-white/10 bg-[#001931]/60">
           <div className="container py-1.5 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-4 text-slate-200">
+            <div className="flex items-center gap-3 sm:gap-4 text-slate-200">
               <a
-                href="tel:+40213134082"
-                className="inline-flex items-center gap-1.5 hover:text-[#85c1e5] transition-colors"
+                href={CLINIC_CONTACT.phoneHref}
+                className="inline-flex items-center gap-1.5 hover:text-[#85c1e5] transition-colors font-medium"
               >
                 <Phone className="w-3.5 h-3.5 text-[#85c1e5]" />
-                <span>+40 21 313 40 82</span>
+                <span>{CLINIC_CONTACT.phoneDisplay}</span>
+              </a>
+              <a
+                href={CLINIC_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-emerald-300 hover:text-emerald-200 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
               </a>
               <span className="hidden md:inline text-white/30">|</span>
               <span className="hidden md:inline text-slate-300">
@@ -116,7 +125,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
                 Clinica Opran
               </span>
               <span className="block text-[10px] tracking-[0.18em] text-[#85c1e5] uppercase">
-                Est. 1991 • București
+                Est. 2000 • București
               </span>
             </div>
           </Link>
