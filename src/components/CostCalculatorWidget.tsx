@@ -97,24 +97,24 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
 
   return (
     <div className="bg-white border border-slate-200 rounded-md shadow-sm overflow-hidden">
-      <div className="bg-[#113931] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#2E6B5A] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#2D7A68]/40 text-[#8ED1C0] px-2.5 py-1 rounded">
+          <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#4F8F77]/40 text-[#CBE5DA] px-2.5 py-1 rounded">
             {c.badge}
           </span>
           <h2 className="text-2xl font-semibold flex items-center gap-2.5">
-            <Calculator className="w-6 h-6 text-[#8ED1C0]" />
+            <Calculator className="w-6 h-6 text-[#CBE5DA]" />
             <span>{c.title}</span>
           </h2>
           <p className="text-sm text-slate-200 max-w-2xl">{c.subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 bg-[#0A241F] p-1 rounded">
+        <div className="flex items-center gap-2 shrink-0 bg-[#235446] p-1 rounded">
           <button
             type="button"
             onClick={() => setCurrency('RON')}
             className={`px-3 py-1 text-xs font-semibold rounded transition-colors ${
-              currency === 'RON' ? 'bg-[#2D7A68] text-white' : 'text-slate-300 hover:text-white'
+              currency === 'RON' ? 'bg-[#4F8F77] text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             RON
@@ -123,7 +123,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
             type="button"
             onClick={() => setCurrency('EUR')}
             className={`px-3 py-1 text-xs font-semibold rounded transition-colors ${
-              currency === 'EUR' ? 'bg-[#2D7A68] text-white' : 'text-slate-300 hover:text-white'
+              currency === 'EUR' ? 'bg-[#4F8F77] text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             EUR
@@ -144,7 +144,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
                 key={item.id}
                 className={`flex items-center justify-between gap-4 p-3.5 rounded border transition-colors ${
                   active
-                    ? 'border-[#113931] bg-[#EFF5F2]/60'
+                    ? 'border-[#2E6B5A] bg-[#F4F7F4]/60'
                     : 'border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -156,14 +156,14 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
                   <span
                     className={`w-5 h-5 rounded flex items-center justify-center border shrink-0 ${
                       active
-                        ? 'bg-[#113931] border-[#113931] text-white'
+                        ? 'bg-[#2E6B5A] border-[#2E6B5A] text-white'
                         : 'border-slate-300 bg-white'
                     }`}
                   >
                     {active && <Check className="w-3.5 h-3.5" />}
                   </span>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-[#2D7A68] font-semibold">
+                    <span className="block text-[11px] uppercase tracking-wider text-[#4F8F77] font-semibold">
                       {item.category[locale]}
                     </span>
                     <span className="block text-sm font-medium text-slate-900">
@@ -173,7 +173,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
                 </button>
 
                 <div className="flex items-center gap-4 shrink-0">
-                  <span className="text-sm font-semibold text-[#113931]">
+                  <span className="text-sm font-semibold text-[#2E6B5A]">
                     {currency === 'RON'
                       ? item.priceLabel
                       : `${item.isRange ? 'from ' : '~'}€${item.unitPriceEur.toLocaleString()}`}
@@ -204,12 +204,12 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
         </div>
 
         {/* Summary Box */}
-        <div className="bg-[#EFF5F2] rounded-md p-6 flex flex-col justify-between gap-6 h-fit border border-slate-200 lg:sticky lg:top-24">
+        <div className="bg-[#F4F7F4] rounded-md p-6 flex flex-col justify-between gap-6 h-fit border border-slate-200 lg:sticky lg:top-24">
           <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#113931]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#2E6B5A]">
               {c.estimatedTotal}
             </p>
-            <div className="text-4xl font-bold text-[#113931]">
+            <div className="text-4xl font-bold text-[#2E6B5A]">
               {currency === 'RON' ? `${totalRon.toLocaleString()} lei` : `~€${totalEur.toLocaleString()}`}
             </div>
             <p className="text-xs text-slate-600">
@@ -223,7 +223,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
           <div className="space-y-2.5">
             <Link
               href={localizedPath(locale, '/programari')}
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#113931] hover:bg-[#0A241F] text-white text-sm font-semibold px-4 py-3 rounded-sm transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-4 py-3 rounded-sm transition-colors"
             >
               <span>{c.requestPlan}</span>
               <ArrowRight className="w-4 h-4" />
@@ -250,7 +250,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
           </div>
 
           <div className="flex items-start gap-2 text-[11px] text-slate-600 border-t border-slate-300 pt-4 leading-relaxed">
-            <Info className="w-4 h-4 text-[#2D7A68] shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 text-[#4F8F77] shrink-0 mt-0.5" />
             <p>{c.disclaimer}</p>
           </div>
         </div>

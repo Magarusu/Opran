@@ -70,10 +70,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <div className="bg-white py-14 sm:py-20">
       <div className="container max-w-4xl space-y-10">
         <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2D7A68]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#113931]">{c.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
         </div>
 
         <div className="space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
@@ -82,10 +82,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p>{c.p3}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#EFF5F2] p-6 sm:p-8 rounded-md border border-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F4F7F4] p-6 sm:p-8 rounded-md border border-slate-200">
           {c.points.map((pt, i) => (
             <div key={pt} className="flex items-start gap-3">
-              <div className="w-7 h-7 rounded-full bg-[#113931] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-7 h-7 rounded-full bg-[#2E6B5A] text-white flex items-center justify-center shrink-0 mt-0.5">
                 {i % 3 === 0 && <Award className="w-3.5 h-3.5" />}
                 {i % 3 === 1 && <Clock className="w-3.5 h-3.5" />}
                 {i % 3 === 2 && <ShieldCheck className="w-3.5 h-3.5" />}
@@ -98,7 +98,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div>
           <Link
             href={localizedPath(loc, '/programari')}
-            className="inline-flex items-center gap-2 bg-[#113931] hover:bg-[#0A241F] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
           >
             <span>{c.cta}</span>
             <ArrowRight className="w-4 h-4" />

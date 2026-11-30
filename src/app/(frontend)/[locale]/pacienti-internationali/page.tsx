@@ -105,10 +105,10 @@ export default async function InternationalPatientsPage({
     <div className="bg-white py-14 sm:py-20">
       <div className="container max-w-5xl space-y-12">
         <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2D7A68]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#113931]">{c.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
           <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
         </div>
 
@@ -116,15 +116,15 @@ export default async function InternationalPatientsPage({
           {c.steps.map((s, idx) => (
             <div
               key={s.title}
-              className="p-6 rounded-md bg-[#EFF5F2] border border-slate-200 space-y-2.5"
+              className="p-6 rounded-md bg-[#F4F7F4] border border-slate-200 space-y-2.5"
             >
-              <div className="w-9 h-9 rounded-full bg-[#113931] text-white flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#2E6B5A] text-white flex items-center justify-center">
                 {idx === 0 && <Video className="w-4 h-4" />}
                 {idx === 1 && <Plane className="w-4 h-4" />}
                 {idx === 2 && <Building2 className="w-4 h-4" />}
                 {idx === 3 && <FileCheck2 className="w-4 h-4" />}
               </div>
-              <h2 className="text-lg font-semibold text-[#113931]">{s.title}</h2>
+              <h2 className="text-lg font-semibold text-[#2E6B5A]">{s.title}</h2>
               <p className="text-sm text-slate-700 leading-relaxed">{s.body}</p>
             </div>
           ))}
@@ -133,7 +133,7 @@ export default async function InternationalPatientsPage({
         <div>
           <Link
             href={localizedPath(loc, '/programari')}
-            className="inline-flex items-center gap-2 bg-[#113931] hover:bg-[#0A241F] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
           >
             <span>{c.cta}</span>
             <ArrowRight className="w-4 h-4" />

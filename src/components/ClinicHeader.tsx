@@ -49,19 +49,19 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
 
       {/* NYSI-Inspired Deep Navy Sticky Bar */}
       <div
-        className={`w-full transition-shadow duration-300 bg-[#113931] text-white ${
+        className={`w-full transition-shadow duration-300 bg-[#2E6B5A] text-white ${
           scrolled ? 'fixed top-0 left-0 right-0 shadow-lg z-50' : 'relative'
         }`}
       >
         {/* Top Utility Strip (NYSI action bar equivalent) */}
-        <div className="border-b border-white/10 bg-[#0A241F]/60">
+        <div className="border-b border-white/10 bg-[#235446]/60">
           <div className="container py-1.5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-3 sm:gap-4 text-slate-200">
               <a
                 href={CLINIC_CONTACT.phoneHref}
-                className="inline-flex items-center gap-1.5 hover:text-[#8ED1C0] transition-colors font-medium"
+                className="inline-flex items-center gap-1.5 hover:text-[#CBE5DA] transition-colors font-medium"
               >
-                <Phone className="w-3.5 h-3.5 text-[#8ED1C0]" />
+                <Phone className="w-3.5 h-3.5 text-[#CBE5DA]" />
                 <span>{CLINIC_CONTACT.phoneDisplay}</span>
               </a>
               <a
@@ -82,9 +82,9 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
             <div className="flex items-center gap-3">
               <Link
                 href={localizedPath(locale, '/calculator-costuri')}
-                className="hidden sm:inline-flex items-center gap-1 text-slate-200 hover:text-[#8ED1C0] transition-colors"
+                className="hidden sm:inline-flex items-center gap-1 text-slate-200 hover:text-[#CBE5DA] transition-colors"
               >
-                <Calculator className="w-3.5 h-3.5 text-[#8ED1C0]" />
+                <Calculator className="w-3.5 h-3.5 text-[#CBE5DA]" />
                 <span>{t.calculator}</span>
               </Link>
               <span className="hidden sm:inline text-white/25">|</span>
@@ -96,7 +96,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
                     href={switchLocaleHref(loc)}
                     className={`px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider transition-colors ${
                       loc === locale
-                        ? 'bg-[#2D7A68] text-white'
+                        ? 'bg-[#4F8F77] text-white'
                         : 'text-slate-300 hover:text-white hover:bg-white/10'
                     }`}
                   >
@@ -124,7 +124,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
               <span className="block text-sm sm:text-base font-semibold tracking-wide text-white uppercase">
                 Clinica Opran
               </span>
-              <span className="block text-[10px] tracking-[0.18em] text-[#8ED1C0] uppercase">
+              <span className="block text-[10px] tracking-[0.18em] text-[#CBE5DA] uppercase">
                 Est. 2000 • București
               </span>
             </div>
@@ -140,8 +140,8 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
                   href={item.href}
                   className={`py-1 transition-colors whitespace-nowrap border-b-2 ${
                     active
-                      ? 'text-white border-[#8ED1C0]'
-                      : 'text-slate-200 border-transparent hover:text-white hover:border-[#2D7A68]'
+                      ? 'text-white border-[#CBE5DA]'
+                      : 'text-slate-200 border-transparent hover:text-white hover:border-[#4F8F77]'
                   }`}
                 >
                   {item.label}
@@ -154,7 +154,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
           <div className="flex items-center gap-2.5">
             <Link
               href={localizedPath(locale, '/programari')}
-              className="hidden sm:inline-flex items-center gap-2 bg-[#2D7A68] hover:bg-[#236152] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-sm transition-colors shadow-sm whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-sm transition-colors shadow-sm whitespace-nowrap"
             >
               <Video className="w-4 h-4" />
               <span>{t.bookCta}</span>
@@ -173,7 +173,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="xl:hidden bg-[#0A241F] border-t border-white/10">
+          <div className="xl:hidden bg-[#235446] border-t border-white/10">
             <div className="container py-4 flex flex-col gap-2">
               {navItems.map((item) => (
                 <Link
@@ -196,7 +196,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
                 <Link
                   href={localizedPath(locale, '/programari')}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2.5 px-4 rounded bg-[#2D7A68] text-white text-sm font-semibold text-center"
+                  className="py-2.5 px-4 rounded bg-[#4F8F77] text-white text-sm font-semibold text-center"
                 >
                   {t.bookCta}
                 </Link>

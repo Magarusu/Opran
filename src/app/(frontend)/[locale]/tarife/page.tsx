@@ -53,10 +53,10 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
     <div className="bg-white py-14 sm:py-20">
       <div className="container max-w-4xl space-y-10">
         <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2D7A68]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#113931]">{c.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
           <p className="text-slate-600">{c.subtitle}</p>
         </div>
 
@@ -65,12 +65,12 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
             const rows = TARIFF_CATALOG.filter((item) => item.category[loc] === cat)
             return (
               <div key={cat} className="overflow-x-auto border border-slate-200 rounded-md">
-                <div className="bg-[#113931] text-white px-4 py-3 text-sm font-semibold uppercase tracking-wider">
+                <div className="bg-[#2E6B5A] text-white px-4 py-3 text-sm font-semibold uppercase tracking-wider">
                   {cat}
                 </div>
                 <table className="w-full text-sm text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#EFF5F2] text-[#113931] text-xs uppercase tracking-wider">
+                    <tr className="bg-[#F4F7F4] text-[#2E6B5A] text-xs uppercase tracking-wider">
                       <th className="p-3.5 font-semibold">{c.colProc}</th>
                       <th className="p-3.5 font-semibold text-right w-40">{c.colRon}</th>
                       <th className="p-3.5 font-semibold text-right w-36">{c.colEur}</th>
@@ -78,9 +78,9 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
                   </thead>
                   <tbody>
                     {rows.map((r) => (
-                      <tr key={r.id} className="border-t border-slate-200 hover:bg-[#EFF5F2]/40">
+                      <tr key={r.id} className="border-t border-slate-200 hover:bg-[#F4F7F4]/40">
                         <td className="p-3.5 font-medium text-slate-900">{r.name[loc]}</td>
-                        <td className="p-3.5 text-right font-semibold text-[#113931] whitespace-nowrap">
+                        <td className="p-3.5 text-right font-semibold text-[#2E6B5A] whitespace-nowrap">
                           {r.priceLabel}
                         </td>
                         <td className="p-3.5 text-right text-slate-600 whitespace-nowrap">
@@ -98,7 +98,7 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
         <div>
           <Link
             href={localizedPath(loc, '/calculator-costuri')}
-            className="inline-flex items-center gap-2 bg-[#113931] hover:bg-[#0A241F] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
           >
             <Calculator className="w-4 h-4" />
             <span>{c.cta}</span>

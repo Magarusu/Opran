@@ -40,10 +40,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     <div className="bg-white py-14 sm:py-20">
       <div className="container max-w-5xl space-y-12">
         <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2D7A68]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#113931]">{c.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
           <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
         </div>
 
@@ -51,10 +51,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           {list.map((item) => (
             <div
               key={item.title}
-              className="p-6 rounded-md border border-slate-200 bg-[#EFF5F2]/40 space-y-2.5"
+              className="p-6 rounded-md border border-slate-200 bg-[#F4F7F4]/40 space-y-2.5"
             >
-              <h2 className="text-lg font-semibold text-[#113931] flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#2D7A68] shrink-0" />
+              <h2 className="text-lg font-semibold text-[#2E6B5A] flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#4F8F77] shrink-0" />
                 <span>{item.title}</span>
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed pl-7">{item.summary}</p>
@@ -65,7 +65,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
         <div className="pt-2">
           <Link
             href={localizedPath(loc, '/calculator-costuri')}
-            className="inline-flex items-center gap-2 bg-[#113931] hover:bg-[#0A241F] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
           >
             <span>{c.cta}</span>
             <ArrowRight className="w-4 h-4" />

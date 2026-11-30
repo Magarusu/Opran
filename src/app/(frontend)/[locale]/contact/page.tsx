@@ -56,24 +56,24 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <div className="bg-white py-14 sm:py-20">
       <div className="container max-w-5xl space-y-10">
         <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2D7A68]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#113931]">{c.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
           <p className="text-slate-600">{c.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="space-y-6 bg-[#EFF5F2] p-6 sm:p-8 rounded-md border border-slate-200">
-            <h2 className="text-lg font-semibold text-[#113931]">{c.addressTitle}</h2>
+          <div className="space-y-6 bg-[#F4F7F4] p-6 sm:p-8 rounded-md border border-slate-200">
+            <h2 className="text-lg font-semibold text-[#2E6B5A]">{c.addressTitle}</h2>
             <ul className="space-y-3 text-sm text-slate-700">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#2D7A68] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#4F8F77] shrink-0 mt-0.5" />
                 <span>{CLINIC_CONTACT.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#2D7A68] shrink-0" />
-                <a href={CLINIC_CONTACT.phoneHref} className="font-semibold text-[#113931]">
+                <Phone className="w-4 h-4 text-[#4F8F77] shrink-0" />
+                <a href={CLINIC_CONTACT.phoneHref} className="font-semibold text-[#2E6B5A]">
                   {CLINIC_CONTACT.phoneDisplay}
                 </a>
               </li>
@@ -89,13 +89,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#2D7A68] shrink-0" />
-                <a href={CLINIC_CONTACT.emailHref} className="text-[#113931]">
+                <Mail className="w-4 h-4 text-[#4F8F77] shrink-0" />
+                <a href={CLINIC_CONTACT.emailHref} className="text-[#2E6B5A]">
                   {CLINIC_CONTACT.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5 pt-2">
-                <Clock className="w-4 h-4 text-[#2D7A68] shrink-0 mt-0.5" />
+                <Clock className="w-4 h-4 text-[#4F8F77] shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1 text-slate-600">
                   <p>{ft.weekdays}</p>
                   <p>{ft.reception}</p>
@@ -104,13 +104,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             </ul>
 
             <div className="pt-4 border-t border-slate-300 space-y-2.5">
-              <h3 className="text-sm font-semibold text-[#113931]">{c.transportTitle}</h3>
+              <h3 className="text-sm font-semibold text-[#2E6B5A]">{c.transportTitle}</h3>
               <p className="text-xs text-slate-600 flex items-center gap-2">
-                <Train className="w-4 h-4 text-[#2D7A68]" />
+                <Train className="w-4 h-4 text-[#4F8F77]" />
                 <span>{c.metro}</span>
               </p>
               <p className="text-xs text-slate-600 flex items-center gap-2">
-                <Bus className="w-4 h-4 text-[#2D7A68]" />
+                <Bus className="w-4 h-4 text-[#4F8F77]" />
                 <span>{c.bus}</span>
               </p>
             </div>

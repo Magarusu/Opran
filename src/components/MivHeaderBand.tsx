@@ -58,7 +58,7 @@ export const MivHeaderBand: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         <Link
           href={`/${locale}/proiect-ue`}
-          className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-medium text-[#113931] hover:text-[#2D7A68] transition-colors whitespace-nowrap border border-[#113931]/20 rounded-full px-3 py-1 bg-[#EFF5F2]/60"
+          className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2E6B5A] hover:text-[#4F8F77] transition-colors whitespace-nowrap border border-[#2E6B5A]/20 rounded-full px-3 py-1 bg-[#F4F7F4]/60"
         >
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#003399]" />
           <span>MySMIS 339392</span>

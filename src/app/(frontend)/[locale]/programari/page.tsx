@@ -8,7 +8,7 @@ export default async function BookingPage({ params }: { params: Promise<{ locale
   if (!isValidLocale(locale)) notFound()
 
   return (
-    <div className="bg-[#EFF5F2] py-12 sm:py-16">
+    <div className="bg-[#F4F7F4] py-12 sm:py-16">
       <div className="container max-w-5xl">
         <BookingWidget locale={locale as Locale} />
       </div>
