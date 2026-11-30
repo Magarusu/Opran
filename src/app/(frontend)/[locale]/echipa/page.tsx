@@ -47,7 +47,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {TEAM_MEMBERS.map((m) => (
             <div key={m.name} className="border border-slate-200 rounded-md overflow-hidden bg-white shadow-sm">
-              <div className="h-56 bg-[#F4F7F4] flex flex-col items-center justify-center overflow-hidden">
+              <div className="aspect-square bg-[#F4F7F4] flex flex-col items-center justify-center overflow-hidden">
                 {m.photo ? (
                   <img
                     src={m.photo}

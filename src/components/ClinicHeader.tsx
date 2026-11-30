@@ -47,13 +47,13 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
       {/* Mandatory MIV PR BI 2021-2027 Band (scrolls away naturally; always visible at top on load) */}
       <MivHeaderBand locale={locale} />
 
-      {/* NYSI-Inspired Deep Navy Sticky Bar */}
+      {/* Sticky Navigation Bar */}
       <div
         className={`w-full transition-shadow duration-300 bg-[#2E6B5A] text-white ${
           scrolled ? 'fixed top-0 left-0 right-0 shadow-lg z-50' : 'relative'
         }`}
       >
-        {/* Top Utility Strip (NYSI action bar equivalent) */}
+        {/* Top Utility Strip */}
         <div className="border-b border-white/10 bg-[#235446]/60">
           <div className="container py-1.5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-3 sm:gap-4 text-slate-200">

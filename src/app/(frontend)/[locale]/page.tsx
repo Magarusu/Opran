@@ -187,56 +187,54 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div>
-      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (Top 75%+ completely clean) */}
+      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (stacked vertically on mobile, 3-col 777px on desktop) */}
       <section className="w-full bg-white overflow-hidden">
-        <div className="grid grid-cols-3 h-[360px] sm:h-[500px] lg:h-[620px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 md:h-[777px]">
           <img
-            src="/images/clinic/hero/smile-1.jpg"
+            src="/images/clinic/hero/smile-1.png"
             alt="Natural radiant smile"
-            className="w-full h-full object-cover object-[center_20%]"
+            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
           />
           <img
-            src="/images/clinic/hero/smile-2.jpg"
+            src="/images/clinic/hero/smile-2.png"
             alt="Confident natural smile"
-            className="w-full h-full object-cover object-[center_20%]"
+            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
           />
           <img
-            src="/images/clinic/hero/smile-3.jpg"
+            src="/images/clinic/hero/smile-3.png"
             alt="Healthy vibrant smile"
-            className="w-full h-full object-cover object-[center_20%]"
+            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
           />
         </div>
       </section>
 
-      {/* 2. Hero Headline & CTA Band: straddles ~25% over bottom of images and continues below (50/50) */}
-      <section className="relative z-10 -mt-24 sm:-mt-32 lg:-mt-40 pb-6">
-        <div className="container max-w-5xl">
-          <div className="bg-gradient-to-br from-[#235446]/95 via-[#2E6B5A]/95 to-[#235446]/95 backdrop-blur-sm text-white rounded-sm shadow-2xl px-6 sm:px-12 py-10 sm:py-12 text-center space-y-5">
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
-              {c.heroEyebrow}
-            </p>
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
-              {c.heroTitle}
-            </h1>
-            <p className="text-sm sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
-              {c.heroSubtitle}
-            </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <Link
-                href={localizedPath(loc, '/programari')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-lg"
-              >
-                <Video className="w-4 h-4" />
-                <span>{c.heroCtaPrimary}</span>
-              </Link>
-              <Link
-                href={localizedPath(loc, '/calculator-costuri')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
-              >
-                <Calculator className="w-4 h-4" />
-                <span>{c.heroCtaSecondary}</span>
-              </Link>
-            </div>
+      {/* 2. Full-Width Hero Headline & CTA Band with Translucent Gradient Overlay */}
+      <section className="relative z-10 mt-0 md:-mt-44 bg-gradient-to-br from-[#235446]/80 via-[#2E6B5A]/75 to-[#235446]/90 backdrop-blur-[2px] text-white clinic-triangle-bottom pt-10 sm:pt-14 pb-24">
+        <div className="container max-w-4xl text-center space-y-5">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
+            {c.heroEyebrow}
+          </p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
+            {c.heroTitle}
+          </h1>
+          <p className="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
+            {c.heroSubtitle}
+          </p>
+          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <Link
+              href={localizedPath(loc, '/programari')}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-lg"
+            >
+              <Video className="w-4 h-4" />
+              <span>{c.heroCtaPrimary}</span>
+            </Link>
+            <Link
+              href={localizedPath(loc, '/calculator-costuri')}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>{c.heroCtaSecondary}</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -334,7 +332,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 key={member.name}
                 className="border border-slate-200 rounded-md overflow-hidden bg-white shadow-sm"
               >
-                <div className="h-52 bg-[#F4F7F4] overflow-hidden">
+                <div className="aspect-square bg-[#F4F7F4] overflow-hidden">
                   {member.photo ? (
                     <img
                       src={member.photo}
@@ -376,8 +374,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* 5. Clinic Gallery Section with NYSI Angled Top Divider */}
-      <section className="bg-[#235446] text-white nysi-triangle-top pt-20 pb-16">
+      {/* 5. Clinic Gallery Section with Angled Top Divider */}
+      <section className="bg-[#235446] text-white clinic-triangle-top pt-20 pb-16">
         <div className="container space-y-8 text-center">
           <div className="max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl sm:text-3xl font-semibold">{c.galleryTitle}</h2>

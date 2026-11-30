@@ -5,7 +5,7 @@ import { NAV_LABELS, FOOTER_LABELS, CLINIC_CONTACT } from '@/data/clinic-content
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
 
 /**
- * NYSI-inspired structured footer.
+ * Structured multi-column clinic footer.
  * MIV compliance: ZERO developer/agency attribution ("Website realizat de...") anywhere in footer.
  */
 export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {

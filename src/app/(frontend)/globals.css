@@ -48,10 +48,10 @@
 }
 
 @layer utilities {
-  .nysi-triangle-bottom {
+  .clinic-triangle-bottom {
     clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
   }
-  .nysi-triangle-top {
+  .clinic-triangle-top {
     clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 100%, 0 100%);
   }
   .container {
