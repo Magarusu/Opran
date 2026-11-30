@@ -187,9 +187,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div>
-      {/* 1. NYSI-Inspired 3-Panel Lifestyle Smile Triptych Hero with Angled Bottom Divider */}
-      <section className="relative bg-[#235446] text-white nysi-triangle-bottom pb-24 pt-16 sm:pt-24 overflow-hidden">
-        <div className="absolute inset-0 grid grid-cols-3">
+      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (No Gradient Overlay) */}
+      <section className="w-full bg-white overflow-hidden">
+        <div className="grid grid-cols-3 h-[260px] sm:h-[380px] lg:h-[480px]">
           <img
             src="/images/clinic/hero/smile-1.jpg"
             alt="Natural radiant smile"
@@ -206,19 +206,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             className="w-full h-full object-cover object-top"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#235446]/75 via-[#2E6B5A]/65 to-[#235446]/85" />
+      </section>
 
-        <div className="container relative z-10 max-w-4xl text-center space-y-6">
+      {/* 2. Hero Headline & CTA Band Below Banner (Warm Sage-Green Gradient + NYSI Angled Bottom) */}
+      <section className="bg-gradient-to-br from-[#235446] via-[#2E6B5A] to-[#235446] text-white nysi-triangle-bottom pt-12 sm:pt-16 pb-24">
+        <div className="container max-w-4xl text-center space-y-5">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
             {c.heroEyebrow}
           </p>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
             {c.heroTitle}
           </h1>
-          <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
             {c.heroSubtitle}
           </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
               href={localizedPath(loc, '/programari')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-lg"
@@ -228,7 +230,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Link>
             <Link
               href={localizedPath(loc, '/calculator-costuri')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
             >
               <Calculator className="w-4 h-4" />
               <span>{c.heroCtaSecondary}</span>
