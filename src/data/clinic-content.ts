@@ -587,7 +587,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Dr. Andrei Grama',
     initials: 'AG',
-    photo: null,
+    photo: '/images/clinic/doctors/dr-andrei-grama.jpg',
     hasCv: false,
     serviceIds: [],
     role: {
@@ -613,7 +613,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Dr. George Stuparu',
     initials: 'GS',
-    photo: null,
+    photo: '/images/clinic/doctors/dr-george-stuparu.png',
     hasCv: false,
     serviceIds: [],
     role: {
