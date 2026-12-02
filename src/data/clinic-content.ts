@@ -263,105 +263,142 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
   ],
 }
 
-export const ALL_SPECIALTIES: Record<Locale, { title: string; summary: string }[]> = {
+export type SpecialtyId =
+  | 'aesthetics'
+  | 'implantology'
+  | 'prosthetics'
+  | 'periodontics'
+  | 'orthodontics'
+  | 'endodontics'
+  | 'surgery'
+  | 'prevention'
+
+export const ALL_SPECIALTIES: Record<
+  Locale,
+  { id: SpecialtyId; title: string; summary: string }[]
+> = {
   ro: [
     {
+      id: 'aesthetics',
       title: 'Estetică Dentară & Albire',
       summary: 'Fațete ceramice Emax, albire profesională în cabinet (lampa Zoom) sau la domiciliu.',
     },
     {
+      id: 'implantology',
       title: 'Implantologie & Reabilitare All-on-4',
       summary: 'Implanturi dentare, sinus lift, adiție osoasă, PRGF și lucrări fixe All-on-4.',
     },
     {
+      id: 'prosthetics',
       title: 'Protetică Dentară',
       summary: 'Coroane full zirconiu, ceramică Emax și coroane pe implant.',
     },
     {
+      id: 'periodontics',
       title: 'Parodontologie',
       summary: 'Parodontometrie, chiuretaj subgingival în câmp închis/deschis și grefe gingivale.',
     },
     {
+      id: 'orthodontics',
       title: 'Ortodonție și Ortopedie Dento-Facială',
       summary: 'Aparate fixe metalice/fizionomice și tratamente cu alignere transparente.',
     },
     {
+      id: 'endodontics',
       title: 'Endodonție',
       summary: 'Tratamente endodontice cu condensare la cald (1–3 canale) și drenaj endodontic.',
     },
     {
+      id: 'surgery',
       title: 'Chirurgie Orală și Maxilo-Facială',
       summary: 'Extracții simple/chirurgicale, molari de minte incluși și rezecții apicale.',
     },
     {
+      id: 'prevention',
       title: 'Profilaxie, Odontoterapie & Pedodonție',
       summary: 'Igienizare completă (ultrasunete, airflow, fluorizare), obturații și îngrijire copii.',
     },
   ],
   en: [
     {
+      id: 'aesthetics',
       title: 'Aesthetic Dentistry & Whitening',
       summary: 'Emax porcelain veneers, professional in-office Zoom whitening, and take-home kits.',
     },
     {
+      id: 'implantology',
       title: 'Implantology & All-on-4',
       summary: 'Dental implants, sinus lifts, bone augmentation, PRGF, and full-arch All-on-4.',
     },
     {
+      id: 'prosthetics',
       title: 'Prosthodontics',
       summary: 'Full zirconia crowns, Emax ceramic restorations, and implant-supported crowns.',
     },
     {
+      id: 'periodontics',
       title: 'Periodontics',
       summary: 'Periodontal charting, closed/open subgingival curettage, and gum grafting.',
     },
     {
+      id: 'orthodontics',
       title: 'Orthodontics & Dentofacial Orthopedics',
       summary: 'Fixed metal/aesthetic braces and clear aligner therapy.',
     },
     {
+      id: 'endodontics',
       title: 'Endodontics',
       summary: 'Warm vertical condensation root canal therapy (1–3 canals).',
     },
     {
+      id: 'surgery',
       title: 'Oral & Maxillofacial Surgery',
       summary: 'Simple/surgical extractions, impacted wisdom teeth, and apicoectomy.',
     },
     {
+      id: 'prevention',
       title: 'Prevention, Restorative & Pediatric Care',
       summary: 'Ultrasonic scaling, Airflow, composite fillings, and gentle pediatric dentistry.',
     },
   ],
   fr: [
     {
+      id: 'aesthetics',
       title: 'Esthétique Dentaire & Blanchiment',
       summary: 'Facettes céramiques Emax et éclaircissement professionnel au fauteuil ou à domicile.',
     },
     {
+      id: 'implantology',
       title: 'Implantologie & All-on-4',
       summary: 'Implants dentaires, sinus lift, greffes osseuses, PRGF et prothèses complètes All-on-4.',
     },
     {
+      id: 'prosthetics',
       title: 'Prothèse Dentaire',
       summary: 'Couronnes tout-zircone, céramique Emax et couronnes sur implant.',
     },
     {
+      id: 'periodontics',
       title: 'Parodontologie',
       summary: 'Bilan parodontal, curetage sous-gingival et greffes gingivales.',
     },
     {
+      id: 'orthodontics',
       title: 'Orthodontie',
       summary: 'Appareils fixes métalliques/esthétiques et aligneurs transparents.',
     },
     {
+      id: 'endodontics',
       title: 'Endodontie',
       summary: 'Traitements canalaires par condensation à chaud (1 à 3 canaux).',
     },
     {
+      id: 'surgery',
       title: 'Chirurgie Orale et Maxillo-Faciale',
       summary: 'Extractions simples et chirurgicales, dents de sagesse incluses, résections apicales.',
     },
     {
+      id: 'prevention',
       title: 'Prophylaxie, Soins Conservateurs & Pédodontie',
       summary: 'Détartrage ultrasonique, Airflow, composites et soins pour enfants.',
     },
@@ -372,6 +409,8 @@ export interface TeamMember {
   name: string
   initials: string
   photo: string | null
+  hasCv: boolean
+  serviceIds: SpecialtyId[]
   role: Record<Locale, string>
   languages: Record<Locale, string>
   bio?: Record<Locale, string>
@@ -384,6 +423,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Radu-Eremia Opran',
     initials: 'RO',
     photo: '/images/clinic/doctors/dr-radu-opran.jpg',
+    hasCv: true,
+    serviceIds: ['implantology', 'prosthetics', 'prevention'],
     role: {
       ro: 'Medic Specialist • Competență Implantologie',
       en: 'Specialist Dental Surgeon • Implantology',
@@ -432,6 +473,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Adriana-Ioana Sterie',
     initials: 'AS',
     photo: '/images/clinic/doctors/dr-adriana-sterie.jpg',
+    hasCv: true,
+    serviceIds: ['aesthetics', 'prosthetics', 'periodontics', 'prevention'],
     role: {
       ro: 'Medic Specialist • Estetică și Protetică Dentară',
       en: 'Specialist • Aesthetic & Prosthetic Dentistry',
@@ -476,6 +519,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Mariana Smădu',
     initials: 'MS',
     photo: '/images/clinic/doctors/dr-mariana-smadu.jpg',
+    hasCv: false,
+    serviceIds: [],
     role: {
       ro: 'Medic Primar Ortodont • Competență Radiologie-Diagnostic',
       en: 'Senior Orthodontist • Diagnostic Radiology',
@@ -487,6 +532,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Virginia Pungaru',
     initials: 'VP',
     photo: '/images/clinic/doctors/dr-virginia-pungaru.jpg',
+    hasCv: true,
+    serviceIds: ['implantology', 'prosthetics', 'prevention'],
     role: {
       ro: 'Medic Dentist Generalist • Competență Implantologie',
       en: 'General Dental Surgeon • Implantology',
@@ -528,6 +575,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Ana Mindrican',
     initials: 'AM',
     photo: null,
+    hasCv: false,
+    serviceIds: [],
     role: {
       ro: 'Medic Specialist • Parodontologie',
       en: 'Specialist • Periodontics',
@@ -539,6 +588,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Andrei Grama',
     initials: 'AG',
     photo: null,
+    hasCv: false,
+    serviceIds: [],
     role: {
       ro: 'Medic Specialist • Ortodonție și Ortopedie Dento-Facială',
       en: 'Specialist • Orthodontics & Dentofacial Orthopedics',
@@ -550,6 +601,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Tudor Dogărescu',
     initials: 'TD',
     photo: null,
+    hasCv: false,
+    serviceIds: [],
     role: {
       ro: 'Medic Specialist • Endodonție',
       en: 'Specialist • Endodontics',
@@ -561,6 +614,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. George Stuparu',
     initials: 'GS',
     photo: null,
+    hasCv: false,
+    serviceIds: [],
     role: {
       ro: 'Medic Specialist • Chirurgie Orală și Maxilo-Facială',
       en: 'Specialist • Oral & Maxillofacial Surgery',

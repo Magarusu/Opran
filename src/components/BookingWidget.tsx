@@ -2,7 +2,12 @@
 
 import React, { useState } from 'react'
 import { type Locale } from '@/lib/i18n'
-import { TEAM_MEMBERS, ALL_SPECIALTIES, CLINIC_CONTACT } from '@/data/clinic-content'
+import {
+  TEAM_MEMBERS,
+  ALL_SPECIALTIES,
+  CLINIC_CONTACT,
+  type SpecialtyId,
+} from '@/data/clinic-content'
 import { Calendar, Video, Building2, CheckCircle2, ShieldCheck, Phone, MessageCircle } from 'lucide-react'
 
 const COPY: Record<
@@ -17,6 +22,9 @@ const COPY: Record<
     stepDoctor: string
     stepSlot: string
     stepContact: string
+    notOfferedLabel: string
+    noCvLabel: string
+    noDoctorNotice: string
     nameLabel: string
     emailLabel: string
     phoneLabel: string
@@ -39,6 +47,10 @@ const COPY: Record<
     stepDoctor: '2. Medic',
     stepSlot: '3. Data și intervalul orar',
     stepContact: '4. Date de contact',
+    notOfferedLabel: 'Nu oferă acest serviciu',
+    noCvLabel: 'CV / detalii în așteptare',
+    noDoctorNotice:
+      'Pentru această specialitate, medicii sunt în curs de actualizare a profilului. Vă rugăm să apelați sau să scrieți pe WhatsApp la +40 721 842 904.',
     nameLabel: 'Nume și prenume',
     emailLabel: 'Adresă e-mail',
     phoneLabel: 'Telefon / WhatsApp',
@@ -62,6 +74,10 @@ const COPY: Record<
     stepDoctor: '2. Doctor',
     stepSlot: '3. Date & Time Slot',
     stepContact: '4. Contact Information',
+    notOfferedLabel: 'Service not offered',
+    noCvLabel: 'CV / profile pending',
+    noDoctorNotice:
+      'Doctor profiles for this specialty are currently being updated. Please call or WhatsApp reception at +40 721 842 904.',
     nameLabel: 'Full Name',
     emailLabel: 'Email Address',
     phoneLabel: 'Phone / WhatsApp',
@@ -85,6 +101,10 @@ const COPY: Record<
     stepDoctor: '2. Praticien',
     stepSlot: '3. Date et créneau horaire',
     stepContact: '4. Coordonnées',
+    notOfferedLabel: 'Acte non proposé',
+    noCvLabel: 'Profil / CV en attente',
+    noDoctorNotice:
+      'Les profils médicaux pour cette spécialité sont en cours de mise à jour. Veuillez contacter la réception au +40 721 842 904.',
     nameLabel: 'Nom complet',
     emailLabel: 'Adresse e-mail',
     phoneLabel: 'Téléphone / WhatsApp',
@@ -101,12 +121,18 @@ const COPY: Record<
 
 const SLOTS = ['09:30', '11:00', '13:30', '15:00', '17:30']
 
+const isDoctorAvailable = (m: (typeof TEAM_MEMBERS)[number], sid: SpecialtyId) =>
+  m.hasCv && m.serviceIds.includes(sid)
+
 export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const c = COPY[locale]
   const specialties = ALL_SPECIALTIES[locale]
   const [mode, setMode] = useState<'clinic' | 'video'>('video')
-  const [service, setService] = useState(specialties[0].title)
-  const [doctor, setDoctor] = useState(TEAM_MEMBERS[0].name)
+  const [serviceId, setServiceId] = useState<SpecialtyId>(specialties[0].id)
+  const [doctor, setDoctor] = useState(() => {
+    const first = TEAM_MEMBERS.find((m) => isDoctorAvailable(m, specialties[0].id))
+    return first ? first.name : ''
+  })
   const [date, setDate] = useState('2026-12-03')
   const [slot, setSlot] = useState(SLOTS[1])
   const [name, setName] = useState('')
@@ -115,8 +141,20 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const [gdpr, setGdpr] = useState(true)
   const [submitted, setSubmitted] = useState(false)
 
+  const selectedService = specialties.find((s) => s.id === serviceId) ?? specialties[0]
+
+  const handleServiceChange = (nextId: SpecialtyId) => {
+    setServiceId(nextId)
+    const currentMember = TEAM_MEMBERS.find((m) => m.name === doctor)
+    if (!currentMember || !isDoctorAvailable(currentMember, nextId)) {
+      const firstAvailable = TEAM_MEMBERS.find((m) => isDoctorAvailable(m, nextId))
+      setDoctor(firstAvailable ? firstAvailable.name : '')
+    }
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (!doctor) return
     setSubmitted(true)
   }
 
@@ -127,7 +165,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         <h3 className="text-2xl font-semibold text-[#2E6B5A]">{c.successTitle}</h3>
         <div className="bg-[#F4F7F4] rounded p-4 text-sm text-slate-700 space-y-1 text-left">
           <p>
-            <strong>{mode === 'video' ? c.modeVideo : c.modeClinic}</strong> — {service}
+            <strong>{mode === 'video' ? c.modeVideo : c.modeClinic}</strong> — {selectedService.title}
           </p>
           <p>
             {doctor} • {date} • {slot} (EET)
@@ -220,38 +258,81 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
       </div>
 
       <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
+        <div className="md:col-span-2 space-y-2">
           <label className="block text-xs font-semibold uppercase tracking-wider text-[#2E6B5A]">
             {c.stepService}
           </label>
           <select
-            value={service}
-            onChange={(e) => setService(e.target.value)}
+            value={serviceId}
+            onChange={(e) => handleServiceChange(e.target.value as SpecialtyId)}
             className="w-full border border-slate-300 rounded px-3 py-2.5 text-sm bg-white"
           >
             {specialties.map((s) => (
-              <option key={s.title} value={s.title}>
+              <option key={s.id} value={s.id}>
                 {s.title}
               </option>
             ))}
           </select>
         </div>
 
-        <div className="space-y-2">
+        <div className="md:col-span-2 space-y-2">
           <label className="block text-xs font-semibold uppercase tracking-wider text-[#2E6B5A]">
             {c.stepDoctor}
           </label>
-          <select
-            value={doctor}
-            onChange={(e) => setDoctor(e.target.value)}
-            className="w-full border border-slate-300 rounded px-3 py-2.5 text-sm bg-white"
-          >
-            {TEAM_MEMBERS.map((m) => (
-              <option key={m.name} value={m.name}>
-                {m.name} ({m.languages[locale]})
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {TEAM_MEMBERS.map((m) => {
+              const available = isDoctorAvailable(m, serviceId)
+              const selected = available && doctor === m.name
+              const reason = !m.hasCv ? c.noCvLabel : c.notOfferedLabel
+              return (
+                <button
+                  key={m.name}
+                  type="button"
+                  disabled={!available}
+                  onClick={() => available && setDoctor(m.name)}
+                  className={`flex items-start gap-3 p-3 rounded border text-left transition-all ${
+                    !available
+                      ? 'opacity-45 bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed grayscale'
+                      : selected
+                        ? 'bg-[#F4F7F4] border-[#2E6B5A] ring-1 ring-[#2E6B5A] text-slate-900'
+                        : 'bg-white border-slate-200 hover:border-[#4F8F77] text-slate-800 cursor-pointer'
+                  }`}
+                >
+                  {m.photo ? (
+                    <img
+                      src={m.photo}
+                      alt={m.name}
+                      className="w-10 h-10 rounded-full object-cover object-top shrink-0"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-semibold shrink-0">
+                      {m.name
+                        .replace('Dr. ', '')
+                        .split(' ')
+                        .map((p) => p[0])
+                        .slice(0, 2)
+                        .join('')}
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-semibold truncate">{m.name}</div>
+                    <div className="text-[11px] opacity-80 truncate">{m.role[locale]}</div>
+                    <div className="text-[10px] opacity-70 mt-0.5">{m.languages[locale]}</div>
+                    {!available && (
+                      <div className="mt-1 inline-block text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-200 text-slate-500">
+                        {reason}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+          {!doctor && (
+            <div className="mt-2 p-3 rounded bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+              {c.noDoctorNotice}
+            </div>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -332,7 +413,8 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
           </label>
           <button
             type="submit"
-            className="px-6 py-3 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold rounded-sm transition-colors shrink-0"
+            disabled={!doctor}
+            className="px-6 py-3 bg-[#2E6B5A] hover:bg-[#235446] disabled:opacity-45 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-sm transition-colors shrink-0"
           >
             {c.submitBtn}
           </button>
