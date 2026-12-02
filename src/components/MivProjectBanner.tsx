@@ -95,9 +95,9 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
           <div className="bg-white px-4 sm:px-8 py-2.5 flex items-center justify-between border-t border-slate-200">
             <div className="flex items-center gap-2">
               <img
-                src="/brand/opran-logo.png"
+                src="/brand/sigla-opran-color.svg"
                 alt="Clinica Stomatologică Opran"
-                className="h-6 w-6 object-contain"
+                className="h-6 w-auto object-contain"
               />
               <span className="text-xs font-semibold text-[#2E6B5A] uppercase tracking-wider">
                 Clinica Stomatologică Opran

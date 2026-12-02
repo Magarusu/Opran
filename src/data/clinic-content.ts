@@ -374,6 +374,9 @@ export interface TeamMember {
   photo: string | null
   role: Record<Locale, string>
   languages: Record<Locale, string>
+  bio?: Record<Locale, string>
+  education?: Record<Locale, string>
+  highlights?: Record<Locale, string[]>
 }
 
 export const TEAM_MEMBERS: TeamMember[] = [
@@ -384,9 +387,46 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: {
       ro: 'Medic Specialist • Competență Implantologie',
       en: 'Specialist Dental Surgeon • Implantology',
-      fr: 'Chirurgien-Dentiste Spécialiste • Implantologie',
+      fr: 'Chirurgien-Dentiste • Implantologie',
     },
-    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    languages: {
+      ro: 'Română, Franceză, Engleză, Spaniolă',
+      en: 'Romanian, French, English, Spanish',
+      fr: 'Roumain, Français, Anglais, Espagnol',
+    },
+    education: {
+      ro: 'Doctor-Medic Stomatolog, Universitatea „Ovidius” Constanța (1994)',
+      en: 'Doctor of Dental Medicine, Ovidius University of Constanța (1994)',
+      fr: 'Docteur en Médecine Dentaire, Université « Ovidius » Constanța (1994)',
+    },
+    bio: {
+      ro: 'Medic dentist cu practică activă în România și Franța (chirurgien-dentiste, La Crèche), specializat în implantologie, reabilitare implanto-protetică și fluxuri digitale 3D.',
+      en: 'Dental surgeon actively practicing in both Romania and France (La Crèche), specializing in implantology, implant-prosthetic rehabilitation, and 3D digital workflows.',
+      fr: 'Chirurgien-dentiste exerçant en Roumanie et en France (SEL Dr Radu Opran, La Crèche), spécialisé en implantologie, réhabilitation implanto-prothétique et flux numériques 3D.',
+    },
+    highlights: {
+      ro: [
+        'Atestat de studii complementare în Implantologie — Ministerul Sănătății (2008–2009)',
+        'Curs postuniversitar „Abordări actuale în reabilitarea implanto-protetică” — SRRO / ADRE (2010)',
+        'Certificat Protecție Radiologică în radiologia de diagnostic și intervențională (2011)',
+        'Administrator SEL Dr Radu OPRAN, La Crèche, Franța (din 2025) & Președinte Let It Flow Dental Tech SAS (din 2026)',
+        'Experiență avansată în scanare intraorală (3Shape TRIOS, Medit, AlliedStar) și CAD/CAM zirconiu',
+      ],
+      en: [
+        'Postgraduate Competence in Implantology — Romanian Ministry of Health (2008–2009)',
+        'Postgraduate Course in Implant-Prosthetic Rehabilitation — SRRO / ADRE (2010)',
+        'Certification in Diagnostic & Interventional Radiation Protection (2011)',
+        'Managing Dentist at SEL Dr Radu OPRAN, La Crèche, France (since 2025) & President of Let It Flow Dental Tech SAS (since 2026)',
+        'Advanced digital dentistry workflow: 3Shape TRIOS, Medit, AlliedStar, and zirconia CAD/CAM',
+      ],
+      fr: [
+        'Attestation d’études complémentaires en Implantologie — Ministère de la Santé (2008–2009)',
+        'Formation postuniversitaire en Réhabilitation Implanto-Prothétique — SRRO / ADRE (2010)',
+        'Certification en Radioprotection diagnostique et interventionnelle (2011)',
+        'Chirurgien-dentiste gérant, SEL Dr Radu OPRAN (La Crèche, France, depuis 2025) & Président de Let It Flow Dental Tech SAS (depuis 2026)',
+        'Maîtrise des flux numériques 3D : 3Shape TRIOS, Medit, AlliedStar et CFAO zircone',
+      ],
+    },
   },
   {
     name: 'Dr. Adriana-Ioana Sterie',
@@ -398,6 +438,39 @@ export const TEAM_MEMBERS: TeamMember[] = [
       fr: 'Spécialiste • Esthétique et Prothèse Dentaire',
     },
     languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    education: {
+      ro: 'Absolventă UMF „Carol Davila” București (2001)',
+      en: 'Graduate of Carol Davila University of Medicine and Pharmacy, Bucharest (2001)',
+      fr: 'Diplômée de l’UMF « Carol Davila » Bucarest (2001)',
+    },
+    bio: {
+      ro: 'Medic stomatolog specialist cu activitate în cadrul Clinicii Opran din 2001 și asociat-manager din 2012, dedicată esteticii dentare, proteticii și reabilitărilor personalizate.',
+      en: 'Specialist in aesthetic and prosthetic dentistry with Opran Clinic since 2001 and Associate Manager since 2012, focused on smile harmony and personalized restorations.',
+      fr: 'Spécialiste en esthétique et prothèse dentaire au sein de la Clinique Opran depuis 2001 et associée-gérante depuis 2012, dédiée à l’harmonie du sourire.',
+    },
+    highlights: {
+      ro: [
+        'Competence in Esthetics — Symposium International Viena (2015, 2017) & Poiana Brașov (2018)',
+        'Advanced Digital and Esthetic Dentistry — Roma (2018) & Digital Indian Summer Modjaw — Barcelona (2022)',
+        'Formation et Perfectionnement en Parodontologie et Implantologie — GEPI, Prof. Dr. Paul Mattout',
+        'Bredent Group Days — Atena (2016) & New Horizons GBR Technique',
+        'Congresul Internațional de Estetică Dentară (2024) & Congresul SRS București (2026)',
+      ],
+      en: [
+        'Competence in Esthetics — International Symposium Vienna (2015, 2017) & Poiana Brașov (2018)',
+        'Advanced Digital and Esthetic Dentistry — Rome (2018) & Digital Indian Summer Modjaw — Barcelona (2022)',
+        'Periodontology & Implantology Postgraduate Training — GEPI, Prof. Paul Mattout',
+        'Bredent Group Days — Athens (2016) & New Horizons GBR Technique',
+        'International Congress of Aesthetic Dentistry (2024) & SRS Congress Bucharest (2026)',
+      ],
+      fr: [
+        'Competence in Esthetics — Symposium International Vienne (2015, 2017) & Poiana Brașov (2018)',
+        'Advanced Digital and Esthetic Dentistry — Rome (2018) & Digital Indian Summer Modjaw — Barcelone (2022)',
+        'Formation et Perfectionnement en Parodontologie et Implantologie — GEPI, Prof. Paul Mattout',
+        'Bredent Group Days — Athènes (2016) & Technique ROG (GBR)',
+        'Congrès International d’Esthétique Dentaire (2024) & Congrès SRS Bucarest (2026)',
+      ],
+    },
   },
   {
     name: 'Dr. Mariana Smădu',
@@ -415,11 +488,41 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'VP',
     photo: '/images/clinic/doctors/dr-virginia-pungaru.jpg',
     role: {
-      ro: 'Medic Dentist',
-      en: 'General Dental Surgeon',
-      fr: 'Chirurgien-Dentiste',
+      ro: 'Medic Dentist Generalist • Competență Implantologie',
+      en: 'General Dental Surgeon • Implantology',
+      fr: 'Chirurgien-Dentiste • Implantologie',
     },
     languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    education: {
+      ro: 'Facultatea de Medicină Dentară, Universitatea Titu Maiorescu din București',
+      en: 'Faculty of Dental Medicine, Titu Maiorescu University of Bucharest',
+      fr: 'Faculté de Médecine Dentaire, Université Titu Maiorescu de Bucarest',
+    },
+    bio: {
+      ro: 'Medic stomatolog generalist cu master în reabilitări orale cu agregare implantară și pregătire acreditată CNCAN în radiologie dentară, orientată spre prevenție și tratamente personalizate.',
+      en: 'General dental surgeon holding a Master’s in Implant-Supported Oral Rehabilitation and CNCAN-accredited dental radiology training, focused on prevention and personalized care.',
+      fr: 'Chirurgien-dentiste titulaire d’un Master en réhabilitation orale sur implants et d’une formation en radiologie dentaire accréditée CNCAN.',
+    },
+    highlights: {
+      ro: [
+        'Master în Reabilitări orale cu agregare implantară',
+        'Competență în Implantologie dentară',
+        'Pregătire de specialitate în radiologie dentară — curs acreditat CNCAN',
+        'Participare constantă la cursuri de formare profesională continuă',
+      ],
+      en: [
+        'Master’s Degree in Implant-Supported Oral Rehabilitation',
+        'Postgraduate Competence in Dental Implantology',
+        'Specialist training in Dental Radiology — CNCAN accredited',
+        'Continuous postgraduate dental education',
+      ],
+      fr: [
+        'Master en Réhabilitation orale sur implants',
+        'Compétence en Implantologie dentaire',
+        'Formation spécialisée en radiologie dentaire accréditée CNCAN',
+        'Formation professionnelle continue régulière',
+      ],
+    },
   },
   {
     name: 'Dr. Ana Mindrican',

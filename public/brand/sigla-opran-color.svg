@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 910" width="1000" height="910">
+  <title>Clinica Stomatologică Opran – siglă color</title>
+  <g id="simbol">
+    <path id="forma-stanga" fill="#103933" d="M456.00 42.06 A460.05 460.05 0 0 0 197.50 846.61 L428.44 498.46 A216.00 216.00 0 0 1 328.50 126.28 C365.72 92.89 408.81 58.58 456.00 42.06 Z"/>
+    <path id="forma-dreapta" fill="#103933" d="M569.90 45.29 A460.05 460.05 0 0 1 789.95 857.17 C819.61 817.72 841.20 805.52 853.41 751.35 A224.20 265.75 22.65 0 0 569.89 475.70 Z"/>
+    <path id="triunghi" fill="none" stroke="#1D1D1B" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="10" d="M529.00 500.00 L765.92 857.17 L292.07 857.17 Z"/>
+    <path id="linii-interioare" fill="none" stroke="#1D1D1B" stroke-width="7.5" stroke-linecap="butt" d="M529.00 738.12 L529.00 500.00 M529.00 738.12 L292.07 857.17 M529.00 738.12 L765.92 857.17"/>
+  </g>
+</svg>

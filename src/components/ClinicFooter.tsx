@@ -18,11 +18,13 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
         {/* Col 1: Brand & Philosophy */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <img
-              src="/brand/opran-logo-white.png"
-              alt="Clinica Stomatologică Opran"
-              className="h-9 w-9 object-contain"
-            />
+            <span className="inline-flex items-center justify-center bg-white rounded-sm p-1 shrink-0 shadow-xs">
+              <img
+                src="/brand/sigla-opran-color.svg"
+                alt="Clinica Stomatologică Opran"
+                className="h-8 w-auto object-contain"
+              />
+            </span>
             <div>
               <p className="font-semibold text-white tracking-wide uppercase text-sm">
                 Clinica Stomatologică Opran

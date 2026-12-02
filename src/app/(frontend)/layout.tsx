@@ -15,7 +15,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/brand/opran-logo.png" rel="icon" type="image/png" />
+        <link href="/brand/sigla-opran-color.svg" rel="icon" type="image/svg+xml" />
       </head>
       <body className="bg-white text-slate-900 antialiased">
         <Providers>{children}</Providers>

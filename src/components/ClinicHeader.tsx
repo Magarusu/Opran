@@ -115,11 +115,13 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
             href={localizedPath(locale, '/')}
             className="flex items-center gap-2.5 shrink-0 group"
           >
-            <img
-              src="/brand/opran-logo-white.png"
-              alt="Clinica Stomatologică Opran"
-              className="h-8 w-8 object-contain"
-            />
+            <span className="inline-flex items-center justify-center bg-white rounded-sm p-1 shrink-0 shadow-xs">
+              <img
+                src="/brand/sigla-opran-color.svg"
+                alt="Clinica Stomatologică Opran"
+                className="h-7 w-auto object-contain"
+              />
+            </span>
             <div className="leading-tight">
               <span className="block text-sm sm:text-base font-semibold tracking-wide text-white uppercase">
                 Clinica Opran
