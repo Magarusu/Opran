@@ -101,7 +101,7 @@ const BLOG_COPY: Record<
         tag: 'Implantologie',
         title: 'Préparer votre traitement implantaire à Bucarest depuis la France',
         excerpt:
-          'Téléconsultation préalable en français avec le Dr Radu-Eremia Opran, planification et coordination au laboratoire.',
+          'Évaluation préliminaire à distance en français avec le Dr Radu-Eremia Opran, planification et coordination au laboratoire.',
         specialtySlug: 'implantologie',
       },
       {

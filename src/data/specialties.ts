@@ -5,6 +5,12 @@ export interface SpecialtyFAQ {
   a: string
 }
 
+export interface SpecialtyVisual {
+  src: string
+  alt: Record<Locale, string>
+  illustrative: boolean
+}
+
 export interface SpecialtyItem {
   slug: string
   priority?: boolean
@@ -12,6 +18,8 @@ export interface SpecialtyItem {
   relatedTechnologySlugs: string[]
   doctorNames: string[]
   bookingSpecialtyId: string
+  cardImage: SpecialtyVisual
+  detailImage: SpecialtyVisual
   title: Record<Locale, string>
   shortSubtitle: Record<Locale, string>
   metaDescription: Record<Locale, string>
@@ -34,6 +42,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     ],
     doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Radu-Eremia Opran', 'Dr. Virginia Pungaru'],
     bookingSpecialtyId: 'aesthetics',
+    cardImage: {
+      src: '/images/specialties/estetica-dentara-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă pentru estetică dentară — zâmbet natural cu proporții armonioase',
+        en: 'Illustrative aesthetic dentistry visual showing a natural harmonious smile',
+        fr: 'Visuel illustratif d’esthétique dentaire montrant un sourire naturel et harmonieux',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/estetica-dentara-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru consultația de estetică dentară și evaluarea nuanței dentare',
+        en: 'Illustrative clinical consultation for aesthetic dentistry and digital smile design',
+        fr: 'Illustration d’une consultation d’esthétique dentaire et de simulation numérique du sourire',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Estetică Dentară',
       en: 'Aesthetic Dentistry',
@@ -201,6 +227,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     ],
     doctorNames: ['Dr. Radu-Eremia Opran', 'Dr. Virginia Pungaru', 'Dr. George Stuparu'],
     bookingSpecialtyId: 'implantology',
+    cardImage: {
+      src: '/images/specialties/implantologie-card.webp',
+      alt: {
+        ro: 'Model anatomic ilustrativ de implant dentar cu bont protetic și coroană ceramică',
+        en: 'Illustrative anatomical dental implant model showing fixture, abutment, and crown',
+        fr: 'Modèle anatomique illustratif d’implant dentaire avec pilier et couronne céramique',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/implantologie-detail.webp',
+      alt: {
+        ro: 'Ilustrație a explicației planului de tratament cu implant dentar și radiografie panoramică',
+        en: 'Illustrative consultation explaining single-tooth implant placement and X-ray planning',
+        fr: 'Illustration d’un échange clinique présentant le plan de traitement par implant dentaire',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Implantologie Dentară',
       en: 'Dental Implantology',
@@ -365,6 +409,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     ],
     doctorNames: ['Dr. Radu-Eremia Opran', 'Dr. George Stuparu', 'Dr. Adriana-Ioana Sterie'],
     bookingSpecialtyId: 'implantology',
+    cardImage: {
+      src: '/images/specialties/reabilitare-all-on-4-card.webp',
+      alt: {
+        ro: 'Model ilustrativ de reabilitare dentară completă All-on-4 pe patru implanturi',
+        en: 'Illustrative All-on-4 full-arch restoration model supported on four implants',
+        fr: 'Modèle illustratif de réhabilitation complète All-on-4 sur quatre implants dentaires',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/reabilitare-all-on-4-detail.webp',
+      alt: {
+        ro: 'Ilustrație a consultației pentru reabilitare completă All-on-4 cu model anatomic și imagistică 3D',
+        en: 'Illustrative All-on-4 consultation reviewing an anatomical full-arch model and 3D plan',
+        fr: 'Illustration d’une consultation All-on-4 présentant le modèle d’arcade complète et le bilan radiologique',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Reabilitare All-on-4',
       en: 'All-on-4 Full-Arch Rehabilitation',
@@ -526,6 +588,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     ],
     doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Radu-Eremia Opran', 'Dr. Virginia Pungaru'],
     bookingSpecialtyId: 'prosthetics',
+    cardImage: {
+      src: '/images/specialties/protetica-dentara-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă din laboratorul de tehnică dentară — finisarea unei coroane ceramice',
+        en: 'Illustrative dental laboratory image showing precision ceramic crown glazing',
+        fr: 'Visuel illustratif de laboratoire dentaire montrant la finition d’une couronne céramique',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/protetica-dentara-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru evaluarea restaurărilor protetice ceramice și alegerea nuanței dentare',
+        en: 'Illustrative prosthetic consultation reviewing ceramic crowns, bridgework, and shade matching',
+        fr: 'Illustration d’une consultation prothétique avec présentation des couronnes céramiques et du teintier',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Protetică Dentară',
       en: 'Prosthodontics & Dental Crowns',
@@ -669,6 +749,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     relatedTechnologySlugs: ['microscop-dentar-endodontie', 'diagnostic-digital', 'sterilizare'],
     doctorNames: ['Dr. Tudor Dogărescu', 'Dr. Adriana-Ioana Sterie'],
     bookingSpecialtyId: 'endodontics',
+    cardImage: {
+      src: '/images/specialties/endodontie-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă pentru endodonție — tratament de canal asistat de microscop dentar',
+        en: 'Illustrative endodontics visual showing a clinician working with a dental microscope',
+        fr: 'Visuel illustratif d’endodontie montrant un praticien travaillant sous microscope opératoire',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/endodontie-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru tratament endodontic la microscop cu radiografie dentară digitală',
+        en: 'Illustrative microscopic root canal consultation with digital periapical X-ray display',
+        fr: 'Illustration d’un traitement endodontique sous microscope avec radiographie numérique',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Endodonție',
       en: 'Endodontics (Root Canal Therapy)',
@@ -816,6 +914,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     ],
     doctorNames: ['Dr. Ana Mindrican', 'Dr. Adriana-Ioana Sterie'],
     bookingSpecialtyId: 'periodontics',
+    cardImage: {
+      src: '/images/specialties/parodontologie-card.webp',
+      alt: {
+        ro: 'Model anatomic ilustrativ de parodontologie cu sondă parodontală și țesut gingival',
+        en: 'Illustrative periodontics model showing a periodontal probe assessing gum tissue',
+        fr: 'Modèle illustratif de parodontologie montrant l’évaluation gingivale à la sonde parodontale',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/parodontologie-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru evaluare parodontală și diagnostic al sănătății gingivale',
+        en: 'Illustrative periodontal evaluation reviewing gum charting and oral soft-tissue health',
+        fr: 'Illustration d’un bilan parodontal avec cartographie gingivale et suivi clinique',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Parodontologie',
       en: 'Periodontics & Gum Care',
@@ -962,6 +1078,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     relatedTechnologySlugs: ['scanare-intraorala-3d', 'diagnostic-digital', 'profilaxie-profesionala'],
     doctorNames: ['Dr. Andrei Grama', 'Dr. Mariana Smădu'],
     bookingSpecialtyId: 'orthodontics',
+    cardImage: {
+      src: '/images/specialties/ortodontie-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă pentru ortodonție — pacient tânăr cu aparat dentar și zâmbet sănătos',
+        en: 'Illustrative orthodontics visual showing a smiling patient wearing dental braces',
+        fr: 'Visuel illustratif d’orthodontie montrant un jeune patient souriant avec appareil dentaire',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/ortodontie-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru consultație de ortodonție cu alignere transparente și aparate fixe',
+        en: 'Illustrative orthodontic consultation comparing clear aligners and fixed braces',
+        fr: 'Illustration d’une consultation d’orthodontie présentant aligneurs transparents et bagues',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Ortodonție și Ortopedie Dento-Facială',
       en: 'Orthodontics & Clear Aligners',
@@ -1107,6 +1241,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     relatedTechnologySlugs: ['piezochirurgie', 'diagnostic-digital', 'sterilizare'],
     doctorNames: ['Dr. George Stuparu', 'Dr. Radu-Eremia Opran'],
     bookingSpecialtyId: 'surgery',
+    cardImage: {
+      src: '/images/specialties/chirurgie-orala-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă pentru chirurgie orală — analiză imagistică 3D CBCT a maxilarelor',
+        en: 'Illustrative oral surgery visual showing 3D CBCT jawbone imaging analysis',
+        fr: 'Visuel illustratif de chirurgie orale montrant une analyse d’imagerie 3D CBCT',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/chirurgie-orala-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru planificare în chirurgie orală pe baza tomografiei digitale 3D',
+        en: 'Illustrative oral surgery consultation reviewing a 3D digital skull and jaw scan',
+        fr: 'Illustration d’une consultation de chirurgie orale appuyée par imagerie 3D CBCT',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Chirurgie Orală și Maxilo-Facială',
       en: 'Oral & Maxillofacial Surgery',
@@ -1227,19 +1379,19 @@ export const SPECIALTIES: SpecialtyItem[] = [
       ro: [
         {
           q: 'Pot zbura cu avionul după o intervenție chirurgicală sau sinus lift?',
-          a: 'După o extracție simplă zborul este de obicei posibil în 24–48 de ore; după sinus lift este necesară o pauză de 7–14 zile conform recomandării chirurgului.',
+          a: 'Momentul potrivit pentru călătoria cu avionul după o extracție, un implant, o adiție osoasă sau un sinus lift se stabilește individual de medicul curant, în funcție de complexitatea intervenției și de evoluția vindecării. Anumite proceduri chirurgicale pot necesita amânarea zborului conform indicației medicale.',
         },
       ],
       en: [
         {
           q: 'Can I fly home shortly after oral surgery or a sinus lift?',
-          a: 'After routine extractions, flying is usually fine within 24–48 hours; after a sinus lift, your surgeon will advise waiting 7–14 days due to cabin pressure changes.',
+          a: 'Safe timing for air travel after extractions, implants, bone grafting, or sinus lift procedures is determined individually by your treating doctor based on the intervention and early healing. Certain surgical procedures may require postponing your return flight.',
         },
       ],
       fr: [
         {
           q: 'Puis-je prendre l’avion après une chirurgie orale ou un sinus lift ?',
-          a: 'Après une extraction simple, le vol est possible sous 24 à 48h ; après un sinus lift, il convient d’attendre 7 à 14 jours selon l’avis du chirurgien.',
+          a: 'Le délai adapté avant un vol retour après une extraction, une chirurgie implantaire, une greffe osseuse ou un sinus lift est défini individuellement par le praticien selon l’acte réalisé et l’évolution de la cicatrisation. Certaines interventions peuvent nécessiter de différer le voyage aérien.',
         },
       ],
     },
@@ -1253,6 +1405,24 @@ export const SPECIALTIES: SpecialtyItem[] = [
     ],
     doctorNames: ['Dr. Virginia Pungaru', 'Dr. Adriana-Ioana Sterie', 'Dr. Radu-Eremia Opran'],
     bookingSpecialtyId: 'prevention',
+    cardImage: {
+      src: '/images/specialties/profilaxie-si-pedodontie-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă pentru profilaxie și pedodonție — copil învățând periajul dentar corect',
+        en: 'Illustrative preventive and pediatric dentistry visual showing child brushing instruction',
+        fr: 'Visuel illustratif de prophylaxie et pédodontie montrant un enfant apprenant le brossage',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/profilaxie-si-pedodontie-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru consultație prietenoasă de pedodonție și educație pentru igiena orală',
+        en: 'Illustrative child-friendly pediatric dental visit demonstrating gentle preventive care',
+        fr: 'Illustration d’une consultation de pédodontie pédagogique dans un climat rassurant',
+      },
+      illustrative: true,
+    },
     title: {
       ro: 'Profilaxie și Pedodonție',
       en: 'Preventive & Pediatric Dentistry',

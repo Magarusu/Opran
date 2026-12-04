@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { SPECIALTIES } from '@/data/specialties'
-import { ArrowRight, CheckCircle2, Film, Sparkles } from 'lucide-react'
+import { SpecialtyCard } from '@/components/SpecialtyCard'
+import { ArrowRight } from 'lucide-react'
 
 const COPY: Record<
   Locale,
@@ -14,6 +15,8 @@ const COPY: Record<
     subtitle: string
     priorityBadge: string
     videoBadge: string
+    illustrativeBadge: string
+    illustrativeNote: string
     explore: string
     ctaTitle: string
     ctaBody: string
@@ -28,11 +31,14 @@ const COPY: Record<
       'Fiecare specialitate dispune de explicații detaliate, etape clinice, indicații și limite, medici dedicați și opțiune directă de programare.',
     priorityBadge: 'Specialitate prioritară',
     videoBadge: 'Include ghid video',
+    illustrativeBadge: 'Ilustrativ',
+    illustrativeNote:
+      'Imaginile de prezentare ale specialităților au caracter orientativ și ilustrativ, fiind destinate informării pacienților.',
     explore: 'Vezi detalii tratament',
     ctaTitle: 'Nu sunteți sigur ce tratament vi se potrivește?',
     ctaBody:
-      'Puteți estima orientativ costurile pornind de la nevoia dvs. sau puteți solicita o consultație în clinică ori video.',
-    bookBtn: 'Programează o consultație',
+      'Puteți estima orientativ costurile pornind de la nevoia dvs. sau puteți solicita o consultație în clinică ori o evaluare preliminară la distanță.',
+    bookBtn: 'Solicită o evaluare / Programare',
     calcBtn: 'Calculator orientativ costuri',
   },
   en: {
@@ -42,11 +48,14 @@ const COPY: Record<
       'Explore each dental specialty with clear patient explanations, treatment stages, indications, limitations, assigned doctors, and direct booking.',
     priorityBadge: 'Core Focus',
     videoBadge: 'Video guide included',
+    illustrativeBadge: 'Illustrative',
+    illustrativeNote:
+      'Specialty visuals shown above are illustrative educational imagery prepared for patient orientation.',
     explore: 'View specialty details',
     ctaTitle: 'Unsure which treatment suits your situation?',
     ctaBody:
-      'Start from your dental goal in our Cost Estimator or book an in-clinic / preliminary online consultation.',
-    bookBtn: 'Book a Consultation',
+      'Start from your dental goal in our Cost Estimator or request an in-clinic consultation or remote preliminary evaluation.',
+    bookBtn: 'Request an Evaluation / Book',
     calcBtn: 'Cost Estimator',
   },
   fr: {
@@ -56,11 +65,14 @@ const COPY: Record<
       'Découvrez chaque spécialité avec ses explications claires, les étapes du soin, les indications et limites, les praticiens référents et la prise de rendez-vous.',
     priorityBadge: 'Spécialité prioritaire',
     videoBadge: 'Guide vidéo inclus',
+    illustrativeBadge: 'Illustratif',
+    illustrativeNote:
+      'Les visuels de présentation des spécialités ont un caractère illustratif et pédagogique.',
     explore: 'Découvrir le traitement',
     ctaTitle: 'Vous hésitez sur le soin adapté à votre situation ?',
     ctaBody:
-      'Simulez un budget indicatif selon votre besoin ou sollicitez une consultation au cabinet ou à distance.',
-    bookBtn: 'Prendre rendez-vous',
+      'Simulez un budget indicatif selon votre besoin ou sollicitez une consultation au cabinet ou une évaluation préliminaire à distance.',
+    bookBtn: 'Demander une évaluation / RDV',
     calcBtn: 'Simulateur de coût',
   },
 }
@@ -102,41 +114,19 @@ export default async function TreatmentsHubPage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SPECIALTIES.map((sp) => (
-            <Link
+            <SpecialtyCard
               key={sp.slug}
-              href={localizedPath(loc, `/tratamente/${sp.slug}`)}
-              className="group border border-slate-200 hover:border-[#2E6B5A] rounded-md p-6 bg-white hover:bg-[#F4F7F4]/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  {sp.priority && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-[#2E6B5A] text-white">
-                      <Sparkles className="w-3 h-3" />
-                      <span>{c.priorityBadge}</span>
-                    </span>
-                  )}
-                  {sp.videoId && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-[#F4F7F4] text-[#2E6B5A] border border-[#CBE5DA]">
-                      <Film className="w-3 h-3" />
-                      <span>{c.videoBadge}</span>
-                    </span>
-                  )}
-                </div>
-
-                <h2 className="text-xl font-semibold text-[#2E6B5A] flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#4F8F77] shrink-0" />
-                  <span>{sp.title[loc]}</span>
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">{sp.shortSubtitle[loc]}</p>
-              </div>
-
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] group-hover:text-[#4F8F77] uppercase tracking-wider">
-                <span>{c.explore}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-            </Link>
+              specialty={sp}
+              locale={loc}
+              priorityBadge={c.priorityBadge}
+              videoBadge={c.videoBadge}
+              exploreLabel={c.explore}
+              illustrativeLabel={c.illustrativeBadge}
+            />
           ))}
         </div>
+
+        <p className="text-xs text-slate-500">{c.illustrativeNote}</p>
 
         <section className="bg-[#235446] text-white rounded-md p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-2xl">

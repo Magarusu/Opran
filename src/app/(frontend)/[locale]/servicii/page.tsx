@@ -3,16 +3,32 @@ import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { SPECIALTIES } from '@/data/specialties'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { SpecialtyCard } from '@/components/SpecialtyCard'
+import { ArrowRight } from 'lucide-react'
 
-const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; cta: string; details: string }> = {
+const COPY: Record<
+  Locale,
+  {
+    eyebrow: string
+    title: string
+    subtitle: string
+    cta: string
+    details: string
+    priorityBadge: string
+    videoBadge: string
+    illustrativeBadge: string
+  }
+> = {
   ro: {
     eyebrow: 'TRATAMENTE STOMATOLOGICE COMPLETE',
     title: 'Specialități Clinice & Laborator Propriu',
     subtitle:
       'Gamă completă de tratamente stomatologice, radiologie digitală și tehnică dentară în aceeași locație.',
     cta: 'Estimează costul sau programează-te',
-    details: 'Vezi pagina specialității',
+    details: 'Vezi detalii tratament',
+    priorityBadge: 'Specialitate prioritară',
+    videoBadge: 'Include ghid video',
+    illustrativeBadge: 'Ilustrativ',
   },
   en: {
     eyebrow: 'COMPREHENSIVE DENTAL CARE',
@@ -20,7 +36,10 @@ const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; c
     subtitle:
       'Full-spectrum aesthetic, implant, restorative, and preventive dentistry coordinated under one roof.',
     cta: 'Estimate Cost or Book Consultation',
-    details: 'View specialty page',
+    details: 'View specialty details',
+    priorityBadge: 'Core Focus',
+    videoBadge: 'Video guide included',
+    illustrativeBadge: 'Illustrative',
   },
   fr: {
     eyebrow: 'SOINS DENTAIRES COMPLETS',
@@ -28,7 +47,10 @@ const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string; c
     subtitle:
       'Gamme complète de soins esthétiques, implantaires, prothétiques et préventifs au sein de notre clinique à Bucarest.',
     cta: 'Estimer un coût ou prendre rendez-vous',
-    details: 'Voir la page de la spécialité',
+    details: 'Découvrir le traitement',
+    priorityBadge: 'Spécialité prioritaire',
+    videoBadge: 'Guide vidéo inclus',
+    illustrativeBadge: 'Illustratif',
   },
 }
 
@@ -51,23 +73,15 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SPECIALTIES.map((item) => (
-            <Link
+            <SpecialtyCard
               key={item.slug}
-              href={localizedPath(loc, `/tratamente/${item.slug}`)}
-              className="p-6 rounded-md border border-slate-200 hover:border-[#2E6B5A] bg-[#F4F7F4]/40 flex flex-col justify-between gap-4 transition-colors group"
-            >
-              <div className="space-y-2.5">
-                <h2 className="text-lg font-semibold text-[#2E6B5A] flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-[#4F8F77] shrink-0" />
-                  <span>{item.title[loc]}</span>
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed pl-7">{item.shortSubtitle[loc]}</p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] group-hover:text-[#4F8F77] pl-7 uppercase tracking-wider">
-                <span>{c.details}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
+              specialty={item}
+              locale={loc}
+              priorityBadge={c.priorityBadge}
+              videoBadge={c.videoBadge}
+              exploreLabel={c.details}
+              illustrativeLabel={c.illustrativeBadge}
+            />
           ))}
         </div>
 

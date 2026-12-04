@@ -11,7 +11,7 @@ import {
 import { MivProjectBanner } from '@/components/MivProjectBanner'
 import {
   ArrowRight,
-  Video,
+  Calendar,
   Calculator,
   Sparkles,
   Clock,
@@ -70,7 +70,7 @@ const HOME_COPY: Record<
     heroTitle: 'Estetică Dentară & Implantologie de Precizie în Centrul Bucureștiului',
     heroSubtitle:
       '3 cabinete funcționale, echipă multidisciplinară de 8 medici, radiologie și laborator de tehnică dentară — pentru pacienți din țară și din străinătate.',
-    heroCtaPrimary: 'Programare / Consultație Video',
+    heroCtaPrimary: 'Solicită o evaluare / Programare',
     heroCtaSecondary: 'Calculator orientativ costuri',
     heroAlt1: 'Zâmbet natural și sănătos — Clinica Stomatologică Opran București',
     heroAlt2: 'Estetică dentară naturală — Clinica Stomatologică Opran',
@@ -145,7 +145,7 @@ const HOME_COPY: Record<
     heroTitle: 'Aesthetic Dentistry & Implantology in Central Bucharest',
     heroSubtitle:
       'Three modern treatment suites, a multidisciplinary team of 8 doctors consulting in Romanian & English, and integrated dental care for local and international patients.',
-    heroCtaPrimary: 'Book / Virtual Consultation',
+    heroCtaPrimary: 'Book / Initial Evaluation',
     heroCtaSecondary: 'Interactive Cost Estimator',
     heroAlt1: 'Natural radiant smile — Opran Dental Clinic Bucharest',
     heroAlt2: 'Confident natural smile — Aesthetic dentistry in Bucharest',
@@ -220,7 +220,7 @@ const HOME_COPY: Record<
     heroTitle: 'Esthétique Dentaire & Implantologie au Cœur de Bucarest',
     heroSubtitle:
       'Trois salles de soins modernes, une équipe pluridisciplinaire de 8 médecins et un parcours optimisé pour les patients francophones et internationaux.',
-    heroCtaPrimary: 'RDV / Téléconsultation',
+    heroCtaPrimary: 'Rendez-vous / Évaluation initiale',
     heroCtaSecondary: 'Simulateur de Coût',
     heroAlt1: 'Sourire naturel et harmonieux — Clinique Dentaire Opran Bucarest',
     heroAlt2: 'Esthétique dentaire sur mesure — Clinique Opran',
@@ -341,7 +341,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               href={localizedPath(loc, '/programari')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors shadow-lg"
             >
-              <Video className="w-4 h-4" />
+              <Calendar className="w-4 h-4" />
               <span>{c.heroCtaPrimary}</span>
             </Link>
             <Link

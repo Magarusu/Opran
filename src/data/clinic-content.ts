@@ -45,7 +45,7 @@ export const NAV_LABELS: Record<
     blog: 'Blog',
     projectEu: 'Proiect UE',
     contact: 'Contact',
-    bookCta: 'Programare / Video',
+    bookCta: 'Solicită programare',
     calculator: 'Calculator costuri',
   },
   en: {
@@ -62,7 +62,7 @@ export const NAV_LABELS: Record<
     blog: 'Blog',
     projectEu: 'EU Project',
     contact: 'Contact',
-    bookCta: 'Book / Video',
+    bookCta: 'Book Appointment',
     calculator: 'Cost Estimator',
   },
   fr: {
@@ -79,7 +79,7 @@ export const NAV_LABELS: Record<
     blog: 'Blog',
     projectEu: 'Projet UE',
     contact: 'Contact',
-    bookCta: 'RDV / Téléconsultation',
+    bookCta: 'Prendre rendez-vous',
     calculator: 'Simulateur',
   },
 }

@@ -39,12 +39,12 @@ const COPY: Record<
   }
 > = {
   ro: {
-    badge: 'PROGRAMĂRI & CONSULTAȚII VIDEO • CLINICA OPRAN',
-    title: 'Programare & Consultație Video Preliminară',
+    badge: 'PROGRAMĂRI & EVALUARE PRELIMINARĂ • CLINICA OPRAN',
+    title: 'Solicită o programare sau o evaluare inițială',
     subtitle:
-      'Selectați tipul consultației, specialitatea, medicul și intervalul dorit. Solicitarea este preluată de recepție pentru confirmare rapidă.',
+      'Alegeți consultația în clinică la București sau o evaluare preliminară la distanță. Recepția vă contactează pentru confirmarea intervalului.',
     modeClinic: 'Vizită în clinică (București)',
-    modeVideo: 'Consultație Video Online',
+    modeVideo: 'Evaluare preliminară la distanță',
     stepService: '1. Serviciu / Specialitate',
     stepDoctor: '2. Medic',
     stepSlot: '3. Data și intervalul orar dorite',
@@ -58,23 +58,23 @@ const COPY: Record<
     notesLabel: 'Mențiuni opționale (ex. disponibilitate călătorie, întrebări)',
     gdprLabel:
       'Sunt de acord cu prelucrarea datelor în scopul programării (stocare UE/SEE conform GDPR).',
-    submitBtn: 'Trimite solicitarea de programare',
+    submitBtn: 'Trimite solicitarea',
     submittingBtn: 'Se transmite...',
-    successTitle: 'Solicitare de programare înregistrată',
+    successTitle: 'Solicitare înregistrată',
     successBody:
       'Echipa Clinicii Opran (+40 721 842 904, L–V 09:00–20:00) a primit solicitarea dvs. și vă va contacta pentru confirmarea finală a intervalului.',
     videoLinkNote:
-      'Pentru consultațiile video online, linkul securizat al camerei de consultație va fi transmis pe e-mail după confirmarea orei.',
+      'Pentru evaluările preliminare la distanță, un membru al echipei vă contactează telefonic sau pe e-mail pentru coordonarea documentelor și a etapelor următoare.',
     resetBtn: 'Trimite o altă solicitare',
     errorMsg: 'Vă rugăm să completați toate câmpurile obligatorii și acordul GDPR.',
   },
   en: {
-    badge: 'ONLINE BOOKING & VIRTUAL CONSULTATIONS • OPRAN CLINIC',
-    title: 'Appointment & Video Consultation Request',
+    badge: 'APPOINTMENTS & INITIAL EVALUATION • OPRAN CLINIC',
+    title: 'Request an Appointment or Initial Evaluation',
     subtitle:
-      'Choose an in-clinic visit in Bucharest or a preliminary online video consultation. Our reception desk confirms every slot promptly.',
+      'Choose an in-clinic visit in Bucharest or a remote preliminary evaluation. Our reception team confirms every slot promptly.',
     modeClinic: 'In-Clinic Visit (Bucharest)',
-    modeVideo: 'Preliminary Video Consultation',
+    modeVideo: 'Remote Preliminary Evaluation',
     stepService: '1. Procedure / Specialty',
     stepDoctor: '2. Doctor',
     stepSlot: '3. Preferred Date & Time Slot',
@@ -88,23 +88,23 @@ const COPY: Record<
     notesLabel: 'Optional notes (e.g., travel dates, questions)',
     gdprLabel:
       'I consent to GDPR-compliant data processing within the EU/EEA solely for scheduling my consultation.',
-    submitBtn: 'Submit Appointment Request',
+    submitBtn: 'Submit Request',
     submittingBtn: 'Sending...',
-    successTitle: 'Appointment Request Recorded',
+    successTitle: 'Request Recorded',
     successBody:
-      'Opran Clinic (+40 721 842 904, Mon–Fri 09:00–20:00) has received your request and will confirm your exact time slot shortly.',
+      'Opran Clinic (+40 721 842 904, Mon–Fri 09:00–20:00) has received your request and will confirm the next steps shortly.',
     videoLinkNote:
-      'For online video consultations, your encrypted consultation link will be emailed once the slot is confirmed.',
+      'For remote preliminary evaluations, our clinical coordination team will reach out by email or phone to review your information and guide the next steps.',
     resetBtn: 'Submit another request',
     errorMsg: 'Please complete all required contact fields and accept the GDPR consent.',
   },
   fr: {
-    badge: 'RENDEZ-VOUS & TÉLÉCONSULTATIONS • CLINIQUE OPRAN',
-    title: 'Demande de Rendez-vous & Téléconsultation',
+    badge: 'RENDEZ-VOUS & ÉVALUATION INITIALE • CLINIQUE OPRAN',
+    title: 'Demander un rendez-vous ou une évaluation initiale',
     subtitle:
-      'Choisissez une visite à Bucarest ou une téléconsultation préliminaire pour préparer votre séjour dentaire. Notre réception confirme chaque créneau.',
+      'Choisissez une consultation à Bucarest ou une évaluation préliminaire à distance pour préparer votre séjour. Notre réception vous recontacte rapidement.',
     modeClinic: 'Visite à la clinique (Bucarest)',
-    modeVideo: 'Téléconsultation Vidéo Préliminaire',
+    modeVideo: 'Évaluation préliminaire à distance',
     stepService: '1. Soin / Spécialité',
     stepDoctor: '2. Praticien',
     stepSlot: '3. Date et créneau souhaités',
@@ -118,13 +118,13 @@ const COPY: Record<
     notesLabel: 'Remarques facultatives (ex. dates de séjour à Bucarest)',
     gdprLabel:
       'J’accepte le traitement conforme au RGPD (hébergement UE/EEE) pour l’organisation de mon rendez-vous.',
-    submitBtn: 'Envoyer la demande de rendez-vous',
+    submitBtn: 'Envoyer la demande',
     submittingBtn: 'Envoi en cours...',
-    successTitle: 'Demande de rendez-vous enregistrée',
+    successTitle: 'Demande enregistrée',
     successBody:
-      'La Clinique Opran (+40 721 842 904, Lun–Ven 09h00–20h00) a bien reçu votre demande et vous confirmera le créneau par retour.',
+      'La Clinique Opran (+40 721 842 904, Lun–Ven 09h00–20h00) a bien reçu votre demande et vous recontactera pour confirmer les suites.',
     videoLinkNote:
-      'Pour les téléconsultations, le lien vidéo sécurisé vous sera envoyé par e-mail après confirmation de l’horaire.',
+      'Pour les évaluations préliminaires à distance, notre équipe vous contacte par e-mail ou téléphone afin de coordonner l’étude de votre dossier.',
     resetBtn: 'Envoyer une autre demande',
     errorMsg: 'Veuillez remplir tous les champs obligatoires et accepter le consentement RGPD.',
   },
@@ -138,7 +138,7 @@ const isDoctorForSpecialty = (m: (typeof TEAM_MEMBERS)[number], sid: SpecialtyId
 export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const c = COPY[locale]
   const specialties = ALL_SPECIALTIES[locale]
-  const [mode, setMode] = useState<'clinic' | 'video'>('video')
+  const [mode, setMode] = useState<'clinic' | 'video'>('clinic')
   const [serviceId, setServiceId] = useState<SpecialtyId>(specialties[0].id)
   const [doctor, setDoctor] = useState(() => {
     const first = TEAM_MEMBERS.find((m) => isDoctorForSpecialty(m, specialties[0].id))

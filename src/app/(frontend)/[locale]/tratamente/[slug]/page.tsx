@@ -33,6 +33,7 @@ const UI_COPY: Record<
     faqTitle: string
     bookBtn: string
     calcBtn: string
+    illustrativeBadge: string
     disclaimer: string
   }
 > = {
@@ -47,6 +48,7 @@ const UI_COPY: Record<
     faqTitle: 'Întrebări frecvente',
     bookBtn: 'Programează consultația',
     calcBtn: 'Calculator orientativ de costuri',
+    illustrativeBadge: 'Ilustrativ',
     disclaimer:
       'Informațiile au scop educativ și nu substituie consultația medicală de specialitate. Indicația terapeutică exactă se stabilește individual în cabinet.',
   },
@@ -61,6 +63,7 @@ const UI_COPY: Record<
     faqTitle: 'Frequently Asked Questions',
     bookBtn: 'Book Consultation',
     calcBtn: 'Estimate Cost',
+    illustrativeBadge: 'Illustrative',
     disclaimer:
       'This content is for patient education only and does not replace an individualized clinical diagnosis.',
   },
@@ -75,6 +78,7 @@ const UI_COPY: Record<
     faqTitle: 'Questions fréquentes',
     bookBtn: 'Prendre rendez-vous',
     calcBtn: 'Simuler le coût',
+    illustrativeBadge: 'Illustratif',
     disclaimer:
       'Ces informations ont un caractère strictement éducatif et ne remplacent pas le diagnostic clinique personnalisé au cabinet.',
   },
@@ -148,38 +152,55 @@ export default async function SpecialtyDetailPage({
 
       <div className="container max-w-5xl space-y-12">
         {/* Header */}
-        <div className="space-y-4 border-b border-slate-200 pb-8">
-          <Link
-            href={localizedPath(loc, '/tratamente')}
-            className="inline-flex items-center text-xs font-semibold text-[#4F8F77] hover:text-[#2E6B5A]"
-          >
-            {ui.backToAll}
-          </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
-            {sp.shortSubtitle[loc]}
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{sp.title[loc]}</h1>
-          <div className="space-y-3 text-slate-700 leading-relaxed max-w-3xl">
-            {sp.overview[loc].map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-200 pb-8">
+          <div className="lg:col-span-7 space-y-4">
+            <Link
+              href={localizedPath(loc, '/tratamente')}
+              className="inline-flex items-center text-xs font-semibold text-[#4F8F77] hover:text-[#2E6B5A]"
+            >
+              {ui.backToAll}
+            </Link>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+              {sp.shortSubtitle[loc]}
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{sp.title[loc]}</h1>
+            <div className="space-y-3 text-slate-700 leading-relaxed">
+              {sp.overview[loc].map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Link
+                href={`${localizedPath(loc, '/programari')}?specialitate=${sp.bookingSpecialtyId}`}
+                className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>{ui.bookBtn}</span>
+              </Link>
+              <Link
+                href={localizedPath(loc, '/calculator-costuri')}
+                className="inline-flex items-center gap-2 border border-[#2E6B5A] text-[#2E6B5A] hover:bg-[#F4F7F4] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>{ui.calcBtn}</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="pt-2 flex flex-wrap gap-3">
-            <Link
-              href={`${localizedPath(loc, '/programari')}?specialitate=${sp.bookingSpecialtyId}`}
-              className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>{ui.bookBtn}</span>
-            </Link>
-            <Link
-              href={localizedPath(loc, '/calculator-costuri')}
-              className="inline-flex items-center gap-2 border border-[#2E6B5A] text-[#2E6B5A] hover:bg-[#F4F7F4] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>{ui.calcBtn}</span>
-            </Link>
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] rounded-md overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+              <img
+                src={sp.detailImage.src}
+                alt={sp.detailImage.alt[loc]}
+                className="w-full h-full object-cover"
+              />
+              {sp.detailImage.illustrative && (
+                <span className="absolute bottom-2.5 right-2.5 bg-slate-900/70 backdrop-blur-xs text-white text-[10px] font-medium px-2.5 py-0.5 rounded-sm">
+                  {ui.illustrativeBadge}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
