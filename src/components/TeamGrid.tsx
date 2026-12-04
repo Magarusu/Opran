@@ -15,6 +15,10 @@ const UI_COPY: Record<
     highlightsTitle: string
     bookWithDoctor: string
     photoPending: string
+    franceSpotlightEyebrow: string
+    franceSpotlightTitle: string
+    franceSpotlightBody: string
+    franceBadge: string
   }
 > = {
   ro: {
@@ -24,6 +28,11 @@ const UI_COPY: Record<
     highlightsTitle: 'Competențe & Cursuri Internaționale',
     bookWithDoctor: 'Solicită consultație',
     photoPending: 'Foto în curs de actualizare',
+    franceSpotlightEyebrow: 'EXPERIENȚĂ CLINICĂ ROMÂNIA & FRANȚA',
+    franceSpotlightTitle: 'Dr. Radu-Eremia Opran — Practică activă în România și Franța',
+    franceSpotlightBody:
+      'Medic dentist cu peste 30 de ani de experiență de la absolvire (1994), Dr. Radu-Eremia Opran practică și în Franța (La Crèche) și asigură consultații directe în limbile română, franceză, engleză și spaniolă.',
+    franceBadge: 'Practică RO & FR',
   },
   en: {
     langLabel: 'Languages:',
@@ -32,6 +41,11 @@ const UI_COPY: Record<
     highlightsTitle: 'Certifications & International Training',
     bookWithDoctor: 'Request Consultation',
     photoPending: 'Photo updating',
+    franceSpotlightEyebrow: 'DUAL PRACTICE IN ROMANIA & FRANCE',
+    franceSpotlightTitle: 'Dr. Radu-Eremia Opran — Clinical Practice in Romania & France',
+    franceSpotlightBody:
+      'With over 30 years of dental experience (graduated 1994) and active clinical practice in France (La Crèche), Dr. Radu-Eremia Opran consults fluently in Romanian, French, English, and Spanish.',
+    franceBadge: 'Practices in RO & FR',
   },
   fr: {
     langLabel: 'Langues :',
@@ -40,6 +54,11 @@ const UI_COPY: Record<
     highlightsTitle: 'Compétences & Congrès Internationaux',
     bookWithDoctor: 'Demander une consultation',
     photoPending: 'Photo à venir',
+    franceSpotlightEyebrow: 'PRATIQUE CLINIQUE EN FRANCE ET EN ROUMANIE',
+    franceSpotlightTitle: 'Dr Radu-Eremia Opran — Chirurgien-dentiste en France et à Bucarest',
+    franceSpotlightBody:
+      'Exerçant également en France (SEL Dr Radu Opran, La Crèche) avec plus de 30 ans d’expérience (diplômé en 1994), le Dr Radu-Eremia Opran vous accueille directement en français pour vos soins d’implantologie et de prothèse.',
+    franceBadge: 'Exercice France & Roumanie',
   },
 }
 
@@ -52,6 +71,24 @@ export const TeamGrid: React.FC<{ members: TeamMember[]; locale: Locale }> = ({
 
   return (
     <>
+      {/* Dr. Radu-Eremia Opran France Experience Callout */}
+      <div className="bg-[#F4F7F4] border-l-4 border-[#2E6B5A] rounded-r-md p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="space-y-1.5 max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+            {t.franceSpotlightEyebrow}
+          </p>
+          <h2 className="text-xl font-semibold text-[#2E6B5A]">{t.franceSpotlightTitle}</h2>
+          <p className="text-sm text-slate-700 leading-relaxed">{t.franceSpotlightBody}</p>
+        </div>
+        <Link
+          href={localizedPath(locale, '/programari')}
+          className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors shrink-0"
+        >
+          <span>{t.bookWithDoctor}</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {members.map((m) => (
           <div
@@ -59,7 +96,7 @@ export const TeamGrid: React.FC<{ members: TeamMember[]; locale: Locale }> = ({
             className="border border-slate-200 rounded-md overflow-hidden bg-white shadow-sm flex flex-col justify-between"
           >
             <div>
-              <div className="aspect-square bg-[#F4F7F4] flex flex-col items-center justify-center overflow-hidden">
+              <div className="aspect-square bg-[#F4F7F4] flex flex-col items-center justify-center overflow-hidden relative">
                 {m.photo ? (
                   <img
                     src={m.photo}
@@ -75,6 +112,11 @@ export const TeamGrid: React.FC<{ members: TeamMember[]; locale: Locale }> = ({
                       {t.photoPending}
                     </span>
                   </div>
+                )}
+                {m.name.includes('Opran') && (
+                  <span className="absolute top-2.5 left-2.5 bg-[#235446]/90 text-[#CBE5DA] text-[10px] font-semibold px-2.5 py-1 rounded-sm">
+                    {t.franceBadge}
+                  </span>
                 )}
               </div>
               <div className="p-5 space-y-2">

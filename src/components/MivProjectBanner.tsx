@@ -10,6 +10,11 @@ const BANNER_COPY: Record<
     title: string
     subtitle: string
     cta: string
+    clinicName: string
+    altEu: string
+    altGov: string
+    altRegio: string
+    altAdrbi: string
   }
 > = {
   ro: {
@@ -18,6 +23,11 @@ const BANNER_COPY: Record<
     subtitle:
       'Proiect cofinanțat de Uniunea Europeană pentru dotare cu 26 de echipamente stomatologice moderne, certificare ISO 9001 și servicii digitale internaționale.',
     cta: 'Detalii despre proiect',
+    clinicName: 'Clinica Stomatologică Opran',
+    altEu: 'Cofinanțat de Uniunea Europeană',
+    altGov: 'Guvernul României',
+    altRegio: 'Regio București-Ilfov 2021-2027',
+    altAdrbi: 'ADR București-Ilfov',
   },
   en: {
     eyebrow: 'Bucharest-Ilfov Regional Programme 2021–2027 • MySMIS 339392',
@@ -25,6 +35,11 @@ const BANNER_COPY: Record<
     subtitle:
       'Project co-funded by the European Union supporting 26 modern dental technologies, ISO 9001 quality certification, and international patient services.',
     cta: 'View EU Project Details',
+    clinicName: 'Opran Dental Clinic',
+    altEu: 'Co-funded by the European Union',
+    altGov: 'Government of Romania',
+    altRegio: 'Regio Bucharest-Ilfov 2021-2027',
+    altAdrbi: 'Bucharest-Ilfov RDA (ADRBI)',
   },
   fr: {
     eyebrow: 'Programme Régional Bucarest-Ilfov 2021–2027 • MySMIS 339392',
@@ -32,6 +47,11 @@ const BANNER_COPY: Record<
     subtitle:
       'Projet cofinancé par l’Union Européenne pour l’acquisition de 26 équipements dentaires modernes, la certification ISO 9001 et l’accueil des patients internationaux.',
     cta: 'Découvrir le projet UE',
+    clinicName: 'Clinique Dentaire Opran',
+    altEu: 'Cofinancé par l’Union Européenne',
+    altGov: 'Gouvernement de la Roumanie',
+    altRegio: 'Regio Bucarest-Ilfov 2021-2027',
+    altAdrbi: 'ADR Bucarest-Ilfov',
   },
 }
 
@@ -56,22 +76,22 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
           <div className="bg-white px-4 sm:px-8 py-3 border-b border-slate-200 flex items-center justify-between gap-3 sm:gap-6">
             <img
               src="/brand/miv/ue-cofinantat-horizontal.png"
-              alt="Cofinanțat de Uniunea Europeană"
+              alt={c.altEu}
               className="h-7 sm:h-10 w-auto object-contain"
             />
             <img
               src="/brand/miv/guvern-ro.png"
-              alt="Guvernul României"
+              alt={c.altGov}
               className="h-6 sm:h-9 w-auto object-contain"
             />
             <img
               src="/brand/miv/regio-bi.png"
-              alt="Regio București-Ilfov 2021-2027"
+              alt={c.altRegio}
               className="h-5 sm:h-8 w-auto object-contain"
             />
             <img
               src="/brand/miv/adrbi.png"
-              alt="ADR București-Ilfov"
+              alt={c.altAdrbi}
               className="h-6 sm:h-9 w-auto object-contain"
             />
           </div>
@@ -96,11 +116,11 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
             <div className="flex items-center gap-2">
               <img
                 src="/brand/sigla-opran-color.svg"
-                alt="Clinica Stomatologică Opran"
+                alt={c.clinicName}
                 className="h-6 w-auto object-contain"
               />
               <span className="text-xs font-semibold text-[#2E6B5A] uppercase tracking-wider">
-                Clinica Stomatologică Opran
+                {c.clinicName}
               </span>
             </div>
             <span className="text-xs sm:text-sm font-semibold text-[#2E6B5A]">www.opran.ro</span>

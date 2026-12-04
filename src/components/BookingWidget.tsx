@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { type Locale } from '@/lib/i18n'
 import {
   TEAM_MEMBERS,
@@ -23,106 +23,117 @@ const COPY: Record<
     stepSlot: string
     stepContact: string
     notOfferedLabel: string
-    noCvLabel: string
     noDoctorNotice: string
     nameLabel: string
     emailLabel: string
     phoneLabel: string
+    notesLabel: string
     gdprLabel: string
     submitBtn: string
+    submittingBtn: string
     successTitle: string
     successBody: string
     videoLinkNote: string
     resetBtn: string
+    errorMsg: string
   }
 > = {
   ro: {
-    badge: 'DEMO INTERACTIV ETAPA II • PROGRAMĂRI & CONSULTAȚII VIDEO GDPR',
-    title: 'Programare Online & Consultație Video',
+    badge: 'PROGRAMĂRI & CONSULTAȚII VIDEO • CLINICA OPRAN',
+    title: 'Programare & Consultație Video Preliminară',
     subtitle:
-      'Selectați tipul consultației, specialitatea, medicul și intervalul dorit. Pentru pacienții din străinătate, sistemul generează automat o cameră video securizată.',
+      'Selectați tipul consultației, specialitatea, medicul și intervalul dorit. Solicitarea este preluată de recepție pentru confirmare rapidă.',
     modeClinic: 'Vizită în clinică (București)',
-    modeVideo: 'Consultație Video Online (GDPR)',
+    modeVideo: 'Consultație Video Online',
     stepService: '1. Serviciu / Specialitate',
     stepDoctor: '2. Medic',
-    stepSlot: '3. Data și intervalul orar',
+    stepSlot: '3. Data și intervalul orar dorite',
     stepContact: '4. Date de contact',
-    notOfferedLabel: 'Nu oferă acest serviciu',
-    noCvLabel: 'CV / detalii în așteptare',
+    notOfferedLabel: 'Altă specialitate',
     noDoctorNotice:
-      'Pentru această specialitate, medicii sunt în curs de actualizare a profilului. Vă rugăm să apelați sau să scrieți pe WhatsApp la +40 721 842 904.',
+      'Pentru această specialitate sau pentru confirmare imediată, ne puteți contacta și telefonic / WhatsApp la +40 721 842 904.',
     nameLabel: 'Nume și prenume',
     emailLabel: 'Adresă e-mail',
     phoneLabel: 'Telefon / WhatsApp',
+    notesLabel: 'Mențiuni opționale (ex. disponibilitate călătorie, întrebări)',
     gdprLabel:
       'Sunt de acord cu prelucrarea datelor în scopul programării (stocare UE/SEE conform GDPR).',
-    submitBtn: 'Confirmă solicitarea demo',
-    successTitle: 'Solicitare înregistrată (Mod Demo)',
+    submitBtn: 'Trimite solicitarea de programare',
+    submittingBtn: 'Se transmite...',
+    successTitle: 'Solicitare de programare înregistrată',
     successBody:
-      'În versiunea de producție, pacientul primește confirmare automată prin e-mail în limba selectată, iar recepția gestionează programarea din panoul CMS.',
-    videoLinkNote: 'Link securizat generat automat pentru consultația video:',
-    resetBtn: 'Creează o altă programare demo',
+      'Recepția Clinicii Opran (+40 721 842 904, L–J 10:00–19:00) a primit solicitarea dvs. și vă va contacta pentru confirmarea finală a intervalului.',
+    videoLinkNote:
+      'Pentru consultațiile video online, linkul securizat al camerei de consultație va fi transmis pe e-mail după confirmarea orei.',
+    resetBtn: 'Trimite o altă solicitare',
+    errorMsg: 'Vă rugăm să completați toate câmpurile obligatorii și acordul GDPR.',
   },
   en: {
-    badge: 'STAGE II INTERACTIVE DEMO • ONLINE BOOKING & GDPR VIDEO CONSULTATION',
-    title: 'Online Booking & Virtual Consultation',
+    badge: 'ONLINE BOOKING & VIRTUAL CONSULTATIONS • OPRAN CLINIC',
+    title: 'Appointment & Video Consultation Request',
     subtitle:
-      'Choose an in-clinic visit in Bucharest or a secure encrypted video evaluation for international patients.',
+      'Choose an in-clinic visit in Bucharest or a preliminary online video consultation. Our reception desk confirms every slot promptly.',
     modeClinic: 'In-Clinic Visit (Bucharest)',
-    modeVideo: 'Virtual Video Consultation',
+    modeVideo: 'Preliminary Video Consultation',
     stepService: '1. Procedure / Specialty',
     stepDoctor: '2. Doctor',
-    stepSlot: '3. Date & Time Slot',
+    stepSlot: '3. Preferred Date & Time Slot',
     stepContact: '4. Contact Information',
-    notOfferedLabel: 'Service not offered',
-    noCvLabel: 'CV / profile pending',
+    notOfferedLabel: 'Other specialty',
     noDoctorNotice:
-      'Doctor profiles for this specialty are currently being updated. Please call or WhatsApp reception at +40 721 842 904.',
+      'For immediate scheduling in this specialty, please call or WhatsApp reception at +40 721 842 904.',
     nameLabel: 'Full Name',
     emailLabel: 'Email Address',
     phoneLabel: 'Phone / WhatsApp',
+    notesLabel: 'Optional notes (e.g., travel dates, questions)',
     gdprLabel:
       'I consent to GDPR-compliant data processing within the EU/EEA solely for scheduling my consultation.',
-    submitBtn: 'Confirm Demo Request',
-    successTitle: 'Request Recorded (Demo Mode)',
+    submitBtn: 'Submit Appointment Request',
+    submittingBtn: 'Sending...',
+    successTitle: 'Appointment Request Recorded',
     successBody:
-      'In production, automated multilingual email confirmation is sent and clinic staff manage slots directly in Payload CMS.',
-    videoLinkNote: 'Auto-generated encrypted video room link:',
-    resetBtn: 'Create another demo booking',
+      'Opran Clinic reception (+40 721 842 904, Mon–Thu 10:00–19:00) has received your request and will confirm your exact time slot shortly.',
+    videoLinkNote:
+      'For online video consultations, your encrypted consultation link will be emailed once the slot is confirmed.',
+    resetBtn: 'Submit another request',
+    errorMsg: 'Please complete all required contact fields and accept the GDPR consent.',
   },
   fr: {
-    badge: 'DÉMO INTERACTIVE ÉTAPE II • PRISE DE RDV & TÉLÉCONSULTATION RGPD',
-    title: 'Rendez-vous en ligne & Téléconsultation',
+    badge: 'RENDEZ-VOUS & TÉLÉCONSULTATIONS • CLINIQUE OPRAN',
+    title: 'Demande de Rendez-vous & Téléconsultation',
     subtitle:
-      'Choisissez une visite à Bucarest ou une téléconsultation vidéo sécurisée pour préparer votre séjour dentaire depuis la France ou l’étranger.',
+      'Choisissez une visite à Bucarest ou une téléconsultation préliminaire pour préparer votre séjour dentaire. Notre réception confirme chaque créneau.',
     modeClinic: 'Visite à la clinique (Bucarest)',
-    modeVideo: 'Téléconsultation Vidéo Sécurisée',
+    modeVideo: 'Téléconsultation Vidéo Préliminaire',
     stepService: '1. Soin / Spécialité',
     stepDoctor: '2. Praticien',
-    stepSlot: '3. Date et créneau horaire',
+    stepSlot: '3. Date et créneau souhaités',
     stepContact: '4. Coordonnées',
-    notOfferedLabel: 'Acte non proposé',
-    noCvLabel: 'Profil / CV en attente',
+    notOfferedLabel: 'Autre spécialité',
     noDoctorNotice:
-      'Les profils médicaux pour cette spécialité sont en cours de mise à jour. Veuillez contacter la réception au +40 721 842 904.',
+      'Pour une planification immédiate dans cette spécialité, contactez la réception au +40 721 842 904.',
     nameLabel: 'Nom complet',
     emailLabel: 'Adresse e-mail',
     phoneLabel: 'Téléphone / WhatsApp',
+    notesLabel: 'Remarques facultatives (ex. dates de séjour à Bucarest)',
     gdprLabel:
       'J’accepte le traitement conforme au RGPD (hébergement UE/EEE) pour l’organisation de mon rendez-vous.',
-    submitBtn: 'Confirmer la demande démo',
-    successTitle: 'Demande enregistrée (Mode Démo)',
+    submitBtn: 'Envoyer la demande de rendez-vous',
+    submittingBtn: 'Envoi en cours...',
+    successTitle: 'Demande de rendez-vous enregistrée',
     successBody:
-      'En production, une confirmation automatique multilingue est envoyée et la réception gère les créneaux depuis Payload CMS.',
-    videoLinkNote: 'Lien vidéo chiffré généré automatiquement :',
-    resetBtn: 'Effectuer une autre simulation',
+      'La réception de la Clinique Opran (+40 721 842 904, Lun–Jeu 10h00–19h00) a bien reçu votre demande et vous confirmera le créneau par retour.',
+    videoLinkNote:
+      'Pour les téléconsultations, le lien vidéo sécurisé vous sera envoyé par e-mail après confirmation de l’horaire.',
+    resetBtn: 'Envoyer une autre demande',
+    errorMsg: 'Veuillez remplir tous les champs obligatoires et accepter le consentement RGPD.',
   },
 }
 
 const SLOTS = ['09:30', '11:00', '13:30', '15:00', '17:30']
 
-const isDoctorAvailable = (m: (typeof TEAM_MEMBERS)[number], sid: SpecialtyId) =>
-  m.hasCv && m.serviceIds.includes(sid)
+const isDoctorForSpecialty = (m: (typeof TEAM_MEMBERS)[number], sid: SpecialtyId) =>
+  m.serviceIds.includes(sid)
 
 export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const c = COPY[locale]
@@ -130,39 +141,97 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const [mode, setMode] = useState<'clinic' | 'video'>('video')
   const [serviceId, setServiceId] = useState<SpecialtyId>(specialties[0].id)
   const [doctor, setDoctor] = useState(() => {
-    const first = TEAM_MEMBERS.find((m) => isDoctorAvailable(m, specialties[0].id))
-    return first ? first.name : ''
+    const first = TEAM_MEMBERS.find((m) => isDoctorForSpecialty(m, specialties[0].id))
+    return first ? first.name : TEAM_MEMBERS[0].name
   })
-  const [date, setDate] = useState('2026-12-03')
+  const [date, setDate] = useState(() => {
+    const d = new Date()
+    d.setDate(d.getDate() + 3)
+    return d.toISOString().slice(0, 10)
+  })
   const [slot, setSlot] = useState(SLOTS[1])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  const [notes, setNotes] = useState('')
   const [gdpr, setGdpr] = useState(true)
-  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [referenceCode, setReferenceCode] = useState('')
+
+  // Read optional ?specialitate= query param client-side without affecting static prerendering
+  useEffect(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search).get('specialitate') as SpecialtyId | null
+      if (sp && specialties.some((item) => item.id === sp)) {
+        setServiceId(sp)
+        const matchingDoctor = TEAM_MEMBERS.find((m) => isDoctorForSpecialty(m, sp))
+        if (matchingDoctor) setDoctor(matchingDoctor.name)
+      }
+    } catch {
+      // ignore in restricted environments
+    }
+  }, [specialties])
 
   const selectedService = specialties.find((s) => s.id === serviceId) ?? specialties[0]
 
   const handleServiceChange = (nextId: SpecialtyId) => {
     setServiceId(nextId)
     const currentMember = TEAM_MEMBERS.find((m) => m.name === doctor)
-    if (!currentMember || !isDoctorAvailable(currentMember, nextId)) {
-      const firstAvailable = TEAM_MEMBERS.find((m) => isDoctorAvailable(m, nextId))
-      setDoctor(firstAvailable ? firstAvailable.name : '')
+    if (!currentMember || !isDoctorForSpecialty(currentMember, nextId)) {
+      const firstAvailable = TEAM_MEMBERS.find((m) => isDoctorForSpecialty(m, nextId))
+      setDoctor(firstAvailable ? firstAvailable.name : TEAM_MEMBERS[0].name)
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!doctor) return
-    setSubmitted(true)
+    setErrorMsg('')
+    if (!doctor || !name.trim() || !email.trim() || !phone.trim() || !gdpr) {
+      setErrorMsg(c.errorMsg)
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const res = await fetch('/api/booking-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          consultationType: mode,
+          specialty: selectedService.title,
+          doctor,
+          preferredDate: date,
+          preferredSlot: slot,
+          patientName: name,
+          email,
+          phone,
+          locale,
+          notes,
+          gdprConsent: gdpr,
+        }),
+      })
+      const data = (await res.json()) as { ok?: boolean; referenceCode?: string; error?: string }
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || c.errorMsg)
+      } else {
+        setReferenceCode(data.referenceCode || 'OPR')
+      }
+    } catch {
+      setErrorMsg(c.errorMsg)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
-  if (submitted) {
+  if (referenceCode) {
     return (
       <div className="bg-white border border-slate-200 rounded-md p-8 shadow-sm text-center max-w-2xl mx-auto space-y-5">
         <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-        <h3 className="text-2xl font-semibold text-[#2E6B5A]">{c.successTitle}</h3>
+        <div className="space-y-1">
+          <h3 className="text-2xl font-semibold text-[#2E6B5A]">{c.successTitle}</h3>
+          <p className="text-xs font-mono font-semibold text-[#4F8F77]">Ref: {referenceCode}</p>
+        </div>
         <div className="bg-[#F4F7F4] rounded p-4 text-sm text-slate-700 space-y-1 text-left">
           <p>
             <strong>{mode === 'video' ? c.modeVideo : c.modeClinic}</strong> — {selectedService.title}
@@ -174,16 +243,16 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         </div>
         {mode === 'video' && (
           <div className="bg-[#2E6B5A] text-white rounded p-4 text-xs space-y-1">
-            <p className="text-[#CBE5DA] font-semibold">{c.videoLinkNote}</p>
-            <p className="font-mono break-all">
-              https://meet.opran.ro/room/demo-{date.replaceAll('-', '')}-{slot.replace(':', '')}
-            </p>
+            <p className="text-[#CBE5DA] font-medium leading-relaxed">{c.videoLinkNote}</p>
           </div>
         )}
         <p className="text-sm text-slate-600">{c.successBody}</p>
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
+          onClick={() => {
+            setReferenceCode('')
+            setErrorMsg('')
+          }}
           className="px-5 py-2.5 bg-[#2E6B5A] text-white text-sm font-semibold rounded-sm hover:bg-[#235446]"
         >
           {c.resetBtn}
@@ -207,7 +276,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
         </h2>
         <p className="text-sm text-slate-200 max-w-2xl">{c.subtitle}</p>
 
-        {/* Mode Toggle + Direct Reception Callout (Detalii .docx) */}
+        {/* Mode Toggle + Direct Reception Callout */}
         <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-3">
             <button
@@ -281,21 +350,19 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {TEAM_MEMBERS.map((m) => {
-              const available = isDoctorAvailable(m, serviceId)
-              const selected = available && doctor === m.name
-              const reason = !m.hasCv ? c.noCvLabel : c.notOfferedLabel
+              const available = isDoctorForSpecialty(m, serviceId)
+              const selected = doctor === m.name
               return (
                 <button
                   key={m.name}
                   type="button"
-                  disabled={!available}
-                  onClick={() => available && setDoctor(m.name)}
-                  className={`flex items-start gap-3 p-3 rounded border text-left transition-all ${
-                    !available
-                      ? 'opacity-45 bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed grayscale'
-                      : selected
-                        ? 'bg-[#F4F7F4] border-[#2E6B5A] ring-1 ring-[#2E6B5A] text-slate-900'
-                        : 'bg-white border-slate-200 hover:border-[#4F8F77] text-slate-800 cursor-pointer'
+                  onClick={() => setDoctor(m.name)}
+                  className={`flex items-start gap-3 p-3 rounded border text-left transition-all cursor-pointer ${
+                    selected
+                      ? 'bg-[#F4F7F4] border-[#2E6B5A] ring-1 ring-[#2E6B5A] text-slate-900'
+                      : available
+                        ? 'bg-white border-slate-200 hover:border-[#4F8F77] text-slate-800'
+                        : 'bg-slate-50/70 border-slate-200 text-slate-500 hover:border-slate-300'
                   }`}
                 >
                   {m.photo ? (
@@ -305,13 +372,8 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
                       className="w-10 h-10 rounded-full object-cover object-top shrink-0"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-semibold shrink-0">
-                      {m.name
-                        .replace('Dr. ', '')
-                        .split(' ')
-                        .map((p) => p[0])
-                        .slice(0, 2)
-                        .join('')}
+                    <div className="w-10 h-10 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-semibold shrink-0">
+                      {m.initials}
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
@@ -319,8 +381,8 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
                     <div className="text-[11px] opacity-80 truncate">{m.role[locale]}</div>
                     <div className="text-[10px] opacity-70 mt-0.5">{m.languages[locale]}</div>
                     {!available && (
-                      <div className="mt-1 inline-block text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-200 text-slate-500">
-                        {reason}
+                      <div className="mt-1 inline-block text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-200 text-slate-600">
+                        {c.notOfferedLabel}
                       </div>
                     )}
                   </div>
@@ -395,28 +457,38 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
               className="w-full border border-slate-300 rounded px-3 py-2 text-sm"
             />
           </div>
+          <textarea
+            rows={2}
+            placeholder={c.notesLabel}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            className="w-full border border-slate-300 rounded px-3 py-2 text-sm"
+          />
         </div>
 
         <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-200">
-          <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer max-w-xl">
-            <input
-              type="checkbox"
-              required
-              checked={gdpr}
-              onChange={(e) => setGdpr(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#4F8F77] shrink-0" />
-              {c.gdprLabel}
-            </span>
-          </label>
+          <div className="space-y-2 max-w-xl">
+            <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input
+                type="checkbox"
+                required
+                checked={gdpr}
+                onChange={(e) => setGdpr(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#4F8F77] shrink-0" />
+                {c.gdprLabel}
+              </span>
+            </label>
+            {errorMsg && <p className="text-xs text-red-700 font-medium">{errorMsg}</p>}
+          </div>
           <button
             type="submit"
-            disabled={!doctor}
+            disabled={!doctor || submitting}
             className="px-6 py-3 bg-[#2E6B5A] hover:bg-[#235446] disabled:opacity-45 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-sm transition-colors shrink-0"
           >
-            {c.submitBtn}
+            {submitting ? c.submittingBtn : c.submitBtn}
           </button>
         </div>
       </div>

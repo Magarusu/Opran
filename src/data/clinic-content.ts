@@ -16,6 +16,9 @@ export const NAV_LABELS: Record<
   {
     home: string
     about: string
+    treatments: string
+    technology: string
+    videoLibrary: string
     services: string
     team: string
     gallery: string
@@ -31,7 +34,10 @@ export const NAV_LABELS: Record<
   ro: {
     home: 'Acasă',
     about: 'Despre noi',
-    services: 'Servicii',
+    treatments: 'Tratamente',
+    technology: 'Tehnologie',
+    videoLibrary: 'Bibliotecă video',
+    services: 'Tratamente',
     team: 'Echipa',
     gallery: 'Galerie',
     tariffs: 'Tarife',
@@ -45,30 +51,36 @@ export const NAV_LABELS: Record<
   en: {
     home: 'Home',
     about: 'About Us',
-    services: 'Procedures',
+    treatments: 'Treatments',
+    technology: 'Technology',
+    videoLibrary: 'Video Library',
+    services: 'Treatments',
     team: 'The Doctors',
     gallery: 'Gallery',
     tariffs: 'Fees',
-    international: 'Dental Tourism',
+    international: 'International Patients',
     blog: 'Blog',
     projectEu: 'EU Project',
     contact: 'Contact',
-    bookCta: 'Virtual Consultation',
+    bookCta: 'Book / Video',
     calculator: 'Cost Estimator',
   },
   fr: {
     home: 'Accueil',
     about: 'La Clinique',
-    services: 'Soins & Tarifs',
-    team: 'Équipe Médicale',
+    treatments: 'Traitements',
+    technology: 'Technologie',
+    videoLibrary: 'Vidéothèque',
+    services: 'Traitements',
+    team: 'Équipe',
     gallery: 'Galerie',
     tariffs: 'Tarifs',
-    international: 'Patients Internationaux',
+    international: 'Patients internationaux',
     blog: 'Blog',
     projectEu: 'Projet UE',
     contact: 'Contact',
-    bookCta: 'Téléconsultation',
-    calculator: 'Simulateur de Coût',
+    bookCta: 'RDV / Téléconsultation',
+    calculator: 'Simulateur',
   },
 }
 
@@ -76,8 +88,14 @@ export const FOOTER_LABELS: Record<
   Locale,
   {
     tagline: string
+    foundedLabel: string
+    addressDisplay: string
     euProjectLink: string
     navigationTitle: string
+    legalTitle: string
+    privacyLink: string
+    cookiesLink: string
+    cookieSettingsBtn: string
     contactTitle: string
     hoursTitle: string
     weekdays: string
@@ -90,8 +108,14 @@ export const FOOTER_LABELS: Record<
   ro: {
     tagline:
       'Clinică stomatologică înființată în anul 2000. 3 cabinete funcționale, estetică dentară, implantologie, radiologie și laborator de tehnică dentară în centrul Bucureștiului.',
+    foundedLabel: 'Fondată în 2000 • București',
+    addressDisplay: 'Str. Știrbei Vodă nr. 94, et. 1, ap. 2, Sector 1, București (lângă Parcul Cișmigiu)',
     euProjectLink: 'Proiect cofinanțat UE — MySMIS 339392 →',
     navigationTitle: 'Navigare',
+    legalTitle: 'Informații legale',
+    privacyLink: 'Politica de confidențialitate',
+    cookiesLink: 'Politica de cookie-uri',
+    cookieSettingsBtn: 'Preferințe cookie-uri',
     contactTitle: 'Contact & Programări',
     hoursTitle: 'Program Clinică & Recepție',
     weekdays: 'Clinică: Luni – Vineri, 09:00 – 20:00',
@@ -103,8 +127,14 @@ export const FOOTER_LABELS: Record<
   en: {
     tagline:
       'Dental clinic established in 2000. Three fully equipped treatment suites specializing in aesthetic dentistry and implantology in central Bucharest.',
+    foundedLabel: 'Est. 2000 • Bucharest',
+    addressDisplay: '94 Știrbei Vodă St., 1st Floor, Suite 2, Sector 1, Bucharest (near Cișmigiu Park)',
     euProjectLink: 'EU Co-Funded Project — MySMIS 339392 →',
     navigationTitle: 'Navigation',
+    legalTitle: 'Legal & Privacy',
+    privacyLink: 'Privacy Policy',
+    cookiesLink: 'Cookie Policy',
+    cookieSettingsBtn: 'Cookie Preferences',
     contactTitle: 'Contact & Appointments',
     hoursTitle: 'Clinic & Reception Hours',
     weekdays: 'Clinic: Monday – Friday, 09:00 – 20:00',
@@ -116,8 +146,14 @@ export const FOOTER_LABELS: Record<
   fr: {
     tagline:
       'Clinique dentaire fondée en 2000. Trois salles de soins dédiées à l’esthétique dentaire et à l’implantologie au cœur de Bucarest.',
+    foundedLabel: 'Fondée en 2000 • Bucarest',
+    addressDisplay: '94 rue Știrbei Vodă, 1er étage, appt. 2, Secteur 1, Bucarest (près du Parc Cișmigiu)',
     euProjectLink: 'Projet cofinancé par l’UE — MySMIS 339392 →',
     navigationTitle: 'Navigation',
+    legalTitle: 'Mentions légales',
+    privacyLink: 'Politique de confidentialité',
+    cookiesLink: 'Politique de cookies',
+    cookieSettingsBtn: 'Préférences cookies',
     contactTitle: 'Contact & Rendez-vous',
     hoursTitle: 'Horaires Clinique & Réception',
     weekdays: 'Clinique : Lundi – Vendredi, 09h00 – 20h00',
@@ -183,31 +219,31 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
       featured: true,
     },
     {
-      slug: 'protetica-laborator',
+      slug: 'protetica-dentara',
       title: 'Protetică Dentară',
-      subtitle: 'Zirconiu & Ceramică Emax',
+      subtitle: 'Zirconiu & Ceramică',
       description:
-        'Coroane full zirconiu, ceramică Emax și lucrări protetice pe implanturi realizate cu precizie, optimizând timpul de tratament.',
+        'Coroane full zirconiu, ceramică integrală și lucrări protetice pe implanturi realizate în colaborare directă cu laboratorul propriu.',
     },
     {
-      slug: 'ortodontie-parodontologie',
+      slug: 'endodontie',
       title: 'Ortodonție, Endo & Chirurgie',
       subtitle: 'Echipă multidisciplinară',
       description:
-        'Echipă completă de medici specialiști în parodontologie, ortodonție (inclusiv alignere), endodonție la cald și chirurgie maxilo-facială.',
+        'Echipă multidisciplinară de 8 medici pentru parodontologie, ortodonție (aparate fixe și alignere), endodonție și chirurgie orală.',
     },
   ],
   en: [
     {
-      slug: 'cosmetic-dentistry',
+      slug: 'estetica-dentara',
       title: 'Aesthetic Dentistry & Veneers',
       subtitle: 'Primary Focus',
       description:
-        'Emax porcelain veneers, in-office and take-home whitening, and bespoke aesthetic restorations designed for natural smile harmony.',
+        'Ceramic veneers, in-office and take-home whitening, and bespoke aesthetic restorations designed for natural smile harmony.',
       featured: true,
     },
     {
-      slug: 'implantology',
+      slug: 'implantologie',
       title: 'Implant Dentistry & All-on-4',
       subtitle: 'Primary Focus',
       description:
@@ -215,27 +251,27 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
       featured: true,
     },
     {
-      slug: 'prosthetics',
+      slug: 'protetica-dentara',
       title: 'Prosthodontics & Crowns',
-      subtitle: 'Full Zirconia & Emax',
+      subtitle: 'Zirconia & Ceramic',
       description:
-        'Full zirconia and Emax ceramic crowns, implant-supported prostheses, and rapid turnaround tailored for international patients.',
+        'Full zirconia and all-ceramic crowns, implant-supported prostheses, and rapid turnaround coordinated with our in-house dental lab.',
     },
     {
-      slug: 'multidisciplinary',
+      slug: 'endodontie',
       title: 'Ortho, Endo & Oral Surgery',
-      subtitle: 'Specialist Team',
+      subtitle: 'Multidisciplinary Team',
       description:
-        'Dedicated specialists in periodontics, orthodontics (fixed & clear aligners), warm-condensation endodontics, and oral surgery.',
+        'Dedicated specialists in periodontics, orthodontics (fixed & clear aligners), precision endodontics, and oral surgery.',
     },
   ],
   fr: [
     {
-      slug: 'esthetique-dentaire',
+      slug: 'estetica-dentara',
       title: 'Esthétique Dentaire & Facettes',
       subtitle: 'Spécialité prioritaire',
       description:
-        'Facettes en céramique Emax, éclaircissement professionnel et restaurations esthétiques sur mesure pour un sourire naturel.',
+        'Facettes céramiques, éclaircissement professionnel et restaurations esthétiques sur mesure pour un sourire naturel.',
       featured: true,
     },
     {
@@ -247,18 +283,18 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
       featured: true,
     },
     {
-      slug: 'prothese',
+      slug: 'protetica-dentara',
       title: 'Prothèse Dentaire',
-      subtitle: 'Zircone & Céramique Emax',
+      subtitle: 'Zircone & Céramique',
       description:
-        'Couronnes tout-zircone, céramique Emax et prothèses sur implants adaptées aux délais des patients internationaux.',
+        'Couronnes tout-zircone, céramique et prothèses sur implants coordonnées avec notre laboratoire dentaire intégré.',
     },
     {
-      slug: 'equipe-specialisee',
+      slug: 'endodontie',
       title: 'Orthodontie, Endo & Chirurgie',
       subtitle: 'Équipe pluridisciplinaire',
       description:
-        'Spécialistes dédiés en parodontologie, orthodontie (multi-attaches et aligneurs), endodontie et chirurgie maxillo-faciale.',
+        'Équipe pluridisciplinaire de 8 médecins en parodontologie, orthodontie (multi-attaches et aligneurs), endodontie et chirurgie orale.',
     },
   ],
 }
@@ -520,7 +556,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'MS',
     photo: '/images/clinic/doctors/dr-mariana-smadu.jpg',
     hasCv: false,
-    serviceIds: [],
+    serviceIds: ['orthodontics'],
     role: {
       ro: 'Medic Primar Ortodont • Competență Radiologie-Diagnostic',
       en: 'Senior Orthodontist • Diagnostic Radiology',
@@ -576,7 +612,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'AM',
     photo: null,
     hasCv: false,
-    serviceIds: [],
+    serviceIds: ['periodontics'],
     role: {
       ro: 'Medic Specialist • Parodontologie',
       en: 'Specialist • Periodontics',
@@ -589,7 +625,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'AG',
     photo: '/images/clinic/doctors/dr-andrei-grama.jpg',
     hasCv: false,
-    serviceIds: [],
+    serviceIds: ['orthodontics'],
     role: {
       ro: 'Medic Specialist • Ortodonție și Ortopedie Dento-Facială',
       en: 'Specialist • Orthodontics & Dentofacial Orthopedics',
@@ -602,7 +638,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'TD',
     photo: null,
     hasCv: false,
-    serviceIds: [],
+    serviceIds: ['endodontics'],
     role: {
       ro: 'Medic Specialist • Endodonție',
       en: 'Specialist • Endodontics',
@@ -615,7 +651,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'GS',
     photo: '/images/clinic/doctors/dr-george-stuparu.png',
     hasCv: false,
-    serviceIds: [],
+    serviceIds: ['surgery', 'implantology'],
     role: {
       ro: 'Medic Specialist • Chirurgie Orală și Maxilo-Facială',
       en: 'Specialist • Oral & Maxillofacial Surgery',
@@ -1004,6 +1040,7 @@ export const TARIFF_CATALOG: TariffItem[] = [
     priceLabel: '650 lei',
     unitPriceRon: 650,
     unitPriceEur: 130,
+    calculatorEnabled: true,
   },
   {
     id: 'endo-drenaj',
@@ -1149,7 +1186,12 @@ export const PROJECT_EU_DATA = {
   mysmis: 'MySMIS 339392',
   program: 'Programul Regional București-Ilfov 2021–2027 (Prioritatea 1, Obiectiv specific RSO1.3, Acțiunea 1.8, apel PR BI P1/1.8/1/2024)',
   location: 'Municipiul București, Sector 1, Str. Știrbei Vodă nr. 94, et. 1, ap. 2',
-  period: '01.10.2026 – 30.09.2027 (Contract de finanțare semnat la 07.10.2026)',
+  period: '07.10.2026 – 30.09.2027',
+  periodNote: {
+    ro: '07.10.2026 – 30.09.2027 (Contract de finanțare semnat la 07.10.2026)',
+    en: '07.10.2026 – 30.09.2027 (Grant agreement signed on 07.10.2026)',
+    fr: '07.10.2026 – 30.09.2027 (Contrat de financement signé le 07.10.2026)',
+  },
   totalValue: '1.433.499,77 lei',
   eligibleValue: '1.424.811,72 lei',
   euContribution: '455.935,06 lei – valoarea eligibilă nerambursabilă din partea Uniunii Europene (Fondul European de Dezvoltare Regională)',

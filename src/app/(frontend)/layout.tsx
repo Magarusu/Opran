@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
-  title: 'Clinica Stomatologică Opran | București — Est. 1991',
+  title: 'Clinica Stomatologică Opran | București — Est. 2000',
   description:
     'Tratamente stomatologice personalizate, implantologie, estetică dentară și laborator propriu în București. Proiect cofinanțat UE MySMIS 339392.',
   openGraph: mergeOpenGraph(),

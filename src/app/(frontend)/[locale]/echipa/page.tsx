@@ -6,22 +6,22 @@ import { TeamGrid } from '@/components/TeamGrid'
 
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
   ro: {
-    eyebrow: 'ECHIPA MEDICALĂ • 8 MEDICI SPECIALIȘTI',
+    eyebrow: 'ECHIPĂ MULTIDISCIPLINARĂ • 8 MEDICI',
     title: 'Echipa Medicală Clinica Opran',
     subtitle:
-      'Toți medicii clinicii asigură consultații în română și engleză, iar Dr. Radu-Eremia Opran asigură consultații și în franceză și spaniolă, cu practică activă atât în România, cât și în Franța.',
+      'Echipă multidisciplinară de 8 medici. Toți medicii clinicii asigură consultații în română și engleză, iar Dr. Radu-Eremia Opran asigură consultații și în franceză și spaniolă, cu practică activă atât în România, cât și în Franța.',
   },
   en: {
-    eyebrow: 'MEDICAL TEAM • 8 SPECIALIST DOCTORS',
+    eyebrow: 'MULTIDISCIPLINARY TEAM • 8 DOCTORS',
     title: 'Our Doctors & Clinical Team',
     subtitle:
-      'All 8 doctors consult in Romanian and English, with Dr. Radu-Eremia Opran also consulting in French and Spanish alongside active dental practice in France.',
+      'A multidisciplinary team of 8 doctors. All 8 doctors consult in Romanian and English, with Dr. Radu-Eremia Opran also consulting in French and Spanish alongside active dental practice in France.',
   },
   fr: {
-    eyebrow: 'ÉQUIPE MÉDICALE • 8 PRATICIENS SPÉCIALISTES',
+    eyebrow: 'ÉQUIPE PLURIDISCIPLINAIRE • 8 MÉDECINS',
     title: 'Nos Praticiens & Équipe Clinique',
     subtitle:
-      'Nos 8 médecins consultent en roumain et en anglais, et le Dr Radu-Eremia Opran exerce également en France et assure des consultations en français.',
+      'Une équipe pluridisciplinaire de 8 médecins. Nos 8 praticiens consultent en roumain et en anglais, et le Dr Radu-Eremia Opran exerce également en France et assure des consultations en français.',
   },
 }
 

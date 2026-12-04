@@ -74,7 +74,7 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
                 </tr>
                 <tr className="border-b border-slate-200">
                   <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Data începerii și finalizării</th>
-                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.period}</td>
+                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.periodNote[locale as Locale]}</td>
                 </tr>
                 <tr className="border-b border-slate-200">
                   <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Obiectivele proiectului</th>

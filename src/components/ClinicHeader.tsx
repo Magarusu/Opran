@@ -5,14 +5,36 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LOCALES, LOCALE_LABELS, type Locale, localizedPath } from '@/lib/i18n'
 import { NAV_LABELS, CLINIC_CONTACT } from '@/data/clinic-content'
+import { SPECIALTIES } from '@/data/specialties'
+import { TECHNOLOGIES } from '@/data/technologies'
 import { MivHeaderBand } from './MivHeaderBand'
-import { Menu, X, Phone, Video, Calculator, MessageCircle } from 'lucide-react'
+import { Menu, X, Phone, Video, Calculator, MessageCircle, ChevronDown } from 'lucide-react'
+
+const HEADER_BRAND: Record<Locale, { alt: string; city: string; address: string }> = {
+  ro: {
+    alt: 'Clinica Stomatologică Opran',
+    city: 'Est. 2000 • București',
+    address: 'Str. Știrbei Vodă 94, Sector 1, București',
+  },
+  en: {
+    alt: 'Opran Dental Clinic',
+    city: 'Est. 2000 • Bucharest',
+    address: '94 Știrbei Vodă St., Sector 1, Bucharest',
+  },
+  fr: {
+    alt: 'Clinique Dentaire Opran',
+    city: 'Fondée en 2000 • Bucarest',
+    address: '94 rue Știrbei Vodă, Secteur 1, Bucarest',
+  },
+}
 
 export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileSection, setMobileSection] = useState<'treatments' | 'technology' | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname() || `/${locale}`
   const t = NAV_LABELS[locale]
+  const brand = HEADER_BRAND[locale]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48)
@@ -29,15 +51,18 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
     return `/${target}`
   }
 
-  const navItems = [
+  const navItems: {
+    label: string
+    href: string
+    dropdown?: 'treatments' | 'technology'
+  }[] = [
     { label: t.home, href: localizedPath(locale, '/') },
     { label: t.about, href: localizedPath(locale, '/despre-noi') },
-    { label: t.services, href: localizedPath(locale, '/servicii') },
+    { label: t.treatments, href: localizedPath(locale, '/tratamente'), dropdown: 'treatments' },
+    { label: t.technology, href: localizedPath(locale, '/tehnologie'), dropdown: 'technology' },
     { label: t.team, href: localizedPath(locale, '/echipa') },
-    { label: t.gallery, href: localizedPath(locale, '/galerie') },
     { label: t.tariffs, href: localizedPath(locale, '/tarife') },
     { label: t.international, href: localizedPath(locale, '/pacienti-internationali') },
-    { label: t.blog, href: localizedPath(locale, '/blog') },
     { label: t.projectEu, href: localizedPath(locale, '/proiect-ue') },
     { label: t.contact, href: localizedPath(locale, '/contact') },
   ]
@@ -74,9 +99,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
                 <span>WhatsApp</span>
               </a>
               <span className="hidden md:inline text-white/30">|</span>
-              <span className="hidden md:inline text-slate-300">
-                Str. Știrbei Vodă 94, Sector 1, București
-              </span>
+              <span className="hidden md:inline text-slate-300">{brand.address}</span>
             </div>
 
             <div className="flex items-center gap-3">
@@ -109,56 +132,107 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
         </div>
 
         {/* Main Navigation Row */}
-        <div className="container py-3 flex items-center justify-between gap-4">
+        <div className="container py-3 flex items-center justify-between gap-3">
           {/* Clinic Logo — constrained <= EU emblem height per MIV */}
           <Link
             href={localizedPath(locale, '/')}
-            className="flex items-center gap-2.5 shrink-0 group"
+            className="flex items-center gap-2 shrink-0 group"
           >
             <span className="inline-flex items-center justify-center bg-white rounded-sm p-1 shrink-0 shadow-xs">
               <img
                 src="/brand/sigla-opran-color.svg"
-                alt="Clinica Stomatologică Opran"
+                alt={brand.alt}
                 className="h-7 w-auto object-contain"
               />
             </span>
             <div className="leading-tight">
-              <span className="block text-sm sm:text-base font-semibold tracking-wide text-white uppercase">
+              <span className="block text-sm font-semibold tracking-wide text-white uppercase whitespace-nowrap">
                 Clinica Opran
               </span>
-              <span className="block text-[10px] tracking-[0.18em] text-[#CBE5DA] uppercase">
-                Est. 2000 • București
+              <span className="block text-[10px] tracking-[0.14em] text-[#CBE5DA] uppercase whitespace-nowrap">
+                {brand.city}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-medium">
+          {/* Desktop Nav (9 Main Items with Dropdowns on Tratamente & Tehnologie) */}
+          <nav className="hidden xl:flex items-center gap-2.5 2xl:gap-4 text-[12.5px] font-medium">
             {navItems.map((item) => {
-              const active = pathname === item.href
+              const active =
+                pathname === item.href ||
+                (item.dropdown && pathname.startsWith(item.href + '/'))
+
+              if (!item.dropdown) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`py-1 transition-colors whitespace-nowrap border-b-2 ${
+                      active
+                        ? 'text-white border-[#CBE5DA]'
+                        : 'text-slate-200 border-transparent hover:text-white hover:border-[#4F8F77]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              }
+
+              const subLinks =
+                item.dropdown === 'treatments'
+                  ? SPECIALTIES.map((sp) => ({
+                      label: sp.title[locale],
+                      href: localizedPath(locale, `/tratamente/${sp.slug}`),
+                    }))
+                  : [
+                      ...TECHNOLOGIES.map((tech) => ({
+                        label: tech.shortLabel[locale],
+                        href: localizedPath(locale, `/tehnologie/${tech.slug}`),
+                      })),
+                      {
+                        label: t.videoLibrary,
+                        href: localizedPath(locale, '/tehnologie/biblioteca-video'),
+                      },
+                    ]
+
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`py-1 transition-colors whitespace-nowrap border-b-2 ${
-                    active
-                      ? 'text-white border-[#CBE5DA]'
-                      : 'text-slate-200 border-transparent hover:text-white hover:border-[#4F8F77]'
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                <div key={item.href} className="relative group">
+                  <Link
+                    href={item.href}
+                    className={`py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap border-b-2 ${
+                      active
+                        ? 'text-white border-[#CBE5DA]'
+                        : 'text-slate-200 border-transparent hover:text-white hover:border-[#4F8F77]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown className="w-3.5 h-3.5 opacity-80" />
+                  </Link>
+                  <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 z-50 w-64">
+                    <div className="bg-white text-slate-800 rounded-md shadow-xl border border-slate-200 py-2">
+                      {subLinks.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className="block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-[#F4F7F4] hover:text-[#2E6B5A] transition-colors"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               )
             })}
           </nav>
 
           {/* Primary CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               href={localizedPath(locale, '/programari')}
-              className="hidden sm:inline-flex items-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-sm transition-colors shadow-sm whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-xs font-semibold px-3.5 py-2 rounded-sm transition-colors shadow-sm whitespace-nowrap"
             >
-              <Video className="w-4 h-4" />
+              <Video className="w-3.5 h-3.5" />
               <span>{t.bookCta}</span>
             </Link>
 
@@ -175,18 +249,82 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="xl:hidden bg-[#235446] border-t border-white/10">
-            <div className="container py-4 flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 px-3 rounded text-sm text-slate-100 hover:bg-white/10 transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
+          <div className="xl:hidden bg-[#235446] border-t border-white/10 max-h-[75vh] overflow-y-auto">
+            <div className="container py-4 flex flex-col gap-1.5">
+              {navItems.map((item) => {
+                if (!item.dropdown) {
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="py-2 px-3 rounded text-sm text-slate-100 hover:bg-white/10 transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                }
+
+                const isExpanded = mobileSection === item.dropdown
+                const subLinks =
+                  item.dropdown === 'treatments'
+                    ? SPECIALTIES.map((sp) => ({
+                        label: sp.title[locale],
+                        href: localizedPath(locale, `/tratamente/${sp.slug}`),
+                      }))
+                    : [
+                        ...TECHNOLOGIES.map((tech) => ({
+                          label: tech.shortLabel[locale],
+                          href: localizedPath(locale, `/tehnologie/${tech.slug}`),
+                        })),
+                        {
+                          label: t.videoLibrary,
+                          href: localizedPath(locale, '/tehnologie/biblioteca-video'),
+                        },
+                      ]
+
+                return (
+                  <div key={item.href} className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="py-2 px-3 rounded text-sm text-slate-100 hover:bg-white/10 flex-1"
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileSection((prev) =>
+                            prev === item.dropdown ? null : item.dropdown!,
+                          )
+                        }
+                        className="p-2 text-[#CBE5DA] hover:bg-white/10 rounded"
+                        aria-label={`Expand ${item.label}`}
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                    </div>
+                    {isExpanded && (
+                      <div className="pl-5 pb-2 flex flex-col gap-1 border-l border-white/15 ml-3">
+                        {subLinks.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="py-1.5 px-2.5 text-xs text-slate-200 hover:text-white rounded hover:bg-white/10"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
               <div className="pt-2 mt-2 border-t border-white/10 flex flex-col gap-2">
                 <Link
                   href={localizedPath(locale, '/calculator-costuri')}

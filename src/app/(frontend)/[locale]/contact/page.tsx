@@ -116,13 +116,37 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             </div>
           </div>
 
-          <div className="rounded-md overflow-hidden border border-slate-200 h-80 lg:h-auto min-h-[320px]">
-            <iframe
-              title="Clinica Stomatologică Opran Map"
-              src="https://www.google.com/maps?q=Strada+Stirbei+Voda+94+Bucuresti&output=embed"
-              className="w-full h-full border-0"
-              loading="lazy"
-            />
+          <div className="space-y-2">
+            <div className="rounded-md overflow-hidden border border-slate-200 h-80 lg:h-[360px]">
+              <iframe
+                title={
+                  loc === 'ro'
+                    ? 'Harta Clinicii Stomatologice Opran — Str. Știrbei Vodă 94, București'
+                    : loc === 'en'
+                      ? 'Opran Dental Clinic Map — 94 Știrbei Vodă St., Bucharest'
+                      : 'Carte de la Clinique Dentaire Opran — 94 rue Știrbei Vodă, Bucarest'
+                }
+                src="https://www.google.com/maps?q=Strada+Stirbei+Voda+94+Bucuresti&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <a
+              href="https://maps.google.com/?q=Strada+Stirbei+Voda+94+Bucuresti"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] hover:underline"
+            >
+              <MapPin className="w-3.5 h-3.5" />
+              <span>
+                {loc === 'ro'
+                  ? 'Deschide locația în Google Maps →'
+                  : loc === 'en'
+                    ? 'Open location in Google Maps →'
+                    : 'Ouvrir l’itinéraire dans Google Maps →'}
+              </span>
+            </a>
           </div>
         </div>
       </div>

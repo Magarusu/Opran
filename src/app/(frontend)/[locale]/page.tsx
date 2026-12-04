@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation'
 import {
   FEATURED_PROCEDURES,
   TEAM_MEMBERS,
-  DEMO_TESTIMONIALS,
   GALLERY_ITEMS,
   CLINIC_CONTACT,
 } from '@/data/clinic-content'
@@ -17,10 +16,11 @@ import {
   Sparkles,
   Clock,
   ShieldCheck,
-  Star,
   MapPin,
   Phone,
   MessageCircle,
+  Cpu,
+  Film,
 } from 'lucide-react'
 
 const HOME_COPY: Record<
@@ -31,12 +31,21 @@ const HOME_COPY: Record<
     heroSubtitle: string
     heroCtaPrimary: string
     heroCtaSecondary: string
+    heroAlt1: string
+    heroAlt2: string
+    heroAlt3: string
     introTitle: string
     introBody: string
     pillars: { title: string; text: string }[]
     proceduresTitle: string
     proceduresSub: string
+    allTreatmentsCta: string
     learnMore: string
+    techStripEyebrow: string
+    techStripTitle: string
+    techStripBody: string
+    techStripCta: string
+    videoLibraryCta: string
     teamTitle: string
     teamSub: string
     teamCta: string
@@ -46,133 +55,240 @@ const HOME_COPY: Record<
     galleryTitle: string
     gallerySub: string
     galleryCta: string
-    reviewsTitle: string
+    journeyEyebrow: string
+    journeyTitle: string
+    journeyCards: { title: string; subtitle: string; img: string; alt: string }[]
+    journeyFooter: string
     contactTitle: string
     contactSub: string
+    mapOpenLabel: string
+    mapTitle: string
   }
 > = {
   ro: {
     heroEyebrow: 'CLINICA STOMATOLOGICĂ OPRAN • BUCUREȘTI • EST. 2000',
     heroTitle: 'Estetică Dentară & Implantologie de Precizie în Centrul Bucureștiului',
     heroSubtitle:
-      '3 cabinete funcționale, echipă de 8 medici specialiști, radiologie și laborator de tehnică dentară — pentru pacienți din țară și din străinătate.',
+      '3 cabinete funcționale, echipă multidisciplinară de 8 medici, radiologie și laborator de tehnică dentară — pentru pacienți din țară și din străinătate.',
     heroCtaPrimary: 'Programare / Consultație Video',
     heroCtaSecondary: 'Calculator orientativ costuri',
+    heroAlt1: 'Zâmbet natural și sănătos — Clinica Stomatologică Opran București',
+    heroAlt2: 'Estetică dentară naturală — Clinica Stomatologică Opran',
+    heroAlt3: 'Zâmbet echilibrat — Tratament stomatologic personalizat',
     introTitle: 'Conceptul 3 în 1: Timpul și confortul dvs. sunt prioritare',
     introBody:
-      'Înființată în anul 2000 și condusă de Dr. Radu-Eremia Opran, clinica noastră îmbină experiența unei echipe de 8 medici specialiști cu fluxul integrat clinică, radiologie și laborator dentar.',
+      'Înființată în anul 2000 și condusă de Dr. Radu-Eremia Opran, clinica noastră îmbină experiența unei echipe multidisciplinare de 8 medici cu fluxul integrat clinică, radiologie și laborator dentar.',
     pillars: [
       {
         title: '3 Cabinete Funcționale',
-        text: 'Echipă completă de 8 medici specialiști cu consultații în română și engleză.',
+        text: 'Echipă multidisciplinară de 8 medici cu consultații în română și engleză.',
       },
       {
         title: 'Estetică & Implantologie',
-        text: 'Fațete Emax, albire Zoom, implanturi Anyridge/Bredent și reabilitări All-on-4.',
+        text: 'Fațete ceramice, albire profesională, implanturi dentare și reabilitări All-on-4.',
       },
       {
         title: 'Locație centrală',
         text: 'Str. Știrbei Vodă 94, lângă Parcul Cișmigiu — program clinică L–V 09:00–20:00.',
       },
     ],
-    proceduresTitle: 'Proceduri Principale',
-    proceduresSub: 'Focus clinic pe Estetică Dentară și Implantologie pentru rezultate durabile.',
+    proceduresTitle: 'Tratamente & Specialități',
+    proceduresSub: 'Pagini dedicate pentru fiecare specialitate clinică, cu focus pe Estetică Dentară și Implantologie.',
+    allTreatmentsCta: 'Vezi toate cele 9 specialități',
     learnMore: 'Află mai multe',
+    techStripEyebrow: 'TEHNOLOGIE & STOMATOLOGIE DIGITALĂ',
+    techStripTitle: 'Dotări clinice integrate și proiect de modernizare europeană',
+    techStripBody:
+      'Descoperiți fluxul nostru digital, laboratorul propriu, departamentul de radiologie și animațiile explicative pentru pacienți.',
+    techStripCta: 'Explorează secțiunea Tehnologie',
+    videoLibraryCta: 'Bibliotecă video (6 ghiduri)',
     teamTitle: 'Echipa Medicală (8 Medici)',
-    teamSub: 'Consultații în română și engleză (plus franceză și spaniolă cu Dr. Radu Opran).',
+    teamSub: 'Consultații în română și engleză (plus franceză și spaniolă cu Dr. Radu-Eremia Opran).',
     teamCta: 'Vezi toți cei 8 medici',
     founderEyebrow: 'TRADIȚIE DIN ANUL 2000 • ROMÂNIA & FRANȚA',
     founderTitle: 'Dr. Radu-Eremia Opran — Practică clinică în România și Franța',
     founderBody:
-      'Cu peste 30 de ani de experiență de la absolvire (1994) și practică activă ca chirurg-dentist și în Franța, Dr. Radu Opran coordonează echipa clinicii alături de Dr. Adriana Sterie. Recepția vă stă la dispoziție prin telefon și WhatsApp (0721 842 904), L–J 10:00–19:00.',
+      'Cu peste 30 de ani de experiență de la absolvire (1994) și practică activă ca chirurg-dentist și în Franța, Dr. Radu-Eremia Opran coordonează echipa clinicii alături de Dr. Adriana-Ioana Sterie. Recepția vă stă la dispoziție prin telefon și WhatsApp (+40 721 842 904), L–J 10:00–19:00.',
     galleryTitle: 'Clinica & Galerie Foto',
     gallerySub: 'Cabinete moderne, radiologie digitală și laborator de tehnică dentară pe Str. Știrbei Vodă 94.',
     galleryCta: 'Explorează galeria',
-    reviewsTitle: 'Experiența Pacienților',
+    journeyEyebrow: 'CONCEPTUL INTEGRAT OPRAN • 3 ÎN 1',
+    journeyTitle: 'Excelență medicală. Un singur loc.',
+    journeyCards: [
+      {
+        title: 'Clinică',
+        subtitle: 'Consultație și tratament în 3 cabinete moderne',
+        img: '/images/clinic/gallery/cabinet-1.jpg',
+        alt: 'Cabinet stomatologic — Clinica Stomatologică Opran',
+      },
+      {
+        title: 'Radiologie',
+        subtitle: 'Diagnostic imagistic și planificare rapidă',
+        img: '/images/clinic/gallery/radiologie-1.jpg',
+        alt: 'Radiologie digitală — Clinica Stomatologică Opran',
+      },
+      {
+        title: 'Laborator propriu',
+        subtitle: 'Restaurări personalizate și ajustări directe',
+        img: '/images/clinic/gallery/tehnica-dentara.jpg',
+        alt: 'Laborator propriu de tehnică dentară — Clinica Stomatologică Opran',
+      },
+    ],
+    journeyFooter: 'Mai puține deplasări · Continuitatea tratamentului · Optimizarea timpului pacientului',
     contactTitle: 'Ne găsiți în centrul Bucureștiului',
     contactSub: CLINIC_CONTACT.address,
+    mapOpenLabel: 'Deschide în Google Maps →',
+    mapTitle: 'Harta Clinicii Stomatologice Opran — Str. Știrbei Vodă 94, București',
   },
   en: {
     heroEyebrow: 'OPRAN DENTAL CLINIC • BUCHAREST • EST. 2000',
     heroTitle: 'Aesthetic Dentistry & Implantology in Central Bucharest',
     heroSubtitle:
-      'Three modern treatment suites, 8 specialist doctors consulting in Romanian & English, and integrated dental care for local and international patients.',
+      'Three modern treatment suites, a multidisciplinary team of 8 doctors consulting in Romanian & English, and integrated dental care for local and international patients.',
     heroCtaPrimary: 'Book / Virtual Consultation',
     heroCtaSecondary: 'Interactive Cost Estimator',
+    heroAlt1: 'Natural radiant smile — Opran Dental Clinic Bucharest',
+    heroAlt2: 'Confident natural smile — Aesthetic dentistry in Bucharest',
+    heroAlt3: 'Healthy balanced smile — Personalized dental care',
     introTitle: '3-in-1 Integrated Care: Respecting Your Time & Comfort',
     introBody:
-      'Established in 2000 and led by Dr. Radu-Eremia Opran, our clinic brings together 8 dental specialists, digital radiology, and prosthetic precision under one roof.',
+      'Established in 2000 and led by Dr. Radu-Eremia Opran, our clinic brings together a multidisciplinary team of 8 doctors, digital radiology, and an in-house dental laboratory under one roof.',
     pillars: [
       {
         title: '3 Treatment Suites',
-        text: 'Multidisciplinary team of 8 specialists consulting in English and Romanian.',
+        text: 'Multidisciplinary team of 8 doctors consulting in English and Romanian.',
       },
       {
         title: 'Aesthetics & Implants',
-        text: 'Emax veneers, Zoom whitening, dental implants, and full-arch All-on-4.',
+        text: 'Ceramic veneers, professional whitening, dental implants, and full-arch All-on-4.',
       },
       {
         title: 'Central Location',
-        text: 'Str. Știrbei Vodă 94, near Cișmigiu Park — Clinic open Mon–Fri 09:00–20:00.',
+        text: '94 Știrbei Vodă St., near Cișmigiu Park — Clinic open Mon–Fri 09:00–20:00.',
       },
     ],
-    proceduresTitle: 'Featured Procedures',
-    proceduresSub: 'Dedicated focus on Aesthetic Dentistry and Implantology.',
+    proceduresTitle: 'Treatments & Specialties',
+    proceduresSub: 'Dedicated pages for every clinical specialty, focused on Aesthetic Dentistry and Implantology.',
+    allTreatmentsCta: 'Explore all 9 specialties',
     learnMore: 'Learn More',
-    teamTitle: 'Meet Our 8 Specialists',
-    teamSub: 'Every doctor provides consultations in both English and Romanian.',
+    techStripEyebrow: 'TECHNOLOGY & DIGITAL DENTISTRY',
+    techStripTitle: 'Integrated Clinical Workflow & EU Modernization Program',
+    techStripBody:
+      'Explore our digital diagnostic systems, in-house laboratory, and illustrative patient-education procedure videos.',
+    techStripCta: 'Explore Technology Section',
+    videoLibraryCta: 'Video Library (6 guides)',
+    teamTitle: 'Multidisciplinary Team (8 Doctors)',
+    teamSub: 'All 8 doctors consult in English and Romanian (plus French & Spanish with Dr. Radu-Eremia Opran).',
     teamCta: 'View all 8 doctors',
-    founderEyebrow: 'ESTABLISHED IN 2000',
-    founderTitle: 'The Opran Standard — Clinical Continuity & Personal Care',
+    founderEyebrow: 'ESTABLISHED IN 2000 • ROMANIA & FRANCE',
+    founderTitle: 'Dr. Radu-Eremia Opran — Clinical Practice in Romania & France',
     founderBody:
-      'Our reception desk answers phone and WhatsApp inquiries (+40 721 842 904) Monday through Thursday, 10:00 – 19:00.',
+      'With over 30 years of clinical experience since graduating in 1994 and active practice in France, Dr. Radu-Eremia Opran leads the team alongside Dr. Adriana-Ioana Sterie. Reception answers inquiries via phone and WhatsApp (+40 721 842 904), Mon–Thu 10:00–19:00.',
     galleryTitle: 'Inside Our Clinic',
-    gallerySub: 'Modern treatment suites, digital radiology, and our Bucharest facility.',
+    gallerySub: 'Modern treatment suites, digital radiology, and our central Bucharest facility.',
     galleryCta: 'Visit Photo Gallery',
-    reviewsTitle: 'Patient Testimonials',
+    journeyEyebrow: 'OPRAN INTEGRATED 3-IN-1 CONCEPT',
+    journeyTitle: 'Clinical Excellence. All Under One Roof.',
+    journeyCards: [
+      {
+        title: 'Clinic',
+        subtitle: 'Consultation & care across 3 modern suites',
+        img: '/images/clinic/gallery/cabinet-1.jpg',
+        alt: 'Dental treatment suite at Opran Dental Clinic',
+      },
+      {
+        title: 'Radiology',
+        subtitle: 'On-site imaging & streamlined diagnostics',
+        img: '/images/clinic/gallery/radiologie-1.jpg',
+        alt: 'Digital dental radiology at Opran Dental Clinic',
+      },
+      {
+        title: 'In-House Lab',
+        subtitle: 'Custom ceramic & zirconia restorations',
+        img: '/images/clinic/gallery/tehnica-dentara.jpg',
+        alt: 'In-house dental laboratory at Opran Dental Clinic',
+      },
+    ],
+    journeyFooter: 'Fewer trips across town · Continuity of care · Respecting international travel schedules',
     contactTitle: 'Visit Our Bucharest Clinic',
     contactSub: CLINIC_CONTACT.address,
+    mapOpenLabel: 'Open in Google Maps →',
+    mapTitle: 'Opran Dental Clinic Map — 94 Știrbei Vodă St., Bucharest',
   },
   fr: {
     heroEyebrow: 'CLINIQUE DENTAIRE OPRAN • BUCAREST • EST. 2000',
     heroTitle: 'Esthétique Dentaire & Implantologie au Cœur de Bucarest',
     heroSubtitle:
-      'Trois salles de soins modernes, 8 praticiens spécialistes (roumain & anglais) et un parcours optimisé pour les patients internationaux.',
+      'Trois salles de soins modernes, une équipe pluridisciplinaire de 8 médecins et un parcours optimisé pour les patients francophones et internationaux.',
     heroCtaPrimary: 'RDV / Téléconsultation',
     heroCtaSecondary: 'Simulateur de Coût',
+    heroAlt1: 'Sourire naturel et harmonieux — Clinique Dentaire Opran Bucarest',
+    heroAlt2: 'Esthétique dentaire sur mesure — Clinique Opran',
+    heroAlt3: 'Sourire sain et équilibré — Soins dentaires personnalisés',
     introTitle: 'Parcours 3-en-1 : Votre temps et votre sérénité au cœur de nos soins',
     introBody:
-      'Fondée en 2000 et dirigée par le Dr Radu-Eremia Opran, la clinique réunit 8 spécialistes, imagerie numérique et prothèse de haute précision.',
+      'Fondée en 2000 et dirigée par le Dr Radu-Eremia Opran, la clinique réunit une équipe pluridisciplinaire de 8 médecins, un pôle d’imagerie numérique et un laboratoire intégré.',
     pillars: [
       {
         title: '3 Salles de Soins',
-        text: 'Équipe complète de 8 praticiens spécialistes (consultations en roumain et anglais).',
+        text: 'Équipe pluridisciplinaire de 8 médecins (consultations en roumain et anglais).',
       },
       {
         title: 'Esthétique & Implants',
-        text: 'Facettes Emax, blanchiment Zoom, implants dentaires et réhabilitations All-on-4.',
+        text: 'Facettes céramiques, blanchiment professionnel, implants dentaires et All-on-4.',
       },
       {
         title: 'Au cœur de Bucarest',
-        text: 'Str. Știrbei Vodă 94, près du Parc Cișmigiu — Clinique ouverte Lun–Ven 09h00–20h00.',
+        text: '94 rue Știrbei Vodă, près du Parc Cișmigiu — Clinique ouverte Lun–Ven 09h00–20h00.',
       },
     ],
-    proceduresTitle: 'Soins & Spécialités',
-    proceduresSub: 'Priorité clinique à l’Esthétique Dentaire et à l’Implantologie.',
+    proceduresTitle: 'Traitements & Spécialités',
+    proceduresSub: 'Des pages dédiées à chaque spécialité, avec une priorité clinique en Esthétique Dentaire et Implantologie.',
+    allTreatmentsCta: 'Voir nos 9 spécialités',
     learnMore: 'En savoir plus',
-    teamTitle: 'Notre Équipe (8 Praticiens)',
-    teamSub: 'Consultations en roumain et anglais — et en français avec le Dr Radu Opran.',
+    techStripEyebrow: 'TECHNOLOGIE & DENTISTERIE NUMÉRIQUE',
+    techStripTitle: 'Équipements intégrés et programme de modernisation européenne',
+    techStripBody:
+      'Découvrez notre flux numérique, notre laboratoire sur place et nos guides vidéo illustratifs sur les traitements.',
+    techStripCta: 'Découvrir nos technologies',
+    videoLibraryCta: 'Vidéothèque (6 guides)',
+    teamTitle: 'Équipe Pluridisciplinaire (8 Médecins)',
+    teamSub: 'Consultations en roumain et anglais — et directement en français avec le Dr Radu-Eremia Opran.',
     teamCta: 'Voir les 8 praticiens',
     founderEyebrow: 'FONDÉE EN 2000 • ROUMANIE & FRANCE',
     founderTitle: 'Dr Radu-Eremia Opran — Pratique clinique en Roumanie et en France',
     founderBody:
-      'Exerçant également en France (SEL Dr Radu Opran, La Crèche), le Dr Radu Opran vous accompagne directement en français pour vos soins d’implantologie et de réhabilitation à Bucarest.',
+      'Exerçant également en France (SEL Dr Radu Opran, La Crèche), le Dr Radu-Eremia Opran coordonne la clinique avec le Dr Adriana-Ioana Sterie et vous accompagne en français pour vos soins d’implantologie et de réhabilitation à Bucarest.',
     galleryTitle: 'La Clinique en Images',
     gallerySub: 'Salles de soins, radiologie numérique et laboratoire intégré.',
     galleryCta: 'Voir la galerie',
-    reviewsTitle: 'Témoignages de Patients',
+    journeyEyebrow: 'CONCEPT INTÉGRÉ OPRAN • 3 EN 1',
+    journeyTitle: 'Excellence médicale. Un seul lieu.',
+    journeyCards: [
+      {
+        title: 'Clinique',
+        subtitle: 'Consultation et soins dans 3 salles modernes',
+        img: '/images/clinic/gallery/cabinet-1.jpg',
+        alt: 'Salle de soins — Clinique Dentaire Opran Bucarest',
+      },
+      {
+        title: 'Radiologie',
+        subtitle: 'Diagnostic et planification sur place',
+        img: '/images/clinic/gallery/radiologie-1.jpg',
+        alt: 'Radiologie numérique — Clinique Dentaire Opran',
+      },
+      {
+        title: 'Laboratoire intégré',
+        subtitle: 'Prothèses personnalisées et ajustements directs',
+        img: '/images/clinic/gallery/tehnica-dentara.jpg',
+        alt: 'Laboratoire dentaire intégré — Clinique Dentaire Opran',
+      },
+    ],
+    journeyFooter: 'Moins de déplacements · Continuité des soins · Optimisation de votre séjour',
     contactTitle: 'Nous trouver à Bucarest',
     contactSub: CLINIC_CONTACT.address,
+    mapOpenLabel: 'Ouvrir dans Google Maps →',
+    mapTitle: 'Carte de la Clinique Dentaire Opran — 94 rue Știrbei Vodă, Bucarest',
   },
 }
 
@@ -192,17 +308,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="grid grid-cols-1 md:grid-cols-3 md:h-[777px]">
           <img
             src="/images/clinic/hero/smile-1.png"
-            alt="Natural radiant smile"
+            alt={c.heroAlt1}
             className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
           />
           <img
             src="/images/clinic/hero/smile-2.png"
-            alt="Confident natural smile"
+            alt={c.heroAlt2}
             className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
           />
           <img
             src="/images/clinic/hero/smile-3.png"
-            alt="Healthy vibrant smile"
+            alt={c.heroAlt3}
             className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
           />
         </div>
@@ -275,10 +391,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <p className="text-sm text-slate-300">{c.proceduresSub}</p>
             </div>
             <Link
-              href={localizedPath(loc, '/servicii')}
+              href={localizedPath(loc, '/tratamente')}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#CBE5DA] hover:text-white"
             >
-              <span>{c.learnMore}</span>
+              <span>{c.allTreatmentsCta}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -297,7 +413,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <p className="text-sm text-slate-300 leading-relaxed">{proc.description}</p>
                 </div>
                 <Link
-                  href={localizedPath(loc, '/servicii')}
+                  href={localizedPath(loc, `/tratamente/${proc.slug}`)}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CBE5DA] hover:text-white uppercase tracking-wider"
                 >
                   <span>{c.learnMore}</span>
@@ -305,6 +421,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </Link>
               </div>
             ))}
+          </div>
+
+          {/* Technology & Digital Dentistry Strip */}
+          <div className="bg-[#235446] border border-white/15 rounded-md p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CBE5DA] flex items-center gap-2">
+                <Cpu className="w-3.5 h-3.5" />
+                <span>{c.techStripEyebrow}</span>
+              </p>
+              <h3 className="text-xl font-semibold text-white">{c.techStripTitle}</h3>
+              <p className="text-sm text-slate-300">{c.techStripBody}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href={localizedPath(loc, '/tehnologie')}
+                className="inline-flex items-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-sm transition-colors"
+              >
+                <span>{c.techStripCta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={localizedPath(loc, '/tehnologie/biblioteca-video')}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-sm transition-colors"
+              >
+                <Film className="w-4 h-4" />
+                <span>{c.videoLibraryCta}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -409,30 +553,42 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* 6. Mandatory MIV Online Banner (p. 36) */}
       <MivProjectBanner locale={loc} />
 
-      {/* 7. Patient Reviews + Cișmigiu Map */}
+      {/* 7. Visual 3-in-1 Integrated Journey + Cișmigiu Map */}
       <section className="py-16 bg-white">
-        <div className="container grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#2E6B5A]">{c.reviewsTitle}</h2>
-            <div className="space-y-4">
-              {DEMO_TESTIMONIALS.map((t) => (
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+                {c.journeyEyebrow}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#2E6B5A]">{c.journeyTitle}</h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {c.journeyCards.map((card) => (
                 <div
-                  key={t.author}
-                  className="p-6 rounded-md bg-[#F4F7F4] border border-slate-200 space-y-3"
+                  key={card.title}
+                  className="rounded-md overflow-hidden border border-slate-200 bg-[#F4F7F4]/60 shadow-xs flex flex-col"
                 >
-                  <div className="flex items-center gap-1 text-amber-500">
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
+                  <img
+                    src={card.img}
+                    alt={card.alt}
+                    className="w-full h-36 object-cover"
+                  />
+                  <div className="p-4 space-y-1">
+                    <h3 className="text-sm font-semibold text-[#2E6B5A]">{card.title}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{card.subtitle}</p>
                   </div>
-                  <p className="text-sm text-slate-700 italic leading-relaxed">“{t.quote}”</p>
-                  <p className="text-xs font-semibold text-[#2E6B5A]">{t.author}</p>
                 </div>
               ))}
             </div>
+
+            <div className="bg-[#F4F7F4] border border-slate-200 rounded-md px-5 py-3.5 text-center">
+              <p className="text-xs sm:text-sm font-medium text-[#2E6B5A]">{c.journeyFooter}</p>
+            </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="lg:col-span-5 space-y-4">
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#2E6B5A]">{c.contactTitle}</h2>
             <p className="text-sm text-slate-600 flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#4F8F77] shrink-0" />
@@ -456,15 +612,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span>WhatsApp</span>
               </a>
             </p>
-            <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm h-72 bg-slate-100">
+            <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm h-64 bg-slate-100">
               <iframe
-                title="Clinica Stomatologică Opran — Str. Știrbei Vodă 94, București"
+                title={c.mapTitle}
                 src="https://www.google.com/maps?q=Strada+Stirbei+Voda+94+Bucuresti&output=embed"
                 className="w-full h-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            <a
+              href="https://maps.google.com/?q=Strada+Stirbei+Voda+94+Bucuresti"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] hover:underline"
+            >
+              <MapPin className="w-3.5 h-3.5" />
+              <span>{c.mapOpenLabel}</span>
+            </a>
           </div>
         </div>
       </section>

@@ -19,7 +19,7 @@ const COPY: Record<
   ro: {
     eyebrow: 'DESPRE CLINICA OPRAN • DIN ANUL 2000',
     title: 'Misiune, Tradiție și Excelență Stomatologică',
-    p1: 'Clinica Stomatologică Opran a fost înființată în anul 2000 și este condusă de Dr. Radu-Eremia Opran împreună cu o echipă de 8 medici specialiști.',
+    p1: 'Clinica Stomatologică Opran a fost înființată în anul 2000 și este condusă de Dr. Radu-Eremia Opran împreună cu o echipă multidisciplinară de 8 medici.',
     p2: 'Țelul nostru este de a oferi tratamente la un înalt standard calitativ, într-un timp optim petrecut de pacient în cele 3 cabinete funcționale, prin integrarea cabinetelor clinice, a radiologiei și a laboratorului de tehnică dentară.',
     p3: 'Fiecare pacient este un partener: dezvoltăm relația terapeutică pe comunicare clară, explicarea completă a etapelor și acordul informat al pacientului.',
     points: [
@@ -47,7 +47,7 @@ const COPY: Record<
   fr: {
     eyebrow: 'À PROPOS DE LA CLINIQUE OPRAN • DEPUIS 2000',
     title: 'Tradition Médicale et Dentisterie de Précision',
-    p1: 'La Clinique Dentaire Opran a été fondée en 2000 et est dirigée par le Dr Radu-Eremia Opran entouré de 8 praticiens spécialistes.',
+    p1: 'La Clinique Dentaire Opran a été fondée en 2000 et est dirigée par le Dr Radu-Eremia Opran entouré d’une équipe pluridisciplinaire de 8 médecins.',
     p2: 'Notre objectif est d’offrir des soins de haut niveau au sein de nos 3 salles de soins fonctionnelles tout en optimisant le temps passé au fauteuil.',
     p3: 'Chaque patient est un partenaire : nous privilégions une communication transparente, l’explication détaillée des actes et le consentement éclairé.',
     points: [
