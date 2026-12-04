@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/i18n'
 
 /**
  * Mandatory MIV PR BI 2021-2027 4-logo compliance band.
- * Rules (OPRAN_Fisa_identitate_vizuala_MEDLINK_16.11.2026.pdf):
+ * Rules (Fișa de cerințe privind identitatea vizuală, 16.11.2026):
  * - All 4 color logos on a single horizontal row, exact order:
  *   1. Uniunea Europeană ("Cofinanțat de Uniunea Europeană")
  *   2. Guvernul României (crowned eagle)

@@ -46,7 +46,7 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
           <p className="text-slate-600">{h.subtitle}</p>
         </div>
 
-        {/* Mandatory Project Data Table (OPRAN_Fisa_identitate_vizuala_MEDLINK_16.11.2026.pdf, p. 3) */}
+        {/* Mandatory Project Data Table (Fișa de cerințe privind identitatea vizuală, 16.11.2026, p. 3) */}
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-[#2E6B5A]">{h.tableTitle}</h2>
           <div className="overflow-x-auto border border-slate-200 rounded-md">
