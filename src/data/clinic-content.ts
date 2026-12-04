@@ -99,7 +99,6 @@ export const FOOTER_LABELS: Record<
     contactTitle: string
     hoursTitle: string
     weekdays: string
-    reception: string
     weekend: string
     rights: string
     euNotice: string
@@ -117,9 +116,8 @@ export const FOOTER_LABELS: Record<
     cookiesLink: 'Politica de cookie-uri',
     cookieSettingsBtn: 'Preferințe cookie-uri',
     contactTitle: 'Contact & Programări',
-    hoursTitle: 'Program Clinică & Recepție',
-    weekdays: 'Clinică: Luni – Vineri, 09:00 – 20:00',
-    reception: 'Recepție (RO / EN): Luni – Joi, 10:00 – 19:00',
+    hoursTitle: 'Program Clinică',
+    weekdays: 'Luni – Vineri, 09:00 – 20:00',
     weekend: 'Sâmbătă – Duminică: Închis',
     rights: 'Toate drepturile rezervate.',
     euNotice: 'Proiect cofinanțat de Uniunea Europeană prin PR București-Ilfov 2021–2027.',
@@ -136,9 +134,8 @@ export const FOOTER_LABELS: Record<
     cookiesLink: 'Cookie Policy',
     cookieSettingsBtn: 'Cookie Preferences',
     contactTitle: 'Contact & Appointments',
-    hoursTitle: 'Clinic & Reception Hours',
-    weekdays: 'Clinic: Monday – Friday, 09:00 – 20:00',
-    reception: 'Reception (RO / EN): Monday – Thursday, 10:00 – 19:00',
+    hoursTitle: 'Clinic Hours',
+    weekdays: 'Monday – Friday, 09:00 – 20:00',
     weekend: 'Saturday – Sunday: Closed',
     rights: 'All rights reserved.',
     euNotice: 'Project co-funded by the European Union via PR București-Ilfov 2021–2027.',
@@ -155,9 +152,8 @@ export const FOOTER_LABELS: Record<
     cookiesLink: 'Politique de cookies',
     cookieSettingsBtn: 'Préférences cookies',
     contactTitle: 'Contact & Rendez-vous',
-    hoursTitle: 'Horaires Clinique & Réception',
-    weekdays: 'Clinique : Lundi – Vendredi, 09h00 – 20h00',
-    reception: 'Réception (RO / EN) : Lundi – Jeudi, 10h00 – 19h00',
+    hoursTitle: 'Horaires de la Clinique',
+    weekdays: 'Lundi – Vendredi, 09h00 – 20h00',
     weekend: 'Samedi – Dimanche : Fermé',
     rights: 'Tous droits réservés.',
     euNotice: 'Projet cofinancé par l’Union Européenne via PR București-Ilfov 2021–2027.',
@@ -970,7 +966,7 @@ export const TARIFF_CATALOG: TariffItem[] = [
   {
     id: 'orto-indepartat',
     category: { ro: 'Ortodonție', en: 'Orthodontics', fr: 'Orthodontie' },
-    name: { ro: 'Îndepărtat aparat fix', en: 'Fixed braces removal', fr: 'Dépose d’appareil fixe' },
+    name: { ro: 'Îndepărtare aparat fix', en: 'Fixed braces removal', fr: 'Dépose d’appareil fixe' },
     priceLabel: '250 lei',
     unitPriceRon: 250,
     unitPriceEur: 50,

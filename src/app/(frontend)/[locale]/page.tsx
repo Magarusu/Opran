@@ -108,7 +108,7 @@ const HOME_COPY: Record<
     founderEyebrow: 'TRADIȚIE DIN ANUL 2000 • ROMÂNIA & FRANȚA',
     founderTitle: 'Dr. Radu-Eremia Opran — Practică clinică în România și Franța',
     founderBody:
-      'Cu peste 30 de ani de experiență de la absolvire (1994) și practică activă ca chirurg-dentist și în Franța, Dr. Radu-Eremia Opran coordonează echipa clinicii alături de Dr. Adriana-Ioana Sterie. Recepția vă stă la dispoziție prin telefon și WhatsApp (+40 721 842 904), L–J 10:00–19:00.',
+      'Cu peste 30 de ani de experiență de la absolvire (1994) și practică activă ca chirurg-dentist și în Franța, Dr. Radu-Eremia Opran coordonează echipa clinicii alături de Dr. Adriana-Ioana Sterie. Vă stăm la dispoziție prin telefon și WhatsApp (+40 721 842 904), L–V 09:00–20:00.',
     galleryTitle: 'Clinica & Galerie Foto',
     gallerySub: 'Cabinete moderne, radiologie digitală și laborator de tehnică dentară pe Str. Știrbei Vodă 94.',
     galleryCta: 'Explorează galeria',
@@ -183,7 +183,7 @@ const HOME_COPY: Record<
     founderEyebrow: 'ESTABLISHED IN 2000 • ROMANIA & FRANCE',
     founderTitle: 'Dr. Radu-Eremia Opran — Clinical Practice in Romania & France',
     founderBody:
-      'With over 30 years of clinical experience since graduating in 1994 and active practice in France, Dr. Radu-Eremia Opran leads the team alongside Dr. Adriana-Ioana Sterie. Reception answers inquiries via phone and WhatsApp (+40 721 842 904), Mon–Thu 10:00–19:00.',
+      'With over 30 years of clinical experience since graduating in 1994 and active practice in France, Dr. Radu-Eremia Opran leads the team alongside Dr. Adriana-Ioana Sterie. Reach us via phone and WhatsApp (+40 721 842 904), Mon–Fri 09:00–20:00.',
     galleryTitle: 'Inside Our Clinic',
     gallerySub: 'Modern treatment suites, digital radiology, and our central Bucharest facility.',
     galleryCta: 'Visit Photo Gallery',

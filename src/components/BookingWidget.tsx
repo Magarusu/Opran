@@ -62,7 +62,7 @@ const COPY: Record<
     submittingBtn: 'Se transmite...',
     successTitle: 'Solicitare de programare înregistrată',
     successBody:
-      'Recepția Clinicii Opran (+40 721 842 904, L–J 10:00–19:00) a primit solicitarea dvs. și vă va contacta pentru confirmarea finală a intervalului.',
+      'Echipa Clinicii Opran (+40 721 842 904, L–V 09:00–20:00) a primit solicitarea dvs. și vă va contacta pentru confirmarea finală a intervalului.',
     videoLinkNote:
       'Pentru consultațiile video online, linkul securizat al camerei de consultație va fi transmis pe e-mail după confirmarea orei.',
     resetBtn: 'Trimite o altă solicitare',
@@ -92,7 +92,7 @@ const COPY: Record<
     submittingBtn: 'Sending...',
     successTitle: 'Appointment Request Recorded',
     successBody:
-      'Opran Clinic reception (+40 721 842 904, Mon–Thu 10:00–19:00) has received your request and will confirm your exact time slot shortly.',
+      'Opran Clinic (+40 721 842 904, Mon–Fri 09:00–20:00) has received your request and will confirm your exact time slot shortly.',
     videoLinkNote:
       'For online video consultations, your encrypted consultation link will be emailed once the slot is confirmed.',
     resetBtn: 'Submit another request',
@@ -122,7 +122,7 @@ const COPY: Record<
     submittingBtn: 'Envoi en cours...',
     successTitle: 'Demande de rendez-vous enregistrée',
     successBody:
-      'La réception de la Clinique Opran (+40 721 842 904, Lun–Jeu 10h00–19h00) a bien reçu votre demande et vous confirmera le créneau par retour.',
+      'La Clinique Opran (+40 721 842 904, Lun–Ven 09h00–20h00) a bien reçu votre demande et vous confirmera le créneau par retour.',
     videoLinkNote:
       'Pour les téléconsultations, le lien vidéo sécurisé vous sera envoyé par e-mail après confirmation de l’horaire.',
     resetBtn: 'Envoyer une autre demande',

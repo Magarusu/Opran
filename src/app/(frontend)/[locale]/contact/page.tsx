@@ -19,7 +19,7 @@ const COPY: Record<
   ro: {
     eyebrow: 'CONTACT & PROGRAMĂRI TELEFONICE / WHATSAPP',
     title: 'Contactați Clinica Stomatologică Opran',
-    subtitle: 'Recepția răspunde solicitărilor în română și engleză de luni până joi, între 10:00 și 19:00.',
+    subtitle: 'Echipa vă răspunde în română și engleză de luni până vineri, între 09:00 și 20:00.',
     addressTitle: 'Sediu & Date de Contact',
     transportTitle: 'Mijloace de transport',
     metro: 'Metrou: Stația Eroilor (M1, M3) sau Izvor',
@@ -28,7 +28,7 @@ const COPY: Record<
   en: {
     eyebrow: 'CONTACT & PHONE / WHATSAPP APPOINTMENTS',
     title: 'Contact Opran Dental Clinic',
-    subtitle: 'Reception answers inquiries in Romanian and English, Monday to Thursday, 10:00 – 19:00.',
+    subtitle: 'Our team answers inquiries in Romanian and English, Monday to Friday, 09:00 – 20:00.',
     addressTitle: 'Clinic Address & Direct Booking',
     transportTitle: 'Public Transit',
     metro: 'Metro: Eroilor Station (M1, M3) or Izvor',
@@ -37,7 +37,7 @@ const COPY: Record<
   fr: {
     eyebrow: 'CONTACT & RENDEZ-VOUS TÉLÉPHONE / WHATSAPP',
     title: 'Contacter la Clinique Dentaire Opran',
-    subtitle: 'La réception répond en roumain et en anglais du lundi au jeudi, de 10h00 à 19h00.',
+    subtitle: 'L’équipe répond en roumain et en anglais du lundi au vendredi, de 09h00 à 20h00.',
     addressTitle: 'Adresse & Contact Direct',
     transportTitle: 'Transports en commun',
     metro: 'Métro : Station Eroilor (M1, M3) ou Izvor',
@@ -98,7 +98,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <Clock className="w-4 h-4 text-[#4F8F77] shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1 text-slate-600">
                   <p>{ft.weekdays}</p>
-                  <p>{ft.reception}</p>
+                  <p>{ft.weekend}</p>
                 </div>
               </li>
             </ul>

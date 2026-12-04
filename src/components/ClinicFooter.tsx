@@ -152,7 +152,6 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
             <Clock className="w-4 h-4 text-[#CBE5DA] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p>{ft.weekdays}</p>
-              <p className="text-xs text-[#CBE5DA]">{ft.reception}</p>
               <p>{ft.weekend}</p>
             </div>
           </div>

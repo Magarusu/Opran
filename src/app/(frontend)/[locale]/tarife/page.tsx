@@ -3,17 +3,30 @@ import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { TARIFF_CATALOG } from '@/data/clinic-content'
-import { Calculator } from 'lucide-react'
+import { Calculator, Info } from 'lucide-react'
 
 const COPY: Record<
   Locale,
-  { eyebrow: string; title: string; subtitle: string; colProc: string; colRon: string; colEur: string; cta: string }
+  {
+    eyebrow: string
+    title: string
+    subtitle: string
+    noticeLines: string[]
+    colProc: string
+    colRon: string
+    colEur: string
+    cta: string
+  }
 > = {
   ro: {
     eyebrow: 'LISTĂ DE PREȚURI 2026 • CLINICA STOMATOLOGICĂ OPRAN',
     title: 'Tarife Servicii Stomatologice 2026',
     subtitle:
       'Tarifele oficiale ale clinicii pentru consultații, profilaxie, albire, implantologie, protetică, parodontologie, ortodonție, odontoterapie, endodonție, chirurgie și pedodonție.',
+    noticeLines: [
+      'Tarifele afișate reprezintă prețurile practicate de clinică pentru serviciile stomatologice individuale. Costul total al tratamentului poate varia în funcție de complexitatea cazului, investigațiile necesare, materialele utilizate și particularitățile clinice ale fiecărui pacient.',
+      'Planul individualizat de tratament și costurile aferente vor fi stabilite în urma consultației și comunicate pacientului înainte de începerea tratamentului.',
+    ],
     colProc: 'Procedură / Tratament',
     colRon: 'Tarif',
     colEur: 'Echivalent (~EUR)',
@@ -24,6 +37,10 @@ const COPY: Record<
     title: '2026 Dental Treatment Fees',
     subtitle:
       'Official clinic price list across all 10 dental specialties. International patients receive a personalized written treatment plan following evaluation.',
+    noticeLines: [
+      'The displayed fees represent the clinic’s prices for individual dental procedures. The total cost of treatment may vary depending on case complexity, required diagnostic investigations, materials used, and each patient’s clinical specifics.',
+      'Your individualized treatment plan and associated costs will be established following the consultation and communicated clearly before treatment begins.',
+    ],
     colProc: 'Procedure / Treatment',
     colRon: 'Fee',
     colEur: 'Approx. (EUR)',
@@ -34,6 +51,10 @@ const COPY: Record<
     title: 'Tarifs des Soins Dentaires 2026',
     subtitle:
       'Grille officielle de la clinique couvrant nos 10 spécialités. Un devis détaillé est remis après examen clinique.',
+    noticeLines: [
+      'Les tarifs affichés correspondent aux prix pratiqués par la clinique pour les actes dentaires individuels. Le coût total du traitement peut varier selon la complexité du cas, les examens nécessaires, les matériaux utilisés et les particularités cliniques de chaque patient.',
+      'Le plan de traitement individualisé et les coûts associés sont établis à l’issue de la consultation et communiqués au patient avant le début des soins.',
+    ],
     colProc: 'Acte / Soin dentaire',
     colRon: 'Tarif',
     colEur: 'Équivalent (~EUR)',
@@ -58,6 +79,15 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
           </p>
           <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
           <p className="text-slate-600">{c.subtitle}</p>
+        </div>
+
+        <div className="bg-[#F4F7F4] border-l-4 border-[#2E6B5A] rounded-r-md p-5 sm:p-6 flex items-start gap-3">
+          <Info className="w-5 h-5 text-[#2E6B5A] shrink-0 mt-0.5" />
+          <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+            {c.noticeLines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-8">
