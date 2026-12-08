@@ -19,6 +19,7 @@ const UI_COPY: Record<
     franceSpotlightTitle: string
     franceSpotlightBody: string
     franceBadge: string
+    staffSectionTitle: string
   }
 > = {
   ro: {
@@ -33,6 +34,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'Medic dentist cu peste 30 de ani de experiență de la absolvire (1994), Dr. Radu-Eremia Opran practică și în Franța (La Crèche) și asigură consultații directe în limbile română, franceză, engleză și spaniolă.',
     franceBadge: 'Practică RO & FR',
+    staffSectionTitle: 'Management & Relații Pacienți',
   },
   en: {
     langLabel: 'Languages:',
@@ -46,6 +48,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'With over 30 years of dental experience (graduated 1994) and active clinical practice in France (La Crèche), Dr. Radu-Eremia Opran consults fluently in Romanian, French, English, and Spanish.',
     franceBadge: 'Practices in RO & FR',
+    staffSectionTitle: 'Management & Patient Coordination',
   },
   fr: {
     langLabel: 'Langues :',
@@ -59,13 +62,15 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'Exerçant également en France (SEL Dr Radu Opran, La Crèche) avec plus de 30 ans d’expérience (diplômé en 1994), le Dr Radu-Eremia Opran vous accueille directement en français pour vos soins d’implantologie et de prothèse.',
     franceBadge: 'Exercice France & Roumanie',
+    staffSectionTitle: 'Direction & Coordination Patients',
   },
 }
 
-export const TeamGrid: React.FC<{ members: TeamMember[]; locale: Locale }> = ({
-  members,
-  locale,
-}) => {
+export const TeamGrid: React.FC<{
+  members: TeamMember[]
+  staff?: TeamMember[]
+  locale: Locale
+}> = ({ members, staff = [], locale }) => {
   const [selected, setSelected] = useState<TeamMember | null>(null)
   const t = UI_COPY[locale]
 
@@ -148,6 +153,46 @@ export const TeamGrid: React.FC<{ members: TeamMember[]; locale: Locale }> = ({
           </div>
         ))}
       </div>
+
+      {staff.length > 0 && (
+        <div className="space-y-4 pt-4 border-t border-slate-200">
+          <h2 className="text-xl font-semibold text-[#2E6B5A]">{t.staffSectionTitle}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {staff.map((m) => (
+              <div
+                key={m.name}
+                className="border border-slate-200 rounded-md overflow-hidden bg-white shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div className="aspect-square bg-[#F4F7F4] flex flex-col items-center justify-center overflow-hidden relative">
+                    {m.photo && (
+                      <img
+                        src={m.photo}
+                        alt={m.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    )}
+                  </div>
+                  <div className="p-5 space-y-2">
+                    <h3 className="text-base font-semibold text-[#2E6B5A]">{m.name}</h3>
+                    <p className="text-xs font-medium text-[#4F8F77] leading-snug">
+                      {m.role[locale]}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      <strong>{t.langLabel}</strong> {m.languages[locale]}
+                    </p>
+                    {m.bio && (
+                      <p className="text-xs text-slate-600 leading-relaxed pt-1">
+                        {m.bio[locale]}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Doctor Bio & Credentials Modal */}
       {selected && (

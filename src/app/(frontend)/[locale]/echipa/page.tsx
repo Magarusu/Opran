@@ -1,7 +1,7 @@
 import React from 'react'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-import { TEAM_MEMBERS } from '@/data/clinic-content'
+import { TEAM_MEMBERS, CLINIC_STAFF } from '@/data/clinic-content'
 import { TeamGrid } from '@/components/TeamGrid'
 
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
@@ -42,7 +42,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
           <p className="text-slate-600 max-w-3xl">{c.subtitle}</p>
         </div>
 
-        <TeamGrid members={TEAM_MEMBERS} locale={loc} />
+        <TeamGrid members={TEAM_MEMBERS} staff={CLINIC_STAFF} locale={loc} />
       </div>
     </div>
   )

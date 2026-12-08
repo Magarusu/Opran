@@ -657,6 +657,27 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
 ]
 
+export const CLINIC_STAFF: TeamMember[] = [
+  {
+    name: 'Florina Berevoescu',
+    initials: 'FB',
+    photo: '/images/clinic/doctors/florina-berevoescu.jpg',
+    hasCv: false,
+    serviceIds: [],
+    role: {
+      ro: 'Office Manager • Programări & Relații Pacienți',
+      en: 'Office Manager • Appointments & Patient Coordination',
+      fr: 'Office Manager • Rendez-vous & Accueil Patients',
+    },
+    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    bio: {
+      ro: 'Office managerul clinicii. Vă ajută cu programările și cu informațiile de care aveți nevoie pentru vizita la clinică.',
+      en: 'Clinic Office Manager. Assists you with scheduling appointments and all the information you need for your visit.',
+      fr: 'Office manager de la clinique. Elle vous accompagne pour vos prises de rendez-vous et toutes les informations nécessaires à votre visite.',
+    },
+  },
+]
+
 export interface TariffItem {
   id: string
   category: Record<Locale, string>
