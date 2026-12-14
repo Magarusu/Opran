@@ -5,19 +5,19 @@ import { GALLERY_ITEMS } from '@/data/clinic-content'
 
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
   ro: {
-    eyebrow: 'GALERIE FOTO • CLINICA OPRAN',
+    eyebrow: 'GALERIE FOTO • CLINICA STOMATOLOGICĂ OPRAN',
     title: 'Cabinete, Radiologie & Laborator',
     subtitle:
       'Imagini din clinica noastră situată pe Str. Știrbei Vodă nr. 94, dotată cu 3 cabinete funcționale, radiologie și laborator de tehnică dentară.',
   },
   en: {
-    eyebrow: 'PHOTO GALLERY • OPRAN CLINIC',
+    eyebrow: 'PHOTO GALLERY • OPRAN DENTAL CLINIC',
     title: 'Clinical Suites, Radiology & Dental Lab',
     subtitle:
       'Inside our central Bucharest clinic on Str. Știrbei Vodă 94 featuring 3 treatment suites, digital radiology, and our dental laboratory.',
   },
   fr: {
-    eyebrow: 'GALERIE PHOTO • CLINIQUE OPRAN',
+    eyebrow: 'GALERIE PHOTO • CLINIQUE DENTAIRE OPRAN',
     title: 'Salles de Soins, Radiologie & Laboratoire',
     subtitle:
       'Découvrez notre clinique située Str. Știrbei Vodă 94 à Bucarest : 3 salles de soins, radiologie et laboratoire intégré.',

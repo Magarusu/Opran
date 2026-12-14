@@ -1,5 +1,9 @@
 import type { Locale } from '@/lib/i18n'
 
+/** Reversible UI visibility flags requested by clinic management (14.12.2026). */
+export const SHOW_COST_CALCULATOR_LINKS = false
+export const SHOW_TARIFF_EUR = true
+
 export const CLINIC_CONTACT = {
   phoneDisplay: '+40 721 842 904',
   phoneHref: 'tel:+40721842904',
@@ -211,7 +215,7 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
       title: 'Implantologie Dentară',
       subtitle: 'Specialitate prioritară',
       description:
-        'Implanturi dentare, sinus lift, adiție osoasă, PRGF și reabilitări complete de tip All-on-4 pe infrastructură Titan sau Cr-Co cu zirconiu.',
+        'Implanturi dentare, sinus lift, adiție osoasă, PRGF și reabilitări complete de tip All-on-4 / All-on-6 pe infrastructură Titan sau Cr-Co cu zirconiu.',
       featured: true,
     },
     {
@@ -240,10 +244,10 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
     },
     {
       slug: 'implantologie',
-      title: 'Implant Dentistry & All-on-4',
+      title: 'Implant Dentistry & All-on-4 / All-on-6',
       subtitle: 'Primary Focus',
       description:
-        'Single dental implants, sinus lift, bone grafting, PRGF, and full-arch All-on-4 restorations on Titanium or Cr-Co with Zirconia.',
+        'Single dental implants, sinus lift, bone grafting, PRGF, and full-arch All-on-4 / All-on-6 restorations on Titanium or Cr-Co with Zirconia.',
       featured: true,
     },
     {
@@ -272,10 +276,10 @@ export const FEATURED_PROCEDURES: Record<Locale, ProcedureCard[]> = {
     },
     {
       slug: 'implantologie',
-      title: 'Implantologie & All-on-4',
+      title: 'Implantologie & All-on-4 / All-on-6',
       subtitle: 'Spécialité prioritaire',
       description:
-        'Implants dentaires, sinus lift, greffes osseuses, PRGF et réhabilitations complètes All-on-4 sur Titane ou Cr-Co avec Zircone.',
+        'Implants dentaires, sinus lift, greffes osseuses, PRGF et réhabilitations complètes All-on-4 / All-on-6 sur Titane ou Cr-Co avec Zircone.',
       featured: true,
     },
     {
@@ -303,7 +307,8 @@ export type SpecialtyId =
   | 'orthodontics'
   | 'endodontics'
   | 'surgery'
-  | 'prevention'
+  | 'prophylaxis'
+  | 'pedodontics'
 
 export const ALL_SPECIALTIES: Record<
   Locale,
@@ -317,8 +322,8 @@ export const ALL_SPECIALTIES: Record<
     },
     {
       id: 'implantology',
-      title: 'Implantologie & Reabilitare All-on-4',
-      summary: 'Implanturi dentare, sinus lift, adiție osoasă, PRGF și lucrări fixe All-on-4.',
+      title: 'Implantologie & Reabilitare All-on-4 / All-on-6',
+      summary: 'Implanturi dentare, sinus lift, adiție osoasă, PRGF și lucrări fixe All-on-4 / All-on-6.',
     },
     {
       id: 'prosthetics',
@@ -346,9 +351,14 @@ export const ALL_SPECIALTIES: Record<
       summary: 'Extracții simple/chirurgicale, molari de minte incluși și rezecții apicale.',
     },
     {
-      id: 'prevention',
-      title: 'Profilaxie, Odontoterapie & Pedodonție',
-      summary: 'Igienizare completă (ultrasunete, airflow, fluorizare), obturații și îngrijire copii.',
+      id: 'prophylaxis',
+      title: 'Profilaxie & Igienizare Profesională',
+      summary: 'Detartraj cu ultrasunete, Airflow (jet de pulbere), periaj profesional și fluorizare.',
+    },
+    {
+      id: 'pedodontics',
+      title: 'Pedodonție (Stomatologie Copii)',
+      summary: 'Îngrijire blândă pentru copii: acomodare, sigilări dentare, profilaxie și tratamente pentru dinți temporari și permanenți.',
     },
   ],
   en: [
@@ -359,8 +369,8 @@ export const ALL_SPECIALTIES: Record<
     },
     {
       id: 'implantology',
-      title: 'Implantology & All-on-4',
-      summary: 'Dental implants, sinus lifts, bone augmentation, PRGF, and full-arch All-on-4.',
+      title: 'Implantology & All-on-4 / All-on-6',
+      summary: 'Dental implants, sinus lifts, bone augmentation, PRGF, and full-arch All-on-4 / All-on-6.',
     },
     {
       id: 'prosthetics',
@@ -388,9 +398,14 @@ export const ALL_SPECIALTIES: Record<
       summary: 'Simple/surgical extractions, impacted wisdom teeth, and apicoectomy.',
     },
     {
-      id: 'prevention',
-      title: 'Prevention, Restorative & Pediatric Care',
-      summary: 'Ultrasonic scaling, Airflow, composite fillings, and gentle pediatric dentistry.',
+      id: 'prophylaxis',
+      title: 'Prophylaxis & Preventive Care',
+      summary: 'Ultrasonic scaling, Airflow powder-jet cleaning, polishing, and preventive checkups.',
+    },
+    {
+      id: 'pedodontics',
+      title: 'Pediatric Dentistry (Pedodontics)',
+      summary: 'Gentle dental care for children: fissure sealants, child prophylaxis, and early cavity prevention.',
     },
   ],
   fr: [
@@ -401,8 +416,8 @@ export const ALL_SPECIALTIES: Record<
     },
     {
       id: 'implantology',
-      title: 'Implantologie & All-on-4',
-      summary: 'Implants dentaires, sinus lift, greffes osseuses, PRGF et prothèses complètes All-on-4.',
+      title: 'Implantologie & All-on-4 / All-on-6',
+      summary: 'Implants dentaires, sinus lift, greffes osseuses, PRGF et prothèses complètes All-on-4 / All-on-6.',
     },
     {
       id: 'prosthetics',
@@ -430,9 +445,14 @@ export const ALL_SPECIALTIES: Record<
       summary: 'Extractions simples et chirurgicales, dents de sagesse incluses, résections apicales.',
     },
     {
-      id: 'prevention',
-      title: 'Prophylaxie, Soins Conservateurs & Pédodontie',
-      summary: 'Détartrage ultrasonique, Airflow, composites et soins pour enfants.',
+      id: 'prophylaxis',
+      title: 'Prophylaxie & Hygiène Professionnelle',
+      summary: 'Détartrage ultrasonique, Airflow (jet de poudre), polissage et bilans préventifs.',
+    },
+    {
+      id: 'pedodontics',
+      title: 'Pédodontie (Dentisterie Pédiatrique)',
+      summary: 'Soins doux pour les enfants : scellement des sillons, prophylaxie et suivi de l’éruption dentaire.',
     },
   ],
 }
@@ -456,7 +476,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'RO',
     photo: '/images/clinic/doctors/dr-radu-opran.jpg',
     hasCv: true,
-    serviceIds: ['implantology', 'prosthetics', 'prevention'],
+    serviceIds: ['implantology', 'surgery'],
     role: {
       ro: 'Medic Specialist • Competență Implantologie',
       en: 'Specialist Dental Surgeon • Implantology',
@@ -506,7 +526,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'AS',
     photo: '/images/clinic/doctors/dr-adriana-sterie.jpg',
     hasCv: true,
-    serviceIds: ['aesthetics', 'prosthetics', 'periodontics', 'prevention'],
+    serviceIds: ['aesthetics', 'implantology', 'prosthetics', 'prophylaxis'],
     role: {
       ro: 'Medic Specialist • Estetică și Protetică Dentară',
       en: 'Specialist • Aesthetic & Prosthetic Dentistry',
@@ -519,9 +539,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
       fr: 'Diplômée de l’UMF « Carol Davila » Bucarest (2001)',
     },
     bio: {
-      ro: 'Medic stomatolog specialist cu activitate în cadrul Clinicii Opran din 2001 și asociat-manager din 2012, dedicată esteticii dentare, proteticii și reabilitărilor personalizate.',
-      en: 'Specialist in aesthetic and prosthetic dentistry with Opran Clinic since 2001 and Associate Manager since 2012, focused on smile harmony and personalized restorations.',
-      fr: 'Spécialiste en esthétique et prothèse dentaire au sein de la Clinique Opran depuis 2001 et associée-gérante depuis 2012, dédiée à l’harmonie du sourire.',
+      ro: 'Medic stomatolog specialist cu activitate în cadrul Clinicii Stomatologice Opran din 2001 și asociat-manager din 2012, dedicată esteticii dentare, proteticii și reabilitărilor personalizate.',
+      en: 'Specialist in aesthetic and prosthetic dentistry with Opran Dental Clinic since 2001 and Associate Manager since 2012, focused on smile harmony and personalized restorations.',
+      fr: 'Spécialiste en esthétique et prothèse dentaire au sein de la Clinique Dentaire Opran depuis 2001 et associée-gérante depuis 2012, dédiée à l’harmonie du sourire.',
     },
     highlights: {
       ro: [
@@ -552,7 +572,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'MS',
     photo: '/images/clinic/doctors/dr-mariana-smadu.jpg',
     hasCv: false,
-    serviceIds: ['orthodontics'],
+    serviceIds: ['orthodontics', 'aesthetics', 'implantology', 'prosthetics', 'prophylaxis', 'pedodontics'],
     role: {
       ro: 'Medic Primar Ortodont • Competență Radiologie-Diagnostic',
       en: 'Senior Orthodontist • Diagnostic Radiology',
@@ -565,7 +585,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'VP',
     photo: '/images/clinic/doctors/dr-virginia-pungaru.jpg',
     hasCv: true,
-    serviceIds: ['implantology', 'prosthetics', 'prevention'],
+    serviceIds: ['aesthetics', 'implantology', 'prosthetics', 'prophylaxis', 'pedodontics'],
     role: {
       ro: 'Medic Dentist Generalist • Competență Implantologie',
       en: 'General Dental Surgeon • Implantology',
@@ -573,9 +593,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
     languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
     education: {
-      ro: 'Facultatea de Medicină Dentară, Universitatea Titu Maiorescu din București',
-      en: 'Faculty of Dental Medicine, Titu Maiorescu University of Bucharest',
-      fr: 'Faculté de Médecine Dentaire, Université Titu Maiorescu de Bucarest',
+      ro: 'Facultatea de Medicină Dentară, Universitatea Titu Maiorescu din București (2013)',
+      en: 'Faculty of Dental Medicine, Titu Maiorescu University of Bucharest (2013)',
+      fr: 'Faculté de Médecine Dentaire, Université Titu Maiorescu de Bucarest (2013)',
     },
     bio: {
       ro: 'Medic stomatolog generalist cu master în reabilitări orale cu agregare implantară și pregătire acreditată CNCAN în radiologie dentară, orientată spre prevenție și tratamente personalizate.',
@@ -608,7 +628,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: 'AM',
     photo: null,
     hasCv: false,
-    serviceIds: ['periodontics'],
+    serviceIds: ['periodontics', 'prophylaxis'],
     role: {
       ro: 'Medic Specialist • Parodontologie',
       en: 'Specialist • Periodontics',
@@ -620,14 +640,44 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. Andrei Grama',
     initials: 'AG',
     photo: '/images/clinic/doctors/dr-andrei-grama.jpg',
-    hasCv: false,
+    hasCv: true,
     serviceIds: ['orthodontics'],
     role: {
-      ro: 'Medic Specialist • Ortodonție și Ortopedie Dento-Facială',
-      en: 'Specialist • Orthodontics & Dentofacial Orthopedics',
-      fr: 'Spécialiste • Orthodontie',
+      ro: 'Medic Specialist • Ortodonție, Ortopedie Dento-Facială & Terapie Miofuncțională',
+      en: 'Specialist • Orthodontics, Dentofacial Orthopedics & Myofunctional Therapy',
+      fr: 'Spécialiste • Orthodontie, Orthopédie Dento-Faciale & Thérapie Myofonctionnelle',
     },
     languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    education: {
+      ro: 'Absolvent UMF „Carol Davila” București (2015) • Rezidențiat de 3 ani în Ortodonție și Ortopedie Dento-Facială',
+      en: 'Graduate of Carol Davila University of Medicine and Pharmacy, Bucharest (2015) • 3-Year Residency in Orthodontics & Dentofacial Orthopedics',
+      fr: 'Diplômé de l’UMF « Carol Davila » Bucarest (2015) • Internat de 3 ans en Orthodontie et Orthopédie Dento-Faciale',
+    },
+    bio: {
+      ro: 'Medic stomatolog specialist în ortodonție, ortopedie dento-facială și terapie miofuncțională, format prin rezidențiat de 3 ani la București după absolvirea UMF „Carol Davila” (2015).',
+      en: 'Specialist in orthodontics, dentofacial orthopedics, and myofunctional therapy, completing a 3-year orthodontic residency in Bucharest after graduating from Carol Davila University (2015).',
+      fr: 'Spécialiste en orthodontie, orthopédie dento-faciale et thérapie myofonctionnelle, formé au cours d’un internat de 3 ans à Bucarest après son diplôme de l’UMF « Carol Davila » (2015).',
+    },
+    highlights: {
+      ro: [
+        'Medic specialist ortodonție în urma rezidențiatului de 3 ani',
+        'Formare de specialitate în ortodonție și ortopedie dento-facială',
+        'Formare în terapie miofuncțională',
+        'Participare constantă la cursuri și congrese naționale și internaționale de specialitate',
+      ],
+      en: [
+        'Certified Orthodontic Specialist following a 3-year residency program',
+        'Postgraduate training in orthodontics and dentofacial orthopedics',
+        'Specialized training in myofunctional therapy',
+        'Regular participation in national and international orthodontic courses and congresses',
+      ],
+      fr: [
+        'Spécialiste en orthodontie à l’issue d’un internat de 3 ans',
+        'Formation spécialisée en orthodontie et orthopédie dento-faciale',
+        'Formation en thérapie myofonctionnelle',
+        'Participation régulière aux cours et congrès nationaux et internationaux de spécialité',
+      ],
+    },
   },
   {
     name: 'Dr. Tudor Dogărescu',
@@ -646,14 +696,47 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Dr. George Stuparu',
     initials: 'GS',
     photo: '/images/clinic/doctors/dr-george-stuparu.png',
-    hasCv: false,
+    hasCv: true,
     serviceIds: ['surgery', 'implantology'],
     role: {
-      ro: 'Medic Specialist • Chirurgie Orală și Maxilo-Facială',
-      en: 'Specialist • Oral & Maxillofacial Surgery',
-      fr: 'Spécialiste • Chirurgie Orale et Maxillo-Faciale',
+      ro: 'Medic Specialist • Chirurgie Orală și Maxilo-Facială | Implantologie Dentară',
+      en: 'Specialist • Oral & Maxillofacial Surgery | Dental Implantology',
+      fr: 'Spécialiste • Chirurgie Orale et Maxillo-Faciale | Implantologie Dentaire',
     },
     languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    education: {
+      ro: 'UMF „Carol Davila” București — Medicină Dentară (2009), Medicină Generală (2013), Specializare Chirurgie Buco-Maxilo-Facială (2014)',
+      en: 'Carol Davila University of Medicine and Pharmacy, Bucharest — Dental Medicine (2009), General Medicine (2013), Oral & Maxillofacial Surgery Specialization (2014)',
+      fr: 'UMF « Carol Davila » Bucarest — Médecine Dentaire (2009), Médecine Générale (2013), Spécialisation en Chirurgie Orale et Maxillo-Faciale (2014)',
+    },
+    bio: {
+      ro: 'Medic cu peste 15 ani de experiență profesională, cu pregătire în medicină dentară, medicină generală și chirurgie buco-maxilo-facială. Specializat în implantologie dentară, implantologie ghidată digital și chirurgie orală complexă.',
+      en: 'Specialist with over 15 years of clinical experience trained in dental medicine, general medicine, and oral & maxillofacial surgery, focusing on dental implantology, digitally guided implant placement, and complex oral surgery.',
+      fr: 'Praticien fort de plus de 15 ans d’expérience, diplômé en médecine dentaire, médecine générale et chirurgie orale et maxillo-faciale, spécialisé en implantologie dentaire guidée numériquement et chirurgie orale complexe.',
+    },
+    highlights: {
+      ro: [
+        'Inserarea implanturilor dentare și implantologie ghidată digital',
+        'Chirurgie preimplantară, augmentări osoase și sinus lift',
+        'Extracții dentare complexe și extracția molarilor de minte incluși',
+        'Rezecții apicale și chistectomii',
+        'Formare și perfecționare continuă în implantologie și chirurgie oro-maxilo-facială',
+      ],
+      en: [
+        'Dental implant placement and digitally guided implantology',
+        'Pre-implant surgery, bone augmentation, and sinus lift',
+        'Complex dental extractions and impacted wisdom tooth surgery',
+        'Apicoectomies and cystectomies',
+        'Continuing postgraduate training in implantology and oral & maxillofacial surgery',
+      ],
+      fr: [
+        'Pose d’implants dentaires et implantologie guidée numériquement',
+        'Chirurgie pré-implantaire, augmentations osseuses et sinus lift',
+        'Extractions dentaires complexes et dents de sagesse incluses',
+        'Résections apicales et kystectomies',
+        'Formation continue en implantologie et chirurgie orale et maxillo-faciale',
+      ],
+    },
   },
 ]
 
@@ -854,9 +937,9 @@ export const TARIFF_CATALOG: TariffItem[] = [
     id: 'allon4-titan-compozit',
     category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
     name: {
-      ro: 'Lucrare protetică finală ALL-ON-4 — Infrastructură TITAN, coroane compozit fizionomic',
-      en: 'Final ALL-ON-4 prosthesis — Titanium bar with aesthetic composite teeth',
-      fr: 'Prothèse définitive ALL-ON-4 — Infrastructure Titane, dents composite esthétique',
+      ro: 'Lucrare protetică finală ALL-ON-4 / ALL-ON-6 — Infrastructură TITAN, coroane compozit fizionomic',
+      en: 'Final ALL-ON-4 / ALL-ON-6 prosthesis — Titanium bar with aesthetic composite teeth',
+      fr: 'Prothèse définitive ALL-ON-4 / ALL-ON-6 — Infrastructure Titane, dents composite esthétique',
     },
     priceLabel: 'de la 14.000 lei',
     unitPriceRon: 14000,
@@ -868,9 +951,9 @@ export const TARIFF_CATALOG: TariffItem[] = [
     id: 'allon4-crco-zirconiu',
     category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
     name: {
-      ro: 'Lucrare protetică finală ALL-ON-4 — Infrastructură Cr-Co, coroane din ZIRCONIU',
-      en: 'Final ALL-ON-4 prosthesis — Cr-Co bar with Zirconia crowns',
-      fr: 'Prothèse définitive ALL-ON-4 — Infrastructure Cr-Co, couronnes Zircone',
+      ro: 'Lucrare protetică finală ALL-ON-4 / ALL-ON-6 — Infrastructură Cr-Co, coroane din ZIRCONIU',
+      en: 'Final ALL-ON-4 / ALL-ON-6 prosthesis — Cr-Co bar with Zirconia crowns',
+      fr: 'Prothèse définitive ALL-ON-4 / ALL-ON-6 — Infrastructure Cr-Co, couronnes Zircone',
     },
     priceLabel: 'de la 16.000 lei',
     unitPriceRon: 16000,
@@ -882,9 +965,9 @@ export const TARIFF_CATALOG: TariffItem[] = [
     id: 'allon4-titan-zirconiu',
     category: { ro: 'Protetică', en: 'Prosthetics', fr: 'Prothèse' },
     name: {
-      ro: 'Lucrare protetică finală ALL-ON-4 — Infrastructură TITAN, coroane din ZIRCONIU',
-      en: 'Final ALL-ON-4 prosthesis — Titanium bar with Zirconia crowns',
-      fr: 'Prothèse définitive ALL-ON-4 — Infrastructure Titane, couronnes Zircone',
+      ro: 'Lucrare protetică finală ALL-ON-4 / ALL-ON-6 — Infrastructură TITAN, coroane din ZIRCONIU',
+      en: 'Final ALL-ON-4 / ALL-ON-6 prosthesis — Titanium bar with Zirconia crowns',
+      fr: 'Prothèse définitive ALL-ON-4 / ALL-ON-6 — Infrastructure Titane, couronnes Zircone',
     },
     priceLabel: 'de la 21.000 lei',
     unitPriceRon: 21000,
@@ -1179,9 +1262,12 @@ export const GALLERY_ITEMS = [
   { src: '/images/clinic/gallery/cabinet-1.jpg', label: { ro: 'Cabinet Stomatologic 1', en: 'Dental Suite 1', fr: 'Salle de soins 1' } },
   { src: '/images/clinic/gallery/cabinet-2.jpg', label: { ro: 'Cabinet Stomatologic 2', en: 'Dental Suite 2', fr: 'Salle de soins 2' } },
   { src: '/images/clinic/gallery/radiologie-1.jpg', label: { ro: 'Radiologie Digitală', en: 'Digital Radiology', fr: 'Radiologie numérique' } },
-  { src: '/images/clinic/gallery/tehnica-dentara.jpg', label: { ro: 'Laborator Tehnică Dentară', en: 'Dental Laboratory', fr: 'Laboratoire dentaire' } },
+  { src: '/images/clinic/gallery/radiologie-2.jpg', label: { ro: 'Investigații Radiologice Digitale', en: 'Digital X-Ray Imaging', fr: 'Imagerie radiologique numérique' } },
   { src: '/images/clinic/gallery/servicii-1.jpg', label: { ro: 'Echipamente Moderne', en: 'Modern Equipment', fr: 'Équipements modernes' } },
-  { src: '/images/clinic/gallery/fatada.jpg', label: { ro: 'Sediul Clinicii — Str. Știrbei Vodă 94', en: 'Clinic Entrance — Str. Știrbei Vodă 94', fr: 'Entrée de la clinique — Str. Știrbei Vodă 94' } },
+  { src: '/images/clinic/gallery/servicii-2.jpg', label: { ro: 'Tratament în Cabinet', en: 'In-Suite Clinical Care', fr: 'Soins en salle clinique' } },
+  { src: '/images/clinic/gallery/calitate-1.jpg', label: { ro: 'Instrumentar & Monitor Intraoral', en: 'Dental Unit & Intraoral Monitor', fr: 'Unité dentaire et écran intra-oral' } },
+  { src: '/images/clinic/gallery/calitate-2.jpg', label: { ro: 'Recepție & Zonă de Așteptare', en: 'Reception & Waiting Lounge', fr: 'Réception et espace d’accueil' } },
+  { src: '/images/technologies/laborator-dentar.webp', label: { ro: 'Laborator Tehnică Dentară (ilustrativ)', en: 'Dental Laboratory (illustrative)', fr: 'Laboratoire dentaire (illustratif)' } },
 ]
 
 export const DEMO_TESTIMONIALS = [

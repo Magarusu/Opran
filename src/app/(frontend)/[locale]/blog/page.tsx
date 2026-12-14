@@ -31,8 +31,8 @@ const BLOG_COPY: Record<
         specialtySlug: 'implantologie',
       },
       {
-        tag: 'Reabilitare All-on-4',
-        title: 'Reabilitarea completă All-on-4: ce presupune fiecare vizită',
+        tag: 'Reabilitare All-on-4 / All-on-6',
+        title: 'Reabilitarea completă All-on-4 / All-on-6: ce presupune fiecare vizită',
         excerpt:
           'Organizarea tratamentului pentru pacienții cu edentație totală, de la diagnostic la lucrarea definitivă.',
         specialtySlug: 'reabilitare-all-on-4',
@@ -112,8 +112,8 @@ const BLOG_COPY: Record<
         specialtySlug: 'estetica-dentara',
       },
       {
-        tag: 'All-on-4',
-        title: 'Réhabilitation complète All-on-4 : déroulement des deux étapes',
+        tag: 'All-on-4 / All-on-6',
+        title: 'Réhabilitation complète All-on-4 / All-on-6 : déroulement des deux étapes',
         excerpt:
           'Comprendre les délais de cicatrisation et la conception de la prothèse fixe sur mesure.',
         specialtySlug: 'reabilitare-all-on-4',

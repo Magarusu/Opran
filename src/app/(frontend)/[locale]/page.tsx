@@ -7,6 +7,7 @@ import {
   TEAM_MEMBERS,
   GALLERY_ITEMS,
   CLINIC_CONTACT,
+  SHOW_COST_CALCULATOR_LINKS,
 } from '@/data/clinic-content'
 import { MivProjectBanner } from '@/components/MivProjectBanner'
 import {
@@ -26,11 +27,13 @@ import {
 const HOME_COPY: Record<
   Locale,
   {
+    heroClinicName: string
     heroEyebrow: string
     heroTitle: string
     heroSubtitle: string
     heroCtaPrimary: string
     heroCtaSecondary: string
+    heroCtaTariffs: string
     heroAlt1: string
     heroAlt2: string
     heroAlt3: string
@@ -66,18 +69,20 @@ const HOME_COPY: Record<
   }
 > = {
   ro: {
-    heroEyebrow: 'CLINICA STOMATOLOGICĂ OPRAN • BUCUREȘTI • EST. 2000',
+    heroClinicName: 'Clinica Stomatologică Opran',
+    heroEyebrow: 'BUCUREȘTI • EST. 2000',
     heroTitle: 'Estetică Dentară & Implantologie de Precizie în Centrul Bucureștiului',
     heroSubtitle:
       '3 cabinete funcționale, echipă multidisciplinară de 8 medici, radiologie și laborator de tehnică dentară — pentru pacienți din țară și din străinătate.',
     heroCtaPrimary: 'Solicită o evaluare / Programare',
     heroCtaSecondary: 'Calculator orientativ costuri',
+    heroCtaTariffs: 'Vezi tarifele clinicii',
     heroAlt1: 'Zâmbet natural și sănătos — Clinica Stomatologică Opran București',
     heroAlt2: 'Estetică dentară naturală — Clinica Stomatologică Opran',
     heroAlt3: 'Zâmbet echilibrat — Tratament stomatologic personalizat',
     introTitle: 'Conceptul 3 în 1: Timpul și confortul dvs. sunt prioritare',
     introBody:
-      'Înființată în anul 2000 și condusă de Dr. Radu-Eremia Opran, clinica noastră îmbină experiența unei echipe multidisciplinare de 8 medici cu fluxul integrat clinică, radiologie și laborator dentar.',
+      'Înființată în anul 2000 și coordonată de Dr. Radu-Eremia Opran împreună cu Dr. Adriana-Ioana Sterie (asociat și manager al clinicii), Clinica Stomatologică Opran îmbină experiența unei echipe multidisciplinare de 8 medici cu fluxul integrat clinică, radiologie și laborator dentar.',
     pillars: [
       {
         title: '3 Cabinete Funcționale',
@@ -85,7 +90,7 @@ const HOME_COPY: Record<
       },
       {
         title: 'Estetică & Implantologie',
-        text: 'Fațete ceramice, albire profesională, implanturi dentare și reabilitări All-on-4.',
+        text: 'Fațete ceramice, albire profesională, implanturi dentare și reabilitări All-on-4 / All-on-6.',
       },
       {
         title: 'Locație centrală',
@@ -94,7 +99,7 @@ const HOME_COPY: Record<
     ],
     proceduresTitle: 'Tratamente & Specialități',
     proceduresSub: 'Pagini dedicate pentru fiecare specialitate clinică, cu focus pe Estetică Dentară și Implantologie.',
-    allTreatmentsCta: 'Vezi toate cele 9 specialități',
+    allTreatmentsCta: 'Vezi toate cele 10 specialități',
     learnMore: 'Află mai multe',
     techStripEyebrow: 'TEHNOLOGIE & STOMATOLOGIE DIGITALĂ',
     techStripTitle: 'Dotări clinice integrate și proiect de modernizare europeană',
@@ -130,7 +135,7 @@ const HOME_COPY: Record<
       {
         title: 'Laborator propriu',
         subtitle: 'Restaurări personalizate și ajustări directe',
-        img: '/images/clinic/gallery/tehnica-dentara.jpg',
+        img: '/images/technologies/laborator-dentar.webp',
         alt: 'Laborator propriu de tehnică dentară — Clinica Stomatologică Opran',
       },
     ],
@@ -141,18 +146,20 @@ const HOME_COPY: Record<
     mapTitle: 'Harta Clinicii Stomatologice Opran — Str. Știrbei Vodă 94, București',
   },
   en: {
-    heroEyebrow: 'OPRAN DENTAL CLINIC • BUCHAREST • EST. 2000',
+    heroClinicName: 'Opran Dental Clinic',
+    heroEyebrow: 'BUCHAREST • EST. 2000',
     heroTitle: 'Aesthetic Dentistry & Implantology in Central Bucharest',
     heroSubtitle:
       'Three modern treatment suites, a multidisciplinary team of 8 doctors consulting in Romanian & English, and integrated dental care for local and international patients.',
     heroCtaPrimary: 'Book / Initial Evaluation',
     heroCtaSecondary: 'Interactive Cost Estimator',
+    heroCtaTariffs: 'View Clinic Fees',
     heroAlt1: 'Natural radiant smile — Opran Dental Clinic Bucharest',
     heroAlt2: 'Confident natural smile — Aesthetic dentistry in Bucharest',
     heroAlt3: 'Healthy balanced smile — Personalized dental care',
     introTitle: '3-in-1 Integrated Care: Respecting Your Time & Comfort',
     introBody:
-      'Established in 2000 and led by Dr. Radu-Eremia Opran, our clinic brings together a multidisciplinary team of 8 doctors, digital radiology, and an in-house dental laboratory under one roof.',
+      'Established in 2000 and led by Dr. Radu-Eremia Opran together with Associate & Clinic Manager Dr. Adriana-Ioana Sterie, Opran Dental Clinic brings together a multidisciplinary team of 8 doctors, digital radiology, and an in-house dental laboratory under one roof.',
     pillars: [
       {
         title: '3 Treatment Suites',
@@ -160,7 +167,7 @@ const HOME_COPY: Record<
       },
       {
         title: 'Aesthetics & Implants',
-        text: 'Ceramic veneers, professional whitening, dental implants, and full-arch All-on-4.',
+        text: 'Ceramic veneers, professional whitening, dental implants, and full-arch All-on-4 / All-on-6.',
       },
       {
         title: 'Central Location',
@@ -169,7 +176,7 @@ const HOME_COPY: Record<
     ],
     proceduresTitle: 'Treatments & Specialties',
     proceduresSub: 'Dedicated pages for every clinical specialty, focused on Aesthetic Dentistry and Implantology.',
-    allTreatmentsCta: 'Explore all 9 specialties',
+    allTreatmentsCta: 'Explore all 10 specialties',
     learnMore: 'Learn More',
     techStripEyebrow: 'TECHNOLOGY & DIGITAL DENTISTRY',
     techStripTitle: 'Integrated Clinical Workflow & EU Modernization Program',
@@ -205,7 +212,7 @@ const HOME_COPY: Record<
       {
         title: 'In-House Lab',
         subtitle: 'Custom ceramic & zirconia restorations',
-        img: '/images/clinic/gallery/tehnica-dentara.jpg',
+        img: '/images/technologies/laborator-dentar.webp',
         alt: 'In-house dental laboratory at Opran Dental Clinic',
       },
     ],
@@ -216,18 +223,20 @@ const HOME_COPY: Record<
     mapTitle: 'Opran Dental Clinic Map — 94 Știrbei Vodă St., Bucharest',
   },
   fr: {
-    heroEyebrow: 'CLINIQUE DENTAIRE OPRAN • BUCAREST • EST. 2000',
+    heroClinicName: 'Clinique Dentaire Opran',
+    heroEyebrow: 'BUCAREST • EST. 2000',
     heroTitle: 'Esthétique Dentaire & Implantologie au Cœur de Bucarest',
     heroSubtitle:
       'Trois salles de soins modernes, une équipe pluridisciplinaire de 8 médecins et un parcours optimisé pour les patients francophones et internationaux.',
     heroCtaPrimary: 'Rendez-vous / Évaluation initiale',
     heroCtaSecondary: 'Simulateur de Coût',
+    heroCtaTariffs: 'Voir nos tarifs',
     heroAlt1: 'Sourire naturel et harmonieux — Clinique Dentaire Opran Bucarest',
-    heroAlt2: 'Esthétique dentaire sur mesure — Clinique Opran',
+    heroAlt2: 'Esthétique dentaire sur mesure — Clinique Dentaire Opran',
     heroAlt3: 'Sourire sain et équilibré — Soins dentaires personnalisés',
     introTitle: 'Parcours 3-en-1 : Votre temps et votre sérénité au cœur de nos soins',
     introBody:
-      'Fondée en 2000 et dirigée par le Dr Radu-Eremia Opran, la clinique réunit une équipe pluridisciplinaire de 8 médecins, un pôle d’imagerie numérique et un laboratoire intégré.',
+      'Fondée en 2000 et dirigée par le Dr Radu-Eremia Opran avec le Dr Adriana-Ioana Sterie (associée et gérante de la clinique), la Clinique Dentaire Opran réunit une équipe pluridisciplinaire de 8 médecins, un pôle d’imagerie numérique et un laboratoire intégré.',
     pillars: [
       {
         title: '3 Salles de Soins',
@@ -235,7 +244,7 @@ const HOME_COPY: Record<
       },
       {
         title: 'Esthétique & Implants',
-        text: 'Facettes céramiques, blanchiment professionnel, implants dentaires et All-on-4.',
+        text: 'Facettes céramiques, blanchiment professionnel, implants dentaires et All-on-4 / All-on-6.',
       },
       {
         title: 'Au cœur de Bucarest',
@@ -244,7 +253,7 @@ const HOME_COPY: Record<
     ],
     proceduresTitle: 'Traitements & Spécialités',
     proceduresSub: 'Des pages dédiées à chaque spécialité, avec une priorité clinique en Esthétique Dentaire et Implantologie.',
-    allTreatmentsCta: 'Voir nos 9 spécialités',
+    allTreatmentsCta: 'Voir nos 10 spécialités',
     learnMore: 'En savoir plus',
     techStripEyebrow: 'TECHNOLOGIE & DENTISTERIE NUMÉRIQUE',
     techStripTitle: 'Équipements intégrés et programme de modernisation européenne',
@@ -280,7 +289,7 @@ const HOME_COPY: Record<
       {
         title: 'Laboratoire intégré',
         subtitle: 'Prothèses personnalisées et ajustements directs',
-        img: '/images/clinic/gallery/tehnica-dentara.jpg',
+        img: '/images/technologies/laborator-dentar.webp',
         alt: 'Laboratoire dentaire intégré — Clinique Dentaire Opran',
       },
     ],
@@ -303,36 +312,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div>
-      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (stacked vertically on mobile, 3-col 777px on desktop) */}
+      {/* 1. Clean 3-Panel Lifestyle Smile Triptych Banner (stacked vertically on mobile, responsive height on desktop) */}
       <section className="w-full bg-white overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-3 md:h-[777px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 hero-triptych">
           <img
             src="/images/clinic/hero/smile-1.png"
             alt={c.heroAlt1}
-            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
+            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-[50%_20%]"
           />
           <img
             src="/images/clinic/hero/smile-2.png"
             alt={c.heroAlt2}
-            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
+            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-[50%_20%]"
           />
           <img
             src="/images/clinic/hero/smile-3.png"
             alt={c.heroAlt3}
-            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-center"
+            className="w-full h-[380px] sm:h-[460px] md:h-full object-cover object-[50%_20%]"
           />
         </div>
       </section>
 
       {/* 2. Full-Width Hero Headline & CTA Band with Translucent Gradient Overlay */}
-      <section className="relative z-10 mt-0 md:-mt-44 bg-gradient-to-br from-[#235446]/80 via-[#2E6B5A]/75 to-[#235446]/90 backdrop-blur-[2px] text-white clinic-triangle-bottom pt-10 sm:pt-14 pb-24">
-        <div className="container max-w-4xl text-center space-y-5">
+      <section className="relative z-10 hero-overlay-band bg-gradient-to-br from-[#235446]/85 via-[#2E6B5A]/80 to-[#235446]/92 backdrop-blur-[2px] text-white clinic-triangle-bottom pt-10 sm:pt-14 pb-24">
+        <div className="container max-w-4xl text-center space-y-4">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#CBE5DA]">
             {c.heroEyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15]">
-            {c.heroTitle}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+            {c.heroClinicName}
           </h1>
+          <h2 className="text-lg sm:text-2xl lg:text-[26px] font-medium text-[#E5F2EC] tracking-tight leading-snug max-w-3xl mx-auto">
+            {c.heroTitle}
+          </h2>
           <p className="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
             {c.heroSubtitle}
           </p>
@@ -344,13 +356,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Calendar className="w-4 h-4" />
               <span>{c.heroCtaPrimary}</span>
             </Link>
-            <Link
-              href={localizedPath(loc, '/calculator-costuri')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>{c.heroCtaSecondary}</span>
-            </Link>
+            {SHOW_COST_CALCULATOR_LINKS ? (
+              <Link
+                href={localizedPath(loc, '/calculator-costuri')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>{c.heroCtaSecondary}</span>
+              </Link>
+            ) : (
+              <Link
+                href={localizedPath(loc, '/tarife')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
+              >
+                <span>{c.heroCtaTariffs}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </div>
       </section>

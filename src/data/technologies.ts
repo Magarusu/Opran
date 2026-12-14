@@ -33,9 +33,9 @@ export const PROCUREMENT_BADGE: Record<Locale, Record<ProcurementStatus, string>
 }
 
 export const ILLUSTRATIVE_IMAGE_CAPTION: Record<Locale, string> = {
-  ro: 'Imagine cu rol ilustrativ. Fotografii reale ale echipamentului vor fi publicate după instalare și punere în funcțiune.',
-  en: 'Illustrative visual. Real photographs of the equipment will be published upon installation and commissioning.',
-  fr: 'Visuel à caractère illustratif. Les photographies réelles de l’équipement seront publiées après installation et mise en service.',
+  ro: 'Imagine ilustrativă cu rol explicativ pentru pacienți.',
+  en: 'Illustrative visual for patient education.',
+  fr: 'Visuel illustratif à visée pédagogique.',
 }
 
 export const REAL_CLINIC_IMAGE_CAPTION: Record<Locale, string> = {
@@ -47,8 +47,8 @@ export const REAL_CLINIC_IMAGE_CAPTION: Record<Locale, string> = {
 export const TECHNOLOGIES: TechnologyItem[] = [
   {
     slug: 'scanare-intraorala-3d',
-    procurementStatus: 'in_procurement',
-    imageSrc: '/images/videos/ortodontie-alignere-step2.png',
+    procurementStatus: 'operational',
+    imageSrc: '/images/technologies/scanare-intraorala.webp',
     isIllustrativeImage: true,
     relatedSpecialtySlugs: ['protetica-dentara', 'implantologie', 'estetica-dentara', 'ortodontie'],
     title: {
@@ -62,14 +62,14 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       fr: 'Scan intra-oral 3D',
     },
     summary: {
-      ro: 'Amprentare optică digitală fără disconfortul materialelor clasice, cu două scanere intraorale (unul wireless și unul cu fir), pentru modele tridimensionale de precizie.',
-      en: 'Comfortable digital optical impressions using two intraoral scanners (one wireless, one wired) to generate high-precision 3D dental models.',
-      fr: 'Empreinte optique numérique sans inconfort grâce à deux scanners intra-oraux (un sans fil et un filaire) produisant des modèles 3D de haute précision.',
+      ro: 'Scanare intraorală 3D realizată direct în clinică și transmisă instant către laboratorul propriu, fără disconfortul materialelor clasice.',
+      en: 'In-clinic 3D intraoral scanning sent directly to our dental laboratory, replacing conventional impression trays with high-precision digital models.',
+      fr: 'Scan intra-oral 3D réalisé directement en clinique et transmis au laboratoire intégré, sans inconfort des pâtes traditionnelles.',
     },
     whatItIs: {
-      ro: 'Scanarea intraorală 3D înlocuiește amprentele tradiționale cu pastă printr-un senzor optic compact care captează mii de imagini pe secundă, construind un model digital tridimensional al dinților și gingiilor. Dotarea prevăzută prin proiect include două unități de scanare (un scaner fără fir pentru mobilitate între cabinete și un scaner cu fir).',
-      en: '3D intraoral scanning replaces conventional impression trays with a compact optical sensor that captures a detailed 3D digital model of the teeth and gums. The project modernization covers two intraoral scanning units (one wireless and one wired) for flexible chairside use.',
-      fr: 'Le scan intra-oral 3D remplace les pâtes d’empreinte classiques par un capteur optique compact créant un modèle numérique tridimensionnel des dents et des gencives. Le projet prévoit deux scanners intra-oraux (un modèle sans fil et un modèle filaire).',
+      ro: 'Scanarea intraorală 3D realizată în clinică înlocuiește amprentele tradiționale cu pastă printr-un senzor optic compact care captează mii de imagini pe secundă, construind un model digital tridimensional transmis direct către laboratorul nostru dentar. Dotarea clinicii este extinsă prin proiectul european cu două unități suplimentare de scanare (un scaner fără fir și unul cu fir).',
+      en: 'In-clinic 3D intraoral scanning replaces conventional impression trays with a compact optical sensor that captures a detailed 3D digital model sent straight to our dental lab. Our modernization project adds two additional intraoral scanning units (one wireless and one wired) for flexible chairside use.',
+      fr: 'Le scan intra-oral 3D réalisé en clinique remplace les pâtes d’empreinte classiques par un capteur optique créant un modèle numérique transmis directement à notre laboratoire. Le projet de modernisation ajoute deux scanners intra-oraux supplémentaires (un modèle sans fil et un filaire).',
     },
     patientBenefits: {
       ro: [
@@ -106,36 +106,36 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       ],
     },
     procurementNote: {
-      ro: 'Echipament aflat în curs de achiziție prin proiectul MySMIS 339392. Informațiile tehnice detaliate vor fi actualizate după instalare și punere în funcțiune.',
-      en: 'Equipment currently under procurement through EU project MySMIS 339392. Detailed specifications will be updated upon installation.',
-      fr: 'Équipement en cours d’acquisition dans le cadre du projet UE MySMIS 339392. Les détails seront mis à jour après installation.',
+      ro: 'Scanarea intraorală este activă în clinică și transmisă direct la laborator; două scanere suplimentare sunt în curs de achiziție prin proiectul MySMIS 339392.',
+      en: 'In-clinic intraoral scanning is active and transmitted directly to our lab; two additional scanner units are under procurement via EU project MySMIS 339392.',
+      fr: 'Le scan intra-oral est actif en clinique avec envoi direct au laboratoire ; deux unités supplémentaires sont en cours d’acquisition via le projet UE MySMIS 339392.',
     },
   },
   {
     slug: 'microscop-dentar-endodontie',
-    procurementStatus: 'in_procurement',
+    procurementStatus: 'operational',
     imageSrc: '/images/videos/endodontie-microscop-step2.png',
     isIllustrativeImage: true,
     relatedSpecialtySlugs: ['endodontie', 'protetica-dentara'],
     title: {
-      ro: 'Microscop dentar și endodonție de precizie',
-      en: 'Dental Microscope & Precision Endodontics',
-      fr: 'Microscope dentaire et endodontie de précision',
+      ro: 'Endodonție de precizie: motor endodontic, gutapercă la cald și microscop dentar',
+      en: 'Precision Endodontics: Endodontic Motor, Warm Gutta-Percha & Dental Microscope',
+      fr: 'Endodontie de précision : moteur endodontique, gutta-percha à chaud et microscope',
     },
     shortLabel: {
-      ro: 'Microscop dentar & endodonție',
-      en: 'Dental Microscope',
-      fr: 'Microscope dentaire',
+      ro: 'Motor endo & gutapercă la cald',
+      en: 'Endo Motor & Warm Gutta-Percha',
+      fr: 'Moteur endo & gutta-percha à chaud',
     },
     summary: {
-      ro: 'Magnificare optică avansată, motor endodontic și sistem de obturare tridimensională cu gutapercă pentru tratamente de canal predictibile.',
-      en: 'High optical magnification, dedicated endodontic motor, and 3D warm gutta-percha obturation for predictable root canal care.',
-      fr: 'Grossissement optique avancé, moteur endodontique et système d’obturation 3D à la gutta-percha pour des traitements canalaires précis.',
+      ro: 'Motor endodontic și sistem de injectare a gutapercii la cald active în clinică pentru sigilarea tridimensională a canalelor, completate prin proiect cu microscop dentar.',
+      en: 'Active in-clinic endodontic motor and warm gutta-percha injection system for 3D root canal sealing, soon expanded with an operating dental microscope via the EU project.',
+      fr: 'Moteur endodontique et système d’injection de gutta-percha à chaud actifs en clinique pour l’obturation 3D, complétés prochainement par un microscope via le projet UE.',
     },
     whatItIs: {
-      ro: 'Microscopul dentar oferă o mărire optică superioară și iluminare coaxială fără umbre în interiorul camerei pulpare și al canalelor radiculare. Împreună cu motorul endodontic și sistemul de obturare tridimensională cu gutapercă termoplastifiată, permite medicului endodont să identifice și să sigileze canale foarte fine.',
-      en: 'A dental operating microscope provides high magnification and shadow-free coaxial illumination inside root canals. Paired with a dedicated endodontic motor and 3D warm gutta-percha obturation system, it supports accurate cleaning and sealing of complex root anatomy.',
-      fr: 'Le microscope opératoire dentaire offre un fort grossissement et un éclairage coaxial sans ombre au cœur des canaux radiculaires. Associé au moteur endodontique et à l’obturation tridimensionnelle à la gutta-percha, il sécurise la conservation des dents naturelles.',
+      ro: 'Clinica dispune de motor endodontic și sistem de injectare a gutapercii la cald pentru prepararea precisă și sigilarea tridimensională etanșă a canalelor radiculare. Prin proiectul de modernizare europeană, dotarea este completată cu microscop dentar cu iluminare coaxială fără umbre și echipamente endodontice suplimentare.',
+      en: 'Our clinic utilizes a dedicated endodontic motor and warm gutta-percha injection system for precise shaping and dense 3D root canal sealing. Through our EU modernization project, this workflow is being expanded with an operating dental microscope and additional endodontic units.',
+      fr: 'La clinique dispose d’un moteur endodontique et d’un système d’injection de gutta-percha à chaud assurant la mise en forme précise et l’obturation 3D étanche des canaux. Le projet UE complète cet équipement par un microscope opératoire dentaire.',
     },
     patientBenefits: {
       ro: [
@@ -172,26 +172,26 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       ],
     },
     procurementNote: {
-      ro: 'Microscopul, motorul endodontic și sistemul de obturare cu gutapercă sunt în curs de achiziție prin proiectul MySMIS 339392.',
-      en: 'Dental microscope, endodontic motor, and gutta-percha obturation system are under procurement via EU project MySMIS 339392.',
-      fr: 'Le microscope, le moteur endodontique et le système d’obturation à la gutta-percha sont en cours d’acquisition via le projet UE MySMIS 339392.',
+      ro: 'Motorul endodontic și sistemul de injectare a gutapercii la cald sunt active în clinică; microscopul dentar și unitățile suplimentare sunt în curs de achiziție prin proiectul MySMIS 339392.',
+      en: 'Endodontic motor and warm gutta-percha injection system are active in the clinic; the dental microscope and additional units are under procurement via EU project MySMIS 339392.',
+      fr: 'Le moteur endodontique et le système d’injection de gutta-percha à chaud sont actifs en clinique ; le microscope dentaire est en cours d’acquisition via le projet UE MySMIS 339392.',
     },
   },
   {
     slug: 'piezochirurgie',
-    procurementStatus: 'in_procurement',
-    imageSrc: '/images/videos/implant-dentar-step2.png',
+    procurementStatus: 'operational',
+    imageSrc: '/images/technologies/piezochirurgie.webp',
     isIllustrativeImage: true,
     relatedSpecialtySlugs: ['chirurgie-orala', 'implantologie'],
     title: {
-      ro: 'Piezochirurgie ultrasonică',
-      en: 'Ultrasonic Piezosurgery',
-      fr: 'Piézochirurgie ultrasonique',
+      ro: 'Piezochirurgie ultrasonică (Piezotom)',
+      en: 'Ultrasonic Piezosurgery (Piezotome)',
+      fr: 'Piézochirurgie ultrasonique (Piézotome)',
     },
     shortLabel: {
-      ro: 'Piezochirurgie',
-      en: 'Piezosurgery',
-      fr: 'Piézochirurgie',
+      ro: 'Piezotom / Piezochirurgie',
+      en: 'Piezotome / Piezosurgery',
+      fr: 'Piézotome / Piézochirurgie',
     },
     summary: {
       ro: 'Intervenții osoase de înaltă precizie cu micro-vibrații ultrasonice, concepute pentru a proteja țesuturile moi din vecinătate.',
@@ -238,9 +238,9 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       ],
     },
     procurementNote: {
-      ro: 'Aparatul de piezochirurgie este în curs de achiziție prin proiectul MySMIS 339392.',
-      en: 'Piezosurgery unit under procurement via EU project MySMIS 339392.',
-      fr: 'Unité de piézochirurgie en cours d’acquisition via le projet UE MySMIS 339392.',
+      ro: 'Piezotomul este activ în clinică; un aparat suplimentar de piezochirurgie este inclus în modernizarea prin proiectul MySMIS 339392.',
+      en: 'A piezotome unit is active in the clinic; an additional piezosurgery unit is under procurement via EU project MySMIS 339392.',
+      fr: 'Un piézotome est actif en clinique ; une unité supplémentaire est en cours d’acquisition via le projet UE MySMIS 339392.',
     },
   },
   {
@@ -331,9 +331,9 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       fr: 'Radiologie numérique intégrée sur place, complétée par le projet UE avec capteurs d’imagerie intra-orale et caméra avec écran.',
     },
     whatItIs: {
-      ro: 'Unul dintre avantajele majore ale Clinicii Opran este integrarea departamentului de radiologie în aceeași locație cu cabinetele de tratament. Pacientul nu pierde timp cu deplasări între centre diferite. Prin proiectul de modernizare, dotarea existentă de radiologie este completată cu aparat de imagistică intraorală cu senzori digitali și cameră intraorală cu monitor pentru comunicare vizuală directă.',
+      ro: 'Unul dintre avantajele majore ale Clinicii Stomatologice Opran este integrarea departamentului de radiologie în aceeași locație cu cabinetele de tratament. Pacientul nu pierde timp cu deplasări între centre diferite. Prin proiectul de modernizare, dotarea existentă de radiologie este completată cu aparat de imagistică intraorală cu senzori digitali și cameră intraorală cu monitor pentru comunicare vizuală directă.',
       en: 'A core advantage of Opran Dental Clinic is having digital radiology inside the same facility as the treatment suites—saving time for both local and international patients. Through our EU project, existing radiology is being expanded with new digital intraoral imaging sensors and a monitor-equipped intraoral camera.',
-      fr: 'L’un des atouts majeurs de la Clinique Opran est l’intégration du pôle radiologie au sein même de la clinique, évitant tout déplacement externe. Le projet de modernisation complète cet équipement par un système d’imagerie intra-orale numérique et une caméra intra-orale avec moniteur.',
+      fr: 'L’un des atouts majeurs de la Clinique Dentaire Opran est l’intégration du pôle radiologie au sein même de la clinique, évitant tout déplacement externe. Le projet de modernisation complète cet équipement par un système d’imagerie intra-orale numérique et une caméra intra-orale avec moniteur.',
     },
     patientBenefits: {
       ro: [
@@ -377,29 +377,29 @@ export const TECHNOLOGIES: TechnologyItem[] = [
   },
   {
     slug: 'profilaxie-profesionala',
-    procurementStatus: 'in_procurement',
+    procurementStatus: 'operational',
     imageSrc: '/images/clinic/gallery/servicii-1.jpg',
-    isIllustrativeImage: true,
-    relatedSpecialtySlugs: ['profilaxie-si-pedodontie', 'parodontologie'],
+    isIllustrativeImage: false,
+    relatedSpecialtySlugs: ['profilaxie', 'pedodontie', 'parodontologie'],
     title: {
-      ro: 'Profilaxie profesională: igienizare cu ultrasunete și jet de pulbere',
-      en: 'Professional Prophylaxis: Ultrasonic Scaling & Powder-Jet Cleaning',
-      fr: 'Prophylaxie professionnelle : ultrasons et jet de poudre',
+      ro: 'Profilaxie profesională: ultrasunete și Airflow (jet de pulbere pentru pete)',
+      en: 'Professional Prophylaxis: Ultrasonic Scaling & Airflow Powder-Jet',
+      fr: 'Prophylaxie professionnelle : ultrasons et Airflow (jet de poudre)',
     },
     shortLabel: {
-      ro: 'Profilaxie profesională',
-      en: 'Professional Prophylaxis',
-      fr: 'Prophylaxie avancée',
+      ro: 'Airflow & profilaxie',
+      en: 'Airflow & Prophylaxis',
+      fr: 'Airflow & prophylaxie',
     },
     summary: {
-      ro: 'Protocol complet de îndepărtare a tartrului, plăcii bacteriene și colorațiilor prin ultrasunete și jet fin de pulbere, adaptat sensibilității fiecărui pacient.',
-      en: 'Gentle removal of calculus, bacterial biofilm, and extrinsic staining using ultrasonic scaling and fine powder-jet polishing.',
-      fr: 'Élimination du tartre, du biofilm bactérien et des colorations par détartrage ultrasonore et aéropolissage à jet de poudre fine.',
+      ro: 'Igienizare cu ultrasunete și sistem Airflow (aparatul cu pulbere fină pentru îndepărtarea petelor și biofilmului), active în clinică pentru o curățare blândă și eficientă.',
+      en: 'Active in-clinic ultrasonic scaling and Airflow powder-jet system for gentle removal of tartar, bacterial biofilm, and surface stains.',
+      fr: 'Détartrage ultrasonore et aéropolisseur Airflow (jet de poudre anti-taches) actifs en clinique pour un nettoyage doux et complet.',
     },
     whatItIs: {
-      ro: 'Igienizarea profesională periodică combină detartrajul cu ultrasunete pentru îndepărtarea depozitelor mineralizate și curățarea cu jet fin de pulbere și apă pentru eliminarea blândă a biofilmului și a petelor dentare, urmată de periaj și instruire personalizată.',
-      en: 'Periodic professional dental hygiene pairs gentle ultrasonic scaling to clear tartar with controlled fine powder-jet cleaning to lift bacterial biofilm and surface stains safely around natural teeth, veneers, and implants.',
-      fr: 'L’hygiène professionnelle régulière associe détartrage ultrasonore et jet de poudre fine pour éliminer en douceur le biofilm bactérien et les colorations superficielles autour des dents naturelles, facettes et implants.',
+      ro: 'Igienizarea profesională periodică în cadrul profilaxiei combină detartrajul cu ultrasunete pentru îndepărtarea depozitelor mineralizate cu sistemul Airflow — aparatul cu jet fin de pulbere și apă pentru eliminarea blândă a petelor (cafea, ceai, tutun) și a biofilmului bacterian, urmată de periaj profesional și instruire personalizată.',
+      en: 'Periodic professional dental hygiene pairs gentle ultrasonic scaling to clear tartar with our Airflow powder-jet system to lift bacterial biofilm and surface stains safely around natural teeth, veneers, and implants.',
+      fr: 'L’hygiène professionnelle régulière associe détartrage ultrasonore et système Airflow à jet de poudre fine pour éliminer en douceur le biofilm bactérien et les colorations superficielles autour des dents naturelles, facettes et implants.',
     },
     patientBenefits: {
       ro: [
@@ -436,9 +436,9 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       ],
     },
     procurementNote: {
-      ro: 'Dotările moderne de profilaxie cu jet de pulbere incluse în proiect sunt în curs de achiziție prin MySMIS 339392.',
-      en: 'Upgraded powder-jet prophylaxis equipment included in MySMIS 339392 is currently under procurement.',
-      fr: 'Les équipements de prophylaxie par jet de poudre prévus dans le projet MySMIS 339392 sont en cours d’acquisition.',
+      ro: 'Sistemul Airflow și igienizarea ultrasonică sunt active în clinică; dotări suplimentare de profilaxie sunt în curs de achiziție prin proiectul MySMIS 339392.',
+      en: 'Airflow and ultrasonic hygiene systems are active in the clinic; upgraded powder-jet units under MySMIS 339392 are in procurement.',
+      fr: 'L’Airflow et le détartrage ultrasonore sont actifs en clinique ; des équipements complémentaires sont en cours d’acquisition via MySMIS 339392.',
     },
   },
   {
@@ -510,8 +510,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
   {
     slug: 'laborator-dentar-propriu',
     procurementStatus: 'operational',
-    imageSrc: '/images/clinic/gallery/tehnica-dentara.jpg',
-    isIllustrativeImage: false,
+    imageSrc: '/images/technologies/laborator-dentar.webp',
+    isIllustrativeImage: true,
     relatedSpecialtySlugs: ['protetica-dentara', 'estetica-dentara', 'reabilitare-all-on-4'],
     title: {
       ro: 'Laborator de tehnică dentară propriu',
@@ -529,9 +529,9 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       fr: 'Collaboration directe sur place entre le praticien et le prothésiste dentaire pour des ajustements chromatiques et morphologiques rapides.',
     },
     whatItIs: {
-      ro: 'Laboratorul propriu de tehnică dentară face parte din conceptul integrat al Clinicii Opran încă de la înființare. Comunicarea nemijlocită între medic, tehnician și pacient permite verificarea culorii, translucidității și adaptării ocluzale fără întârzierile transmiterii către laboratoare externe.',
-      en: 'Our in-house dental laboratory is a core pillar of Opran’s 3-in-1 concept. Direct chairside communication between clinician, dental technician, and patient allows real-time shade verification and fine prosthetic adjustments without external courier delays.',
-      fr: 'Le laboratoire dentaire intégré fait partie de l’identité d’Opran depuis sa création. La présence du prothésiste sur place facilite le choix de teinte en direct et les ajustements précis sans délais d’envoi externe.',
+      ro: 'Laboratorul propriu de tehnică dentară face parte din conceptul integrat al Clinicii Stomatologice Opran încă de la înființare. Comunicarea nemijlocită între medic, tehnician și pacient, susținută de scanarea intraorală digitală trimisă direct la laborator, permite verificarea culorii, translucidității și adaptării ocluzale fără întârzierile transmiterii către laboratoare externe.',
+      en: 'Our in-house dental laboratory is a core pillar of Opran Dental Clinic’s 3-in-1 concept. Direct chairside communication between clinician, dental technician, and patient—paired with in-clinic 3D digital scanning sent straight to the lab—allows real-time shade verification without external courier delays.',
+      fr: 'Le laboratoire dentaire intégré fait partie de l’identité de la Clinique Dentaire Opran depuis sa création. La présence du prothésiste sur place, reliée au scan intra-oral numérique, facilite le choix de teinte en direct et les ajustements précis sans délais d’envoi externe.',
     },
     patientBenefits: {
       ro: [
@@ -554,17 +554,17 @@ export const TECHNOLOGIES: TechnologyItem[] = [
       ro: [
         'Fațete ceramice și coroane estetice frontale;',
         'Coroane din zirconiu și ceramică integrală;',
-        'Lucrări protetice complexe pe implanturi și reabilitări All-on-4.',
+        'Lucrări protetice complexe pe implanturi și reabilitări All-on-4 / All-on-6.',
       ],
       en: [
         'Anterior ceramic veneers and aesthetic crowns;',
         'Full-contour zirconia and all-ceramic restorations;',
-        'Implant-supported bridges and All-on-4 prosthetics.',
+        'Implant-supported bridges and All-on-4 / All-on-6 prosthetics.',
       ],
       fr: [
         'Facettes céramiques et couronnes antérieures haute esthétique ;',
         'Couronnes tout-zircone et tout-céramique ;',
-        'Bridges sur implants et réhabilitations All-on-4.',
+        'Bridges sur implants et réhabilitations All-on-4 / All-on-6.',
       ],
     },
   },
@@ -573,7 +573,7 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     procurementStatus: 'operational',
     imageSrc: '/images/clinic/gallery/calitate-1.jpg',
     isIllustrativeImage: false,
-    relatedSpecialtySlugs: ['chirurgie-orala', 'implantologie', 'endodontie', 'profilaxie-si-pedodontie'],
+    relatedSpecialtySlugs: ['chirurgie-orala', 'implantologie', 'endodontie', 'profilaxie', 'pedodontie'],
     title: {
       ro: 'Sterilizare: autoclav, baie cu ultrasunete și sigilarea instrumentarului',
       en: 'Sterilization: Autoclave, Ultrasonic Bath & Instrument Sealing',

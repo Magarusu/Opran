@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { type Locale, localizedPath } from '@/lib/i18n'
-import { NAV_LABELS, FOOTER_LABELS, CLINIC_CONTACT } from '@/data/clinic-content'
+import { NAV_LABELS, FOOTER_LABELS, CLINIC_CONTACT, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { CookieSettingsButton } from '@/components/CookieSettingsButton'
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
 
@@ -91,14 +91,16 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
                 {nav.tariffs}
               </Link>
             </li>
-            <li>
-              <Link
-                href={localizedPath(locale, '/calculator-costuri')}
-                className="hover:text-white transition-colors"
-              >
-                {nav.calculator}
-              </Link>
-            </li>
+            {SHOW_COST_CALCULATOR_LINKS && (
+              <li>
+                <Link
+                  href={localizedPath(locale, '/calculator-costuri')}
+                  className="hover:text-white transition-colors"
+                >
+                  {nav.calculator}
+                </Link>
+              </li>
+            )}
             <li>
               <Link href={localizedPath(locale, '/programari')} className="hover:text-white transition-colors">
                 {nav.bookCta}

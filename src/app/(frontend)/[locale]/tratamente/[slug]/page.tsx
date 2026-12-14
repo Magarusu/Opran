@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isValidLocale, LOCALES, localizedPath, type Locale } from '@/lib/i18n'
 import { SPECIALTIES, getSpecialtyBySlug } from '@/data/specialties'
-import { TEAM_MEMBERS } from '@/data/clinic-content'
+import { TEAM_MEMBERS, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { getTechnologyBySlug } from '@/data/technologies'
 import { PROCEDURE_VIDEOS } from '@/data/videos'
 import { ProcedureVideoCard } from '@/components/ProcedureVideoCard'
@@ -178,13 +178,15 @@ export default async function SpecialtyDetailPage({
                 <Calendar className="w-4 h-4" />
                 <span>{ui.bookBtn}</span>
               </Link>
-              <Link
-                href={localizedPath(loc, '/calculator-costuri')}
-                className="inline-flex items-center gap-2 border border-[#2E6B5A] text-[#2E6B5A] hover:bg-[#F4F7F4] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
-              >
-                <Calculator className="w-4 h-4" />
-                <span>{ui.calcBtn}</span>
-              </Link>
+              {SHOW_COST_CALCULATOR_LINKS && (
+                <Link
+                  href={localizedPath(loc, '/calculator-costuri')}
+                  className="inline-flex items-center gap-2 border border-[#2E6B5A] text-[#2E6B5A] hover:bg-[#F4F7F4] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                >
+                  <Calculator className="w-4 h-4" />
+                  <span>{ui.calcBtn}</span>
+                </Link>
+              )}
             </div>
           </div>
 

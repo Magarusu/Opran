@@ -14,5 +14,11 @@ export const redirects: NextConfig['redirects'] = async () => {
     source: '/:path((?!ie-incompatible.html$).*)', // all pages except the incompatibility page
   }
 
-  return [internetExplorerRedirect]
+  const legacySpecialtyRedirect = {
+    source: '/:locale/tratamente/profilaxie-si-pedodontie',
+    destination: '/:locale/tratamente/profilaxie',
+    permanent: false,
+  }
+
+  return [internetExplorerRedirect, legacySpecialtyRedirect]
 }

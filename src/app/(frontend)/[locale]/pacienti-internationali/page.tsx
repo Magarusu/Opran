@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-import { CLINIC_CONTACT } from '@/data/clinic-content'
+import { CLINIC_CONTACT, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { getServerSideURL } from '@/utilities/getURL'
 import {
   ArrowRight,
@@ -89,14 +89,14 @@ interface InternationalCopy {
 
 const COPY: Record<Locale, InternationalCopy> = {
   ro: {
-    metaTitle: 'Tratamente Stomatologice în România — Ghid Pacienți Internaționali | Clinica Opran',
+    metaTitle: 'Tratamente Stomatologice în România — Ghid Pacienți Internaționali | Clinica Stomatologică Opran',
     metaDescription:
       'Ghid complet pentru pacienții din Franța, Europa și diaspora: parcurs medical în 4 pași, planificarea vizitelor, recuperare, transfer Aeroport OTP și documentație medicală.',
     eyebrow: 'TURISM DENTAR · BUCUREȘTI, ROMÂNIA',
     title: 'Tratamente stomatologice în România — Ghid pentru pacienții internaționali',
     tagline: 'Sănătatea zâmbetului dumneavoastră, dincolo de granițe.',
     introParagraphs: [
-      'Clinica Opran oferă pacienților internaționali și românilor din diaspora o abordare integrată a tratamentelor stomatologice, prin experiența unei echipe multidisciplinare, tehnologii moderne și avantajele unui laborator de tehnică dentară propriu.',
+      'Clinica Stomatologică Opran oferă pacienților internaționali și românilor din diaspora o abordare integrată a tratamentelor stomatologice, prin experiența unei echipe multidisciplinare, tehnologii moderne și avantajele unui laborator de tehnică dentară propriu.',
       'De la evaluarea preliminară și planificarea vizitelor până la finalizarea tratamentului și monitorizarea ulterioară, vă sprijinim în organizarea fiecărei etape a parcursului dumneavoastră medical în București.',
     ],
     heroCtaPrimary: 'Solicită o evaluare inițială',
@@ -132,7 +132,7 @@ const COPY: Record<Locale, InternationalCopy> = {
     franceParagraphs: [
       'Activitatea profesională a dr. Radu-Eremia Opran, desfășurată atât în România, cât și în Franța, la La Crèche, reprezintă un avantaj pentru pacienții francofoni care aleg să își efectueze tratamentele stomatologice în București.',
       'Posibilitatea comunicării directe în limba franceză facilitează înțelegerea opțiunilor terapeutice, planificarea vizitelor și continuitatea relației medic–pacient.',
-      'Experiența profesională internațională și abordarea multidisciplinară a echipei Clinicii Opran contribuie la dezvoltarea unor soluții de tratament adaptate nevoilor fiecărui pacient.',
+      'Experiența profesională internațională și abordarea multidisciplinară a echipei Clinicii Stomatologice Opran contribuie la dezvoltarea unor soluții de tratament adaptate nevoilor fiecărui pacient.',
     ],
     francePortraitAlt: 'Dr. Radu-Eremia Opran — Clinica Stomatologică Opran București și Franța',
     franceCta: 'Vezi profilul profesional',
@@ -145,17 +145,17 @@ const COPY: Record<Locale, InternationalCopy> = {
       imageAlt: 'Ilustrație clinică pentru consultația de estetică dentară și protetică',
       steps: [
         'Consultație și pregătire dentară',
-        'Amprentare și realizarea lucrărilor',
+        'Scanare intraorală digitală și realizarea lucrărilor în laborator',
         'Probe și adaptare',
         'Finalizarea tratamentului',
       ],
     },
     implantVisit: {
-      title: 'Implantologie și reabilitare All-on-4',
+      title: 'Implantologie și reabilitare All-on-4 / All-on-6',
       badge: 'Două vizite succesive',
       subtitle: 'Exemplu orientativ de parcurs medical',
       image: '/images/specialties/reabilitare-all-on-4-detail.webp',
-      imageAlt: 'Ilustrație clinică pentru planificarea etapelor în implantologie și All-on-4',
+      imageAlt: 'Ilustrație clinică pentru planificarea etapelor în implantologie și All-on-4 / All-on-6',
       phases: [
         {
           label: 'Vizita 1',
@@ -186,7 +186,7 @@ const COPY: Record<Locale, InternationalCopy> = {
     ],
     travelTitle: 'Planificați călătoria în București',
     travelIntro:
-      'Clinica Opran beneficiază de o amplasare centrală, pe Strada Știrbei Vodă nr. 94, în apropierea Parcului Cișmigiu, cu acces facil la mijloacele de transport public, unități de cazare, restaurante și principalele puncte de interes ale capitalei.',
+      'Clinica Stomatologică Opran beneficiază de o amplasare centrală, pe Strada Știrbei Vodă nr. 94, în apropierea Parcului Cișmigiu, cu acces facil la mijloacele de transport public, unități de cazare, restaurante și principalele puncte de interes ale capitalei.',
     airportTitle: 'Transferul de la Aeroportul Internațional Henri Coandă (OTP)',
     airportBullets: [
       'Taxi autorizat sau servicii de transport alternativ, direct către clinică. Durata deplasării variază în funcție de trafic.',
@@ -197,8 +197,8 @@ const COPY: Record<Locale, InternationalCopy> = {
       'Zona centrală a Bucureștiului oferă numeroase opțiuni de cazare, de la hoteluri la apartamente în regim hotelier, potrivite atât pentru vizite scurte, cât și pentru perioade mai lungi de tratament.',
       'Recomandăm alegerea unei unități de cazare în apropierea clinicii și rezervarea acesteia după confirmarea calendarului medical.',
     ],
-    clinicFacadeAlt: 'Clinica Stomatologică Opran — Strada Știrbei Vodă nr. 94, București',
-    checklistTitle: 'Pregătiți-vă pentru vizita la Clinica Opran',
+    clinicFacadeAlt: 'Clinica Stomatologică Opran — Recepție și zonă de așteptare, Strada Știrbei Vodă nr. 94, București',
+    checklistTitle: 'Pregătiți-vă pentru vizita la Clinica Stomatologică Opran',
     checklistIntro:
       'Pentru o evaluare preliminară cât mai eficientă și o bună organizare a tratamentului, vă recomandăm să pregătiți:',
     checklistItems: [
@@ -215,13 +215,13 @@ const COPY: Record<Locale, InternationalCopy> = {
     downloadHref: '/downloads/opran-checklist-calatorie-ro.pdf',
     reimbursementTitle: 'Documentație medicală și rambursarea cheltuielilor',
     reimbursementParagraphs: [
-      'Clinica Opran pune la dispoziția pacienților documentele medicale și facturile detaliate aferente tratamentelor efectuate, necesare, după caz, pentru demersurile privind rambursarea cheltuielilor medicale în țara de asigurare.',
+      'Clinica Stomatologică Opran pune la dispoziția pacienților documentele medicale și facturile detaliate aferente tratamentelor efectuate, necesare, după caz, pentru demersurile privind rambursarea cheltuielilor medicale în țara de asigurare.',
       'Condițiile de eligibilitate și nivelul eventualelor rambursări depind de legislația aplicabilă, sistemul de asigurări de sănătate și polița individuală a pacientului.',
       'Recomandăm verificarea acestor condiții direct cu instituția de asigurări competentă, înainte de începerea tratamentului.',
     ],
     closingTitle: 'Primul pas către zâmbetul dumneavoastră începe înainte de călătorie',
     closingParagraphs: [
-      'Contactați echipa Clinicii Opran pentru o evaluare preliminară și pentru a descoperi opțiunile de tratament adaptate nevoilor dumneavoastră.',
+      'Contactați echipa Clinicii Stomatologice Opran pentru o evaluare preliminară și pentru a descoperi opțiunile de tratament adaptate nevoilor dumneavoastră.',
       'Împreună putem planifica vizitele medicale în București, ținând cont de obiectivele tratamentului și de timpul disponibil pentru șederea în România.',
     ],
     closingCtaPrimary: 'Solicită o evaluare inițială',
@@ -285,17 +285,17 @@ const COPY: Record<Locale, InternationalCopy> = {
       imageAlt: 'Illustrative consultation for aesthetic dentistry and ceramic prosthodontics',
       steps: [
         'Consultation & tooth preparation',
-        'Digital/precision impressions & lab fabrication',
+        '3D intraoral scanning sent directly to our dental lab',
         'Chairside try-in & shade adaptation',
         'Final bonding & delivery',
       ],
     },
     implantVisit: {
-      title: 'Implantology & All-on-4 Rehabilitation',
+      title: 'Implantology & All-on-4 / All-on-6 Rehabilitation',
       badge: 'Two successive visits',
       subtitle: 'Indicative clinical pathway example',
       image: '/images/specialties/reabilitare-all-on-4-detail.webp',
-      imageAlt: 'Illustrative consultation showing two-stage implantology and All-on-4 planning',
+      imageAlt: 'Illustrative consultation showing two-stage implantology and All-on-4 / All-on-6 planning',
       phases: [
         {
           label: 'Visit 1',
@@ -337,8 +337,8 @@ const COPY: Record<Locale, InternationalCopy> = {
       'Central Bucharest offers a wide range of hotels and serviced apartments suitable for both short single-visit treatments and multi-day surgical stays.',
       'We recommend choosing accommodation within walking or short transit distance of the clinic and confirming reservations only once your medical schedule is finalized.',
     ],
-    clinicFacadeAlt: 'Opran Dental Clinic entrance at 94 Știrbei Vodă St., central Bucharest',
-    checklistTitle: 'Prepare for Your Visit to Opran Clinic',
+    clinicFacadeAlt: 'Opran Dental Clinic reception & waiting lounge at 94 Știrbei Vodă St., central Bucharest',
+    checklistTitle: 'Prepare for Your Visit to Opran Dental Clinic',
     checklistIntro:
       'To make your preliminary evaluation and treatment coordination as smooth as possible, please prepare:',
     checklistItems: [
@@ -354,13 +354,13 @@ const COPY: Record<Locale, InternationalCopy> = {
     downloadHref: '/downloads/opran-checklist-calatorie-en.pdf',
     reimbursementTitle: 'Medical Documentation & Expense Reimbursement',
     reimbursementParagraphs: [
-      'Opran Clinic provides medical records and itemized invoices for completed treatments, which patients may need for reimbursement requests in their country of insurance.',
+      'Opran Dental Clinic provides medical records and itemized invoices for completed treatments, which patients may need for reimbursement requests in their country of insurance.',
       'Eligibility criteria and any reimbursement amounts depend on applicable legislation, your national health system, and your individual insurance policy.',
       'We recommend verifying coverage conditions directly with your insurer prior to starting treatment.',
     ],
     closingTitle: 'The First Step Toward Your Smile Begins Before You Travel',
     closingParagraphs: [
-      'Contact the Opran Clinic team for an initial evaluation and explore treatment options tailored to your goals.',
+      'Contact the Opran Dental Clinic team for an initial evaluation and explore treatment options tailored to your goals.',
       'Together, we can organize your medical visits in Bucharest around your clinical needs and available travel dates.',
     ],
     closingCtaPrimary: 'Request an Initial Evaluation',
@@ -368,14 +368,14 @@ const COPY: Record<Locale, InternationalCopy> = {
     closingCtaContact: 'Contact the Clinic',
   },
   fr: {
-    metaTitle: 'Soins Dentaires en Roumanie — Guide Patients Internationaux | Clinique Opran',
+    metaTitle: 'Soins Dentaires en Roumanie — Guide Patients Internationaux | Clinique Dentaire Opran',
     metaDescription:
       'Guide complet pour les patients venant de France, d’Europe et de l’étranger : parcours en 4 étapes, durée des séjours, prudence médicale pour le vol retour, transfert OTP et checklist.',
     eyebrow: 'TOURISME DENTAIRE · BUCAREST, ROUMANIE',
     title: 'Soins dentaires en Roumanie — Guide pour les patients internationaux',
     tagline: 'La santé de votre sourire, coordonnée au-delà des frontières.',
     introParagraphs: [
-      'La Clinique Opran propose aux patients internationaux et francophones une prise en charge dentaire intégrée, associant l’expérience d’une équipe pluridisciplinaire, l’imagerie numérique et la réactivité d’un laboratoire de prothèse intégré.',
+      'La Clinique Dentaire Opran propose aux patients internationaux et francophones une prise en charge dentaire intégrée, associant l’expérience d’une équipe pluridisciplinaire, l’imagerie numérique et la réactivité d’un laboratoire de prothèse intégré.',
       'De l’évaluation préliminaire à la planification des séjours, jusqu’à la finalisation des soins et au suivi post-opératoire, nous vous accompagnons à chaque étape à Bucarest.',
     ],
     heroCtaPrimary: 'Demander une évaluation initiale',
@@ -409,7 +409,7 @@ const COPY: Record<Locale, InternationalCopy> = {
     franceEyebrow: 'FRANCE & ROUMANIE · FRANȚA ȘI ROMÂNIA',
     franceTitle: 'Un lien professionnel entre la Roumanie et la France',
     franceParagraphs: [
-      'L’exercice clinique du Dr Radu-Eremia Opran à la fois en Roumanie et en France, à La Crèche, constitue un atout concret pour les patients francophones choisissant la Clinique Opran à Bucarest.',
+      'L’exercice clinique du Dr Radu-Eremia Opran à la fois en Roumanie et en France, à La Crèche, constitue un atout concret pour les patients francophones choisissant la Clinique Dentaire Opran à Bucarest.',
       'La communication directe en français facilite la compréhension des options thérapeutiques, l’organisation des rendez-vous et la continuité de la relation médecin–patient.',
       'L’expérience internationale et l’approche pluridisciplinaire de l’équipe permettent d’élaborer des solutions adaptées à chaque situation clinique.',
     ],
@@ -424,17 +424,17 @@ const COPY: Record<Locale, InternationalCopy> = {
       imageAlt: 'Illustration clinique d’une consultation d’esthétique et prothèse dentaire',
       steps: [
         'Consultation et préparation dentaire',
-        'Empreintes et conception au laboratoire',
+        'Scan intra-oral numérique et conception au laboratoire',
         'Essayages et adaptation de la teinte',
         'Pose définitive et finitions',
       ],
     },
     implantVisit: {
-      title: 'Implantologie et réhabilitation All-on-4',
+      title: 'Implantologie et réhabilitation All-on-4 / All-on-6',
       badge: 'Deux séjours successifs',
       subtitle: 'Exemple indicatif de parcours médical',
       image: '/images/specialties/reabilitare-all-on-4-detail.webp',
-      imageAlt: 'Illustration clinique de la planification en implantologie et All-on-4',
+      imageAlt: 'Illustration clinique de la planification en implantologie et All-on-4 / All-on-6',
       phases: [
         {
           label: 'Séjour 1',
@@ -465,7 +465,7 @@ const COPY: Record<Locale, InternationalCopy> = {
     ],
     travelTitle: 'Préparer votre venue à Bucarest',
     travelIntro:
-      'La Clinique Opran bénéficie d’un emplacement central au 94 rue Știrbei Vodă, près du Parc Cișmigiu, avec un accès direct aux transports publics, hôtels, restaurants et quartiers historiques de la capitale.',
+      'La Clinique Dentaire Opran bénéficie d’un emplacement central au 94 rue Știrbei Vodă, près du Parc Cișmigiu, avec un accès direct aux transports publics, hôtels, restaurants et quartiers historiques de la capitale.',
     airportTitle: 'Transfert depuis l’aéroport international Henri Coandă (OTP)',
     airportBullets: [
       'Taxi officiel ou service VTC directement jusqu’à la clinique. La durée du trajet varie selon la circulation.',
@@ -476,8 +476,8 @@ const COPY: Record<Locale, InternationalCopy> = {
       'Le centre de Bucarest propose un large choix d’hôtels et d’appartements hôteliers adaptés aux séjours courts comme aux prises en charge sur plusieurs jours.',
       'Nous recommandons de choisir un hébergement à proximité de la clinique et de confirmer votre réservation après validation du calendrier médical.',
     ],
-    clinicFacadeAlt: 'Façade de la Clinique Dentaire Opran — 94 rue Știrbei Vodă, Bucarest',
-    checklistTitle: 'Préparez votre visite à la Clinique Opran',
+    clinicFacadeAlt: 'Réception de la Clinique Dentaire Opran — 94 rue Știrbei Vodă, Bucarest',
+    checklistTitle: 'Préparez votre visite à la Clinique Dentaire Opran',
     checklistIntro:
       'Pour optimiser votre évaluation préliminaire et l’organisation de votre dossier, veuillez préparer :',
     checklistItems: [
@@ -493,13 +493,13 @@ const COPY: Record<Locale, InternationalCopy> = {
     downloadHref: '/downloads/opran-checklist-calatorie-fr.pdf',
     reimbursementTitle: 'Documentation médicale et remboursement des soins',
     reimbursementParagraphs: [
-      'La Clinique Opran remet aux patients les documents médicaux et factures détaillées correspondant aux actes effectués, utiles le cas échéant pour vos démarches de remboursement dans votre pays d’affiliation.',
+      'La Clinique Dentaire Opran remet aux patients les documents médicaux et factures détaillées correspondant aux actes effectués, utiles le cas échéant pour vos démarches de remboursement dans votre pays d’affiliation.',
       'Les conditions d’éligibilité et le niveau éventuel de prise en charge dépendent de la réglementation applicable, du régime d’assurance maladie et de votre contrat individuel.',
       'Nous vous recommandons de vérifier ces modalités directement auprès de votre organisme d’assurance ou mutuelle avant le début des soins.',
     ],
     closingTitle: 'Le premier pas vers votre sourire commence avant le départ',
     closingParagraphs: [
-      'Contactez l’équipe de la Clinique Opran pour solliciter une évaluation préliminaire et découvrir les options adaptées à vos objectifs.',
+      'Contactez l’équipe de la Clinique Dentaire Opran pour solliciter une évaluation préliminaire et découvrir les options adaptées à vos objectifs.',
       'Nous planifierons ensemble vos rendez-vous à Bucarest en tenant compte des exigences cliniques et de vos disponibilités de voyage.',
     ],
     closingCtaPrimary: 'Demander une évaluation initiale',
@@ -778,7 +778,7 @@ export default async function InternationalPatientsPage({
             <div className="lg:col-span-4 rounded-md overflow-hidden border border-slate-200 bg-white flex flex-col">
               <div className="relative aspect-[4/3] bg-slate-100">
                 <img
-                  src="/images/clinic/gallery/fatada.jpg"
+                  src="/images/clinic/gallery/calitate-2.jpg"
                   alt={c.clinicFacadeAlt}
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -898,13 +898,15 @@ export default async function InternationalPatientsPage({
               <span>{c.closingCtaPrimary}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href={localizedPath(loc, '/calculator-costuri')}
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
-            >
-              <Calculator className="w-4 h-4" />
-              <span>{c.closingCtaSecondary}</span>
-            </Link>
+            {SHOW_COST_CALCULATOR_LINKS && (
+              <Link
+                href={localizedPath(loc, '/calculator-costuri')}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              >
+                <Calculator className="w-4 h-4" />
+                <span>{c.closingCtaSecondary}</span>
+              </Link>
+            )}
             <Link
               href={localizedPath(loc, '/contact')}
               className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"

@@ -23,14 +23,14 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
     posterSrc: '/images/videos/all-on-4-poster.jpg',
     durationLabel: '0:20',
     title: {
-      ro: '01. Reabilitarea All-on-4: de la diagnostic la lucrarea definitivă',
-      en: '01. All-on-4 Full-Arch Rehabilitation: From Diagnostics to Final Bridge',
-      fr: '01. Réhabilitation All-on-4 : du diagnostic au bridge définitif',
+      ro: '01. Reabilitarea All-on-4 / All-on-6: de la diagnostic la lucrarea definitivă',
+      en: '01. All-on-4 / All-on-6 Full-Arch Rehabilitation: From Diagnostics to Final Bridge',
+      fr: '01. Réhabilitation All-on-4 / All-on-6 : du diagnostic au bridge définitif',
     },
     subtitle: {
-      ro: 'Etapele refacerii complete a unei arcade dentare pe 4 implanturi.',
-      en: 'Step-by-step overview of restoring an entire dental arch on four implants.',
-      fr: 'Les étapes de la restauration complète d’une arcade sur quatre implants.',
+      ro: 'Etapele refacerii complete a unei arcade dentare pe 4 sau 6 implanturi.',
+      en: 'Step-by-step overview of restoring an entire dental arch on 4 or 6 implants.',
+      fr: 'Les étapes de la restauration complète d’une arcade sur 4 ou 6 implants.',
     },
     illustrativeLabel: {
       ro: 'Material ilustrativ cu rol explicativ',
@@ -41,11 +41,11 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
       ro: [
         {
           stage: 'Etapa 1 — Evaluare și planificare 3D',
-          text: 'Analiza volumului osos și stabilirea axelor optime pentru cele patru implanturi.',
+          text: 'Analiza volumului osos și stabilirea axelor optime pentru cele 4 sau 6 implanturi.',
         },
         {
           stage: 'Etapa 2 — Inserarea implanturilor și a bonturilor',
-          text: 'Plasarea a două implanturi anterioare drepte și a două posterioare înclinate pentru stabilitate maximă.',
+          text: 'Plasarea implanturilor anterioare și posterioare poziționate strategic pentru stabilitate maximă.',
         },
         {
           stage: 'Etapa 3 — Lucrarea protetică fixă',
@@ -55,11 +55,11 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
       en: [
         {
           stage: 'Step 1 — 3D Evaluation & Planning',
-          text: 'Assessment of jawbone anatomy and precise axis planning for four strategic implant positions.',
+          text: 'Assessment of jawbone anatomy and precise axis planning for 4 or 6 strategic implant positions.',
         },
         {
           stage: 'Step 2 — Implant & Multi-Unit Abutment Placement',
-          text: 'Two straight anterior implants and two tilted posterior implants maximize existing bone support.',
+          text: 'Strategic anterior and posterior implants maximize existing bone support for fixed stability.',
         },
         {
           stage: 'Step 3 — Fixed Full-Arch Prosthesis',
@@ -69,11 +69,11 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
       fr: [
         {
           stage: 'Étape 1 — Bilan et planification 3D',
-          text: 'Évaluation du volume osseux et définition des axes optimaux pour les quatre implants.',
+          text: 'Évaluation du volume osseux et définition des axes optimaux pour les 4 ou 6 implants.',
         },
         {
           stage: 'Étape 2 — Pose des implants et des piliers',
-          text: 'Deux implants antérieurs droits et deux implants postérieurs inclinés optimisent l’ancrage osseux.',
+          text: 'Pose d’implants antérieurs et postérieurs positionnés stratégiquement pour une stabilité optimale.',
         },
         {
           stage: 'Étape 3 — Prothèse fixe complète',
@@ -82,9 +82,9 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
       ],
     },
     transcript: {
-      ro: 'Transcriere text: Reabilitarea All-on-4 permite refacerea completă a unei arcade dentare cu ajutorul a patru implanturi poziționate strategic. În prima etapă se realizează diagnosticul clinic și imagistic și planificarea poziției implanturilor. În a doua etapă se inserează două implanturi în zona anterioară și două implanturi înclinate în zona posterioară, cu bonturile protetice aferente. În a treia etapă, după perioada de vindecare și integrare osoasă, lucrarea protetică definitivă este fixată pe implanturi, redând funcționalitatea masticației și estetica zâmbetului.',
-      en: 'Text transcript: All-on-4 rehabilitation restores a full dental arch using four strategically positioned implants. First, clinical and imaging diagnostics determine the bone structure and implant axes. Second, two straight anterior implants and two tilted posterior implants are placed along with precision abutments. Third, following osseointegration, the custom fixed full-arch bridge is secured onto the implants, restoring chewing function and natural smile aesthetics.',
-      fr: 'Transcription texte : La réhabilitation All-on-4 permet de restaurer une arcade complète à l’aide de quatre implants positionnés de manière stratégique. La première phase comprend le bilan clinique et radiologique ainsi que la planification. La deuxième phase consiste à poser deux implants antérieurs droits et deux implants postérieurs inclinés munis de leurs piliers. Enfin, après la cicatrisation osseuse, le bridge définitif sur mesure est fixé sur les implants, rétablissant confort masticatoire et harmonie du sourire.',
+      ro: 'Transcriere text: Reabilitarea All-on-4 / All-on-6 permite refacerea completă a unei arcade dentare cu ajutorul a patru sau șase implanturi poziționate strategic. În prima etapă se realizează diagnosticul clinic și imagistic și planificarea poziției implanturilor. În a doua etapă se inserează implanturile în zona anterioară și posterioară, cu bonturile protetice aferente. În a treia etapă, după perioada de vindecare și integrare osoasă, lucrarea protetică definitivă este fixată pe implanturi, redând funcționalitatea masticației și estetica zâmbetului.',
+      en: 'Text transcript: All-on-4 / All-on-6 rehabilitation restores a full dental arch using 4 or 6 strategically positioned implants. First, clinical and imaging diagnostics determine the bone structure and implant axes. Second, anterior and posterior implants are placed along with precision abutments. Third, following osseointegration, the custom fixed full-arch bridge is secured onto the implants, restoring chewing function and natural smile aesthetics.',
+      fr: 'Transcription texte : La réhabilitation All-on-4 / All-on-6 permet de restaurer une arcade complète à l’aide de 4 ou 6 implants positionnés de manière stratégique. La première phase comprend le bilan clinique et radiologique ainsi que la planification. La deuxième phase consiste à poser les implants antérieurs et postérieurs munis de leurs piliers. Enfin, après la cicatrisation osseuse, le bridge définitif sur mesure est fixé sur les implants, rétablissant confort masticatoire et harmonie du sourire.',
     },
   },
   {
@@ -167,14 +167,14 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
     posterSrc: '/images/videos/endodontie-microscop-poster.jpg',
     durationLabel: '0:20',
     title: {
-      ro: '03. Tratamentul de canal la microscop',
-      en: '03. Microscope-Assisted Root Canal Treatment',
-      fr: '03. Traitement endodontique sous microscope',
+      ro: '03. Tratamentul de canal: motor endodontic și injectare gutapercă la cald',
+      en: '03. Root Canal Treatment: Endodontic Motor & Warm Gutta-Percha Obturation',
+      fr: '03. Traitement endodontique : moteur endodontique et gutta-percha à chaud',
     },
     subtitle: {
-      ro: 'Curățarea, dezinfectarea și sigilarea tridimensională a canalelor radiculare.',
-      en: 'Cleaning, disinfection, and 3D sealing of the root canal system.',
-      fr: 'Nettoyage, désinfection et obturation tridimensionnelle des canaux radiculaires.',
+      ro: 'Curățarea cu motor endodontic, dezinfectarea și sigilarea tridimensională cu gutapercă la cald.',
+      en: 'Precision canal shaping, disinfection, and 3D warm gutta-percha obturation.',
+      fr: 'Mise en forme au moteur endodontique, désinfection et obturation 3D à la gutta-percha à chaud.',
     },
     illustrativeLabel: {
       ro: 'Material ilustrativ cu rol explicativ',
@@ -184,51 +184,51 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
     steps: {
       ro: [
         {
-          stage: 'Etapa 1 — Identificarea anatomiei canalelor',
-          text: 'Localizarea tuturor canalelor radiculare și a ramificațiilor fine sub magnificare.',
+          stage: 'Etapa 1 — Diagnostic și acces la camera pulpară',
+          text: 'Identificarea țesutului pulpar inflamat și localizarea tuturor canalelor radiculare.',
         },
         {
-          stage: 'Etapa 2 — Instrumentare și irigare controlată',
-          text: 'Îndepărtarea țesutului inflamat sau infectat și dezinfectarea completă a sistemului canalar.',
+          stage: 'Etapa 2 — Instrumentare cu motor endodontic și irigare',
+          text: 'Curățarea mecanică precisă a canalelor și dezinfectarea completă a sistemului radicular.',
         },
         {
-          stage: 'Etapa 3 — Obturare tridimensională și refacere coronară',
-          text: 'Sigilarea etanșă a canalelor cu gutapercă și protejarea dintelui prin obturație sau coroană.',
+          stage: 'Etapa 3 — Injectare gutapercă la cald și refacere coronară',
+          text: 'Sigilarea etanșă tridimensională a canalelor cu gutapercă la cald și restaurarea dintelui.',
         },
       ],
       en: [
         {
-          stage: 'Step 1 — Magnified Canal Localization',
-          text: 'Identifying fine root canals and anatomical variations under high magnification and coaxial light.',
+          stage: 'Step 1 — Diagnosis & Pulp Access',
+          text: 'Locating inflamed pulp tissue and mapping every root canal pathway.',
         },
         {
-          stage: 'Step 2 — Precision Shaping & Disinfection',
-          text: 'Removing inflamed or infected pulp tissue and thoroughly disinfecting the canal network.',
+          stage: 'Step 2 — Endodontic Motor Shaping & Irrigation',
+          text: 'Precision rotary cleaning inside the root canals and thorough antiseptic disinfection.',
         },
         {
-          stage: 'Step 3 — 3D Sealing & Coronal Restoration',
-          text: 'Hermetic 3D obturation with warm gutta-percha and protective coronal restoration of the tooth.',
+          stage: 'Step 3 — Warm Gutta-Percha Injection & Restoration',
+          text: 'Hermetic 3D obturation with warm gutta-percha followed by protective tooth restoration.',
         },
       ],
       fr: [
         {
-          stage: 'Étape 1 — Repérage canalaire sous grossissement',
-          text: 'Identification précise des canaux radiculaires et de leurs ramifications.',
+          stage: 'Étape 1 — Diagnostic et accès pulpaire',
+          text: 'Identification de l’inflammation pulpaire et repérage des canaux radiculaires.',
         },
         {
-          stage: 'Étape 2 — Mise en forme et désinfection',
-          text: 'Élimination du tissu pulpaire infecté et irrigation désinfectante complète.',
+          stage: 'Étape 2 — Mise en forme au moteur endodontique',
+          text: 'Nettoyage mécanique précis des canaux et irrigation antiseptique complète.',
         },
         {
-          stage: 'Étape 3 — Obturation 3D et reconstitution',
-          text: 'Scellement tridimensionnel à la gutta-percha et protection coronaire durable de la dent.',
+          stage: 'Étape 3 — Injection de gutta-percha à chaud et restauration',
+          text: 'Obturation 3D étanche à la gutta-percha à chaud puis reconstitution protectrice de la dent.',
         },
       ],
     },
     transcript: {
-      ro: 'Transcriere text: Tratamentul endodontic urmărește salvarea dintelui natural atunci când pulpa dentară este afectată. Utilizarea magnificării permite vizualizarea detaliilor anatomice fine ale canalelor radiculare. După curățarea mecanică și dezinfectarea în profunzime, canalele sunt obturate tridimensional cu gutapercă pentru a preveni reinfectarea, iar dintele este refăcut coronar.',
-      en: 'Text transcript: Endodontic therapy aims to save a natural tooth when the dental pulp becomes inflamed or infected. High magnification allows the specialist to locate fine canal anatomy. After precision shaping and thorough disinfection, the canals are hermetically sealed in 3D with gutta-percha and the tooth crown is restored.',
-      fr: 'Transcription texte : Le traitement endodontique vise à conserver la dent naturelle lorsque la pulpe est atteinte. Le travail sous grossissement permet d’identifier l’anatomie canalaire fine. Après mise en forme et désinfection, les canaux sont obturés en trois dimensions à la gutta-percha puis la dent est reconstituée.',
+      ro: 'Transcriere text: Tratamentul endodontic urmărește salvarea dintelui natural atunci când pulpa dentară este inflamată sau infectată. După izolarea dintelui și accesul în camera pulpară, canalele radiculare sunt instrumentate cu motorul endodontic și dezinfectate în profunzime. În etapa finală, sistemul de injectare a gutapercii la cald sigilează tridimensional și etanș canalele pentru a preveni reinfectarea, iar dintele este refăcut coronar.',
+      en: 'Text transcript: Endodontic therapy preserves a natural tooth when the pulp is inflamed or infected. After opening the pulp chamber, the root canals are shaped precisely with a rotary endodontic motor and thoroughly disinfected. Finally, a warm gutta-percha injection system seals the root canals in 3D to prevent reinfection, and the crown is restored.',
+      fr: 'Transcription texte : Le traitement endodontique vise à conserver la dent naturelle lorsque la pulpe est enflammée ou infectée. Après ouverture de la chambre pulpaire, les canaux sont préparés avec précision au moteur endodontique et désinfectés. Enfin, le système d’injection de gutta-percha à chaud assure une obturation tridimensionnelle étanche avant la reconstitution de la dent.',
     },
   },
   {
@@ -328,8 +328,8 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
     steps: {
       ro: [
         {
-          stage: 'Etapa 1 — Diagnostic ortodontic și amprentare',
-          text: 'Analiza înghesuirilor sau spațierilor dentare și planificarea deplasărilor secvențiale.',
+          stage: 'Etapa 1 — Diagnostic ortodontic și scanare 3D',
+          text: 'Analiza înghesuirilor sau spațierilor dentare prin scanare intraorală digitală și planificarea deplasărilor secvențiale.',
         },
         {
           stage: 'Etapa 2 — Purtarea seriei de alignere',

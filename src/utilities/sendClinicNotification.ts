@@ -27,7 +27,7 @@ export async function sendClinicNotification(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: `Clinica Opran Website <${fromAddress}>`,
+          from: `Clinica Stomatologică Opran Website <${fromAddress}>`,
           to: [recipient],
           subject: payload.subject,
           text: payload.summaryLines.join('\n'),

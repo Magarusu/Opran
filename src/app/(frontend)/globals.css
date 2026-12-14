@@ -54,6 +54,20 @@
   .clinic-triangle-top {
     clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 100%, 0 100%);
   }
+  .hero-triptych {
+    height: auto;
+  }
+  .hero-overlay-band {
+    margin-top: 0;
+  }
+  @media (min-width: 48rem) {
+    .hero-triptych {
+      height: clamp(640px, min(41vw, 80vh), 1500px);
+    }
+    .hero-overlay-band {
+      margin-top: calc(-1 * clamp(200px, min(12vw, 22vh), 320px));
+    }
+  }
   .container {
     width: 100%;
     margin-inline: auto;

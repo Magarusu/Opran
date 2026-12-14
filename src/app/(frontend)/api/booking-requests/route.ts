@@ -69,7 +69,7 @@ export async function POST(request: Request) {
     await sendClinicNotification({
       type: 'booking_request',
       referenceCode,
-      subject: `[Clinica Opran] Solicitare programare ${referenceCode} — ${patientName}`,
+      subject: `[Clinica Stomatologică Opran] Solicitare programare ${referenceCode} — ${patientName}`,
       summaryLines: [
         `Cod referință: ${referenceCode}`,
         `Tip: ${consultationType === 'video' ? 'Consultație video online' : 'Vizită în clinică'}`,

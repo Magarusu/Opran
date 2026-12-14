@@ -39,7 +39,7 @@ const COPY: Record<
   }
 > = {
   ro: {
-    badge: 'PROGRAMĂRI & EVALUARE PRELIMINARĂ • CLINICA OPRAN',
+    badge: 'PROGRAMĂRI & EVALUARE PRELIMINARĂ • CLINICA STOMATOLOGICĂ OPRAN',
     title: 'Solicită o programare sau o evaluare inițială',
     subtitle:
       'Alegeți consultația în clinică la București sau o evaluare preliminară la distanță. Recepția vă contactează pentru confirmarea intervalului.',
@@ -62,14 +62,14 @@ const COPY: Record<
     submittingBtn: 'Se transmite...',
     successTitle: 'Solicitare înregistrată',
     successBody:
-      'Echipa Clinicii Opran (+40 721 842 904, L–V 09:00–20:00) a primit solicitarea dvs. și vă va contacta pentru confirmarea finală a intervalului.',
+      'Echipa Clinicii Stomatologice Opran (+40 721 842 904, L–V 09:00–20:00) a primit solicitarea dvs. și vă va contacta pentru confirmarea finală a intervalului.',
     videoLinkNote:
       'Pentru evaluările preliminare la distanță, un membru al echipei vă contactează telefonic sau pe e-mail pentru coordonarea documentelor și a etapelor următoare.',
     resetBtn: 'Trimite o altă solicitare',
     errorMsg: 'Vă rugăm să completați toate câmpurile obligatorii și acordul GDPR.',
   },
   en: {
-    badge: 'APPOINTMENTS & INITIAL EVALUATION • OPRAN CLINIC',
+    badge: 'APPOINTMENTS & INITIAL EVALUATION • OPRAN DENTAL CLINIC',
     title: 'Request an Appointment or Initial Evaluation',
     subtitle:
       'Choose an in-clinic visit in Bucharest or a remote preliminary evaluation. Our reception team confirms every slot promptly.',
@@ -92,14 +92,14 @@ const COPY: Record<
     submittingBtn: 'Sending...',
     successTitle: 'Request Recorded',
     successBody:
-      'Opran Clinic (+40 721 842 904, Mon–Fri 09:00–20:00) has received your request and will confirm the next steps shortly.',
+      'Opran Dental Clinic (+40 721 842 904, Mon–Fri 09:00–20:00) has received your request and will confirm the next steps shortly.',
     videoLinkNote:
       'For remote preliminary evaluations, our clinical coordination team will reach out by email or phone to review your information and guide the next steps.',
     resetBtn: 'Submit another request',
     errorMsg: 'Please complete all required contact fields and accept the GDPR consent.',
   },
   fr: {
-    badge: 'RENDEZ-VOUS & ÉVALUATION INITIALE • CLINIQUE OPRAN',
+    badge: 'RENDEZ-VOUS & ÉVALUATION INITIALE • CLINIQUE DENTAIRE OPRAN',
     title: 'Demander un rendez-vous ou une évaluation initiale',
     subtitle:
       'Choisissez une consultation à Bucarest ou une évaluation préliminaire à distance pour préparer votre séjour. Notre réception vous recontacte rapidement.',
@@ -122,7 +122,7 @@ const COPY: Record<
     submittingBtn: 'Envoi en cours...',
     successTitle: 'Demande enregistrée',
     successBody:
-      'La Clinique Opran (+40 721 842 904, Lun–Ven 09h00–20h00) a bien reçu votre demande et vous recontactera pour confirmer les suites.',
+      'La Clinique Dentaire Opran (+40 721 842 904, Lun–Ven 09h00–20h00) a bien reçu votre demande et vous recontactera pour confirmer les suites.',
     videoLinkNote:
       'Pour les évaluations préliminaires à distance, notre équipe vous contacte par e-mail ou téléphone afin de coordonner l’étude de votre dossier.',
     resetBtn: 'Envoyer une autre demande',

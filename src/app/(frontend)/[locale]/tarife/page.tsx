@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-import { TARIFF_CATALOG } from '@/data/clinic-content'
+import { TARIFF_CATALOG, SHOW_TARIFF_EUR, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { Calculator, Info } from 'lucide-react'
 
 const COPY: Record<
@@ -36,7 +36,7 @@ const COPY: Record<
     eyebrow: '2026 FEE SCHEDULE • OPRAN DENTAL CLINIC',
     title: '2026 Dental Treatment Fees',
     subtitle:
-      'Official clinic price list across all 10 dental specialties. International patients receive a personalized written treatment plan following evaluation.',
+      'Official clinic price list across all dental specialties. International patients receive a personalized written treatment plan following evaluation.',
     noticeLines: [
       'The displayed fees represent the clinic’s prices for individual dental procedures. The total cost of treatment may vary depending on case complexity, required diagnostic investigations, materials used, and each patient’s clinical specifics.',
       'Your individualized treatment plan and associated costs will be established following the consultation and communicated clearly before treatment begins.',
@@ -50,7 +50,7 @@ const COPY: Record<
     eyebrow: 'GRILLE TARIFAIRE 2026 • CLINIQUE DENTAIRE OPRAN',
     title: 'Tarifs des Soins Dentaires 2026',
     subtitle:
-      'Grille officielle de la clinique couvrant nos 10 spécialités. Un devis détaillé est remis après examen clinique.',
+      'Grille officielle de la clinique couvrant toutes nos spécialités. Un devis détaillé est remis après examen clinique.',
     noticeLines: [
       'Les tarifs affichés correspondent aux prix pratiqués par la clinique pour les actes dentaires individuels. Le coût total du traitement peut varier selon la complexité du cas, les examens nécessaires, les matériaux utilisés et les particularités cliniques de chaque patient.',
       'Le plan de traitement individualisé et les coûts associés sont établis à l’issue de la consultation et communiqués au patient avant le début des soins.',
@@ -103,7 +103,9 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
                     <tr className="bg-[#F4F7F4] text-[#2E6B5A] text-xs uppercase tracking-wider">
                       <th className="p-3.5 font-semibold">{c.colProc}</th>
                       <th className="p-3.5 font-semibold text-right w-40">{c.colRon}</th>
-                      <th className="p-3.5 font-semibold text-right w-36">{c.colEur}</th>
+                      {SHOW_TARIFF_EUR && (
+                        <th className="p-3.5 font-semibold text-right w-36">{c.colEur}</th>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
@@ -111,11 +113,15 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
                       <tr key={r.id} className="border-t border-slate-200 hover:bg-[#F4F7F4]/40">
                         <td className="p-3.5 font-medium text-slate-900">{r.name[loc]}</td>
                         <td className="p-3.5 text-right font-semibold text-[#2E6B5A] whitespace-nowrap">
-                          {r.priceLabel}
+                          {!SHOW_TARIFF_EUR && r.priceLabel.includes('EUR')
+                            ? `${r.unitPriceRon.toLocaleString('ro-RO')} lei`
+                            : r.priceLabel}
                         </td>
-                        <td className="p-3.5 text-right text-slate-600 whitespace-nowrap">
-                          {r.priceLabel.includes('EUR') ? r.priceLabel : `~€${r.unitPriceEur}`}
-                        </td>
+                        {SHOW_TARIFF_EUR && (
+                          <td className="p-3.5 text-right text-slate-600 whitespace-nowrap">
+                            {r.priceLabel.includes('EUR') ? r.priceLabel : `~€${r.unitPriceEur}`}
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -125,15 +131,17 @@ export default async function TariffsPage({ params }: { params: Promise<{ locale
           })}
         </div>
 
-        <div>
-          <Link
-            href={localizedPath(loc, '/calculator-costuri')}
-            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
-          >
-            <Calculator className="w-4 h-4" />
-            <span>{c.cta}</span>
-          </Link>
-        </div>
+        {SHOW_COST_CALCULATOR_LINKS && (
+          <div>
+            <Link
+              href={localizedPath(loc, '/calculator-costuri')}
+              className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>{c.cta}</span>
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   )

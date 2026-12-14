@@ -7,7 +7,7 @@ import { TeamGrid } from '@/components/TeamGrid'
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
   ro: {
     eyebrow: 'ECHIPĂ MULTIDISCIPLINARĂ • 8 MEDICI',
-    title: 'Echipa Medicală Clinica Opran',
+    title: 'Echipa Medicală Clinica Stomatologică Opran',
     subtitle:
       'Echipă multidisciplinară de 8 medici. Toți medicii clinicii asigură consultații în română și engleză, iar Dr. Radu-Eremia Opran asigură consultații și în franceză și spaniolă, cu practică activă atât în România, cât și în Franța.',
   },

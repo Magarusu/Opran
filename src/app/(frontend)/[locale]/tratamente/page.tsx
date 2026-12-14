@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { SPECIALTIES } from '@/data/specialties'
+import { SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { SpecialtyCard } from '@/components/SpecialtyCard'
 import { ArrowRight } from 'lucide-react'
 
@@ -25,7 +26,7 @@ const COPY: Record<
   }
 > = {
   ro: {
-    eyebrow: 'TRATAMENTE STOMATOLOGICE • 9 SPECIALITĂȚI DEDICATE',
+    eyebrow: 'TRATAMENTE STOMATOLOGICE • 10 SPECIALITĂȚI DEDICATE',
     title: 'Specialități Clinice & Planuri de Tratament',
     subtitle:
       'Fiecare specialitate dispune de explicații detaliate, etape clinice, indicații și limite, medici dedicați și opțiune directă de programare.',
@@ -37,12 +38,12 @@ const COPY: Record<
     explore: 'Vezi detalii tratament',
     ctaTitle: 'Nu sunteți sigur ce tratament vi se potrivește?',
     ctaBody:
-      'Puteți estima orientativ costurile pornind de la nevoia dvs. sau puteți solicita o consultație în clinică ori o evaluare preliminară la distanță.',
+      'Solicitați o consultație în clinică sau o evaluare preliminară la distanță cu echipa Clinicii Stomatologice Opran.',
     bookBtn: 'Solicită o evaluare / Programare',
     calcBtn: 'Calculator orientativ costuri',
   },
   en: {
-    eyebrow: 'DENTAL TREATMENTS • 9 DEDICATED SPECIALTIES',
+    eyebrow: 'DENTAL TREATMENTS • 10 DEDICATED SPECIALTIES',
     title: 'Clinical Specialties & Individualized Care',
     subtitle:
       'Explore each dental specialty with clear patient explanations, treatment stages, indications, limitations, assigned doctors, and direct booking.',
@@ -54,12 +55,12 @@ const COPY: Record<
     explore: 'View specialty details',
     ctaTitle: 'Unsure which treatment suits your situation?',
     ctaBody:
-      'Start from your dental goal in our Cost Estimator or request an in-clinic consultation or remote preliminary evaluation.',
+      'Request an in-clinic consultation or a remote preliminary evaluation with the Opran Dental Clinic team.',
     bookBtn: 'Request an Evaluation / Book',
     calcBtn: 'Cost Estimator',
   },
   fr: {
-    eyebrow: 'TRAITEMENTS DENTAIRES • 9 SPÉCIALITÉS DÉDIÉES',
+    eyebrow: 'TRAITEMENTS DENTAIRES • 10 SPÉCIALITÉS DÉDIÉES',
     title: 'Nos Spécialités Cliniques',
     subtitle:
       'Découvrez chaque spécialité avec ses explications claires, les étapes du soin, les indications et limites, les praticiens référents et la prise de rendez-vous.',
@@ -71,7 +72,7 @@ const COPY: Record<
     explore: 'Découvrir le traitement',
     ctaTitle: 'Vous hésitez sur le soin adapté à votre situation ?',
     ctaBody:
-      'Simulez un budget indicatif selon votre besoin ou sollicitez une consultation au cabinet ou une évaluation préliminaire à distance.',
+      'Sollicitez une consultation au cabinet ou une évaluation préliminaire à distance avec l’équipe de la Clinique Dentaire Opran.',
     bookBtn: 'Demander une évaluation / RDV',
     calcBtn: 'Simulateur de coût',
   },
@@ -141,12 +142,14 @@ export default async function TreatmentsHubPage({
               <span>{c.bookBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href={localizedPath(loc, '/calculator-costuri')}
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
-            >
-              <span>{c.calcBtn}</span>
-            </Link>
+            {SHOW_COST_CALCULATOR_LINKS && (
+              <Link
+                href={localizedPath(loc, '/calculator-costuri')}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              >
+                <span>{c.calcBtn}</span>
+              </Link>
+            )}
           </div>
         </section>
       </div>

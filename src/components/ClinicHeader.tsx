@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LOCALES, LOCALE_LABELS, type Locale, localizedPath } from '@/lib/i18n'
-import { NAV_LABELS, CLINIC_CONTACT } from '@/data/clinic-content'
+import { NAV_LABELS, CLINIC_CONTACT, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { SPECIALTIES } from '@/data/specialties'
 import { TECHNOLOGIES } from '@/data/technologies'
 import { MivHeaderBand } from './MivHeaderBand'
@@ -103,14 +103,18 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
             </div>
 
             <div className="flex items-center gap-3">
-              <Link
-                href={localizedPath(locale, '/calculator-costuri')}
-                className="hidden sm:inline-flex items-center gap-1 text-slate-200 hover:text-[#CBE5DA] transition-colors"
-              >
-                <Calculator className="w-3.5 h-3.5 text-[#CBE5DA]" />
-                <span>{t.calculator}</span>
-              </Link>
-              <span className="hidden sm:inline text-white/25">|</span>
+              {SHOW_COST_CALCULATOR_LINKS && (
+                <>
+                  <Link
+                    href={localizedPath(locale, '/calculator-costuri')}
+                    className="hidden sm:inline-flex items-center gap-1 text-slate-200 hover:text-[#CBE5DA] transition-colors"
+                  >
+                    <Calculator className="w-3.5 h-3.5 text-[#CBE5DA]" />
+                    <span>{t.calculator}</span>
+                  </Link>
+                  <span className="hidden sm:inline text-white/25">|</span>
+                </>
+              )}
               {/* Language Switcher RO / EN / FR */}
               <div className="flex items-center gap-1" role="group" aria-label="Language switcher">
                 {LOCALES.map((loc) => (
@@ -146,8 +150,8 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
               />
             </span>
             <div className="leading-tight">
-              <span className="block text-sm font-semibold tracking-wide text-white uppercase whitespace-nowrap">
-                Clinica Opran
+              <span className="block text-xs sm:text-[13px] font-semibold tracking-wide text-white uppercase whitespace-nowrap">
+                {brand.alt}
               </span>
               <span className="block text-[10px] tracking-[0.14em] text-[#CBE5DA] uppercase whitespace-nowrap">
                 {brand.city}
@@ -156,7 +160,7 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
           </Link>
 
           {/* Desktop Nav (9 Main Items with Dropdowns on Tratamente & Tehnologie) */}
-          <nav className="hidden xl:flex items-center gap-2.5 2xl:gap-4 text-[12.5px] font-medium">
+          <nav className="hidden xl:flex items-center gap-2 2xl:gap-3.5 text-[12px] font-medium">
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
@@ -326,13 +330,15 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
                 )
               })}
               <div className="pt-2 mt-2 border-t border-white/10 flex flex-col gap-2">
-                <Link
-                  href={localizedPath(locale, '/calculator-costuri')}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2.5 px-4 rounded bg-white/10 text-white text-sm font-medium text-center"
-                >
-                  {t.calculator}
-                </Link>
+                {SHOW_COST_CALCULATOR_LINKS && (
+                  <Link
+                    href={localizedPath(locale, '/calculator-costuri')}
+                    onClick={() => setMobileOpen(false)}
+                    className="py-2.5 px-4 rounded bg-white/10 text-white text-sm font-medium text-center"
+                  >
+                    {t.calculator}
+                  </Link>
+                )}
                 <Link
                   href={localizedPath(locale, '/programari')}
                   onClick={() => setMobileOpen(false)}

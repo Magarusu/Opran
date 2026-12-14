@@ -43,7 +43,7 @@ export const PRIVACY_POLICY: Record<Locale, LegalDocument> = {
         heading: '3. Temeiul juridic și protecția datelor privind sănătatea',
         paragraphs: [
           'Prelucrarea se întemeiază pe consimțământul dvs. explicit (art. 6 alin. (1) lit. a) și art. 9 alin. (2) lit. a) GDPR), pe demersurile precontractuale la cererea pacientului (art. 6 alin. (1) lit. b) GDPR) și pe obligațiile legale din domeniul sănătății.',
-          'Clinica Opran aplică o politică strictă de separare a datelor: nicio informație privind starea de sănătate, conținutul formularelor, procedurile selectate în calculatorul de costuri sau detaliile programărilor nu este transmisă către platforme de publicitate (Google Ads, Meta / Facebook / Instagram) și nu este utilizată pentru remarketing medical.',
+          'Clinica Stomatologică Opran aplică o politică strictă de separare a datelor: nicio informație privind starea de sănătate, conținutul formularelor, procedurile selectate în calculatorul de costuri sau detaliile programărilor nu este transmisă către platforme de publicitate (Google Ads, Meta / Facebook / Instagram) și nu este utilizată pentru remarketing medical.',
         ],
       },
       {

@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     await sendClinicNotification({
       type: 'quote_request',
       referenceCode,
-      subject: `[Clinica Opran] Solicitare estimare costuri ${referenceCode} — ${patientName}`,
+      subject: `[Clinica Stomatologică Opran] Solicitare estimare costuri ${referenceCode} — ${patientName}`,
       summaryLines: [
         `Cod referință: ${referenceCode}`,
         `Mod calculator: ${mode}${selectedNeed ? ` (${selectedNeed})` : ''}`,

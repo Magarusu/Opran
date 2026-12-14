@@ -63,14 +63,14 @@ const NEED_SCENARIOS: NeedScenario[] = [
   {
     id: 'full-rehab',
     title: {
-      ro: 'Doresc o reabilitare dentară completă (All-on-4)',
-      en: 'I need a full-arch restoration (All-on-4)',
-      fr: 'Je souhaite une réhabilitation complète (All-on-4)',
+      ro: 'Doresc o reabilitare dentară completă (All-on-4 / All-on-6)',
+      en: 'I need a full-arch restoration (All-on-4 / All-on-6)',
+      fr: 'Je souhaite une réhabilitation complète (All-on-4 / All-on-6)',
     },
     description: {
-      ro: 'Consultație + lucrare protetică fixă pe 4 implanturi (infrastructură Titan & zirconiu).',
-      en: 'Consultation + full-arch fixed bridge on 4 implants (Titanium bar & zirconia).',
-      fr: 'Consultation + bridge fixe complet sur 4 implants (armature Titane & zircone).',
+      ro: 'Consultație + lucrare protetică fixă pe 4 sau 6 implanturi (infrastructură Titan & zirconiu).',
+      en: 'Consultation + full-arch fixed bridge on 4 or 6 implants (Titanium bar & zirconia).',
+      fr: 'Consultation + bridge fixe complet sur 4 ou 6 implants (armature Titane & zircone).',
     },
     presetQuantities: {
       consultatie: 1,
@@ -161,7 +161,7 @@ const COPY: Record<
   }
 > = {
   ro: {
-    badge: 'CALCULATOR ORIENTATIV • TARIFE 2026 CLINICA OPRAN',
+    badge: 'CALCULATOR ORIENTATIV • TARIFE 2026 CLINICA STOMATOLOGICĂ OPRAN',
     title: 'Calculator orientativ de costuri',
     subtitle:
       'Alegeți pornind de la nevoia dvs. sau selectați procedurile individuale pentru o estimare orientativă în lei și euro. Estimarea nu înlocuiește consultația medicală.',
@@ -187,7 +187,7 @@ const COPY: Record<
     submittingBtn: 'Se transmite...',
     successTitle: 'Solicitare înregistrată',
     successBody:
-      'Recepția Clinicii Opran a preluat estimarea dvs. orientativă și vă va contacta pentru programarea consultației sau evaluarea preliminară.',
+      'Recepția Clinicii Stomatologice Opran a preluat estimarea dvs. orientativă și vă va contacta pentru programarea consultației sau evaluarea preliminară.',
     errorMsg: 'Vă rugăm să selectați cel puțin o procedură și să completați câmpurile obligatorii.',
   },
   en: {
@@ -217,11 +217,11 @@ const COPY: Record<
     submittingBtn: 'Sending...',
     successTitle: 'Estimate Request Recorded',
     successBody:
-      'Opran Clinic reception has received your indicative estimate and will follow up to schedule an examination or preliminary video call.',
+      'Opran Dental Clinic reception has received your indicative estimate and will follow up to schedule an examination or preliminary video call.',
     errorMsg: 'Please select at least one procedure and complete all required fields.',
   },
   fr: {
-    badge: 'SIMULATEUR INDICATIF • TARIFS 2026 CLINIQUE OPRAN',
+    badge: 'SIMULATEUR INDICATIF • TARIFS 2026 CLINIQUE DENTAIRE OPRAN',
     title: 'Simulateur indicatif de coût',
     subtitle:
       'Partez de votre besoin dentaire ou sélectionnez des actes précis pour obtenir une estimation en RON et EUR. Cette estimation reste indicative et ne remplace pas la consultation.',
@@ -247,7 +247,7 @@ const COPY: Record<
     submittingBtn: 'Envoi en cours...',
     successTitle: 'Demande enregistrée',
     successBody:
-      'La réception de la Clinique Opran a bien enregistré votre simulation et vous contactera pour organiser votre consultation.',
+      'La réception de la Clinique Dentaire Opran a bien enregistré votre simulation et vous contactera pour organiser votre consultation.',
     errorMsg: 'Veuillez sélectionner au moins un acte et remplir les champs obligatoires.',
   },
 }

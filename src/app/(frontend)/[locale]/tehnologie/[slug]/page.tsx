@@ -11,6 +11,7 @@ import {
   REAL_CLINIC_IMAGE_CAPTION,
 } from '@/data/technologies'
 import { getSpecialtyBySlug } from '@/data/specialties'
+import { SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { ArrowLeft, ArrowRight, CheckCircle2, Calendar, ShieldCheck, Info } from 'lucide-react'
 
 const UI_COPY: Record<
@@ -219,12 +220,14 @@ export default async function TechnologyDetailPage({
               <Calendar className="w-4 h-4" />
               <span>{ui.bookCta}</span>
             </Link>
-            <Link
-              href={localizedPath(loc, '/calculator-costuri')}
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
-            >
-              <span>{ui.calcCta}</span>
-            </Link>
+            {SHOW_COST_CALCULATOR_LINKS && (
+              <Link
+                href={localizedPath(loc, '/calculator-costuri')}
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              >
+                <span>{ui.calcCta}</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>

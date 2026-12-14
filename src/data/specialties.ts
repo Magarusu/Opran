@@ -40,7 +40,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'scanare-intraorala-3d',
       'lupe-magnificare-unituri-dentare',
     ],
-    doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Radu-Eremia Opran', 'Dr. Virginia Pungaru'],
+    doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
     bookingSpecialtyId: 'aesthetics',
     cardImage: {
       src: '/images/specialties/estetica-dentara-card.webp',
@@ -73,11 +73,11 @@ export const SPECIALTIES: SpecialtyItem[] = [
     metaDescription: {
       ro: 'Fațete ceramice, albire profesională și reabilitări estetice naturale la Clinica Stomatologică Opran din București, în colaborare directă cu laboratorul propriu.',
       en: 'Ceramic veneers, professional whitening, and natural smile design at Opran Dental Clinic in Bucharest, supported by our in-house dental laboratory.',
-      fr: 'Facettes céramiques, blanchiment professionnel et esthétique du sourire à la Clinique Opran à Bucarest, avec laboratoire dentaire intégré.',
+      fr: 'Facettes céramiques, blanchiment professionnel et esthétique du sourire à la Clinique Dentaire Opran à Bucarest, avec laboratoire dentaire intégré.',
     },
     overview: {
       ro: [
-        'Estetica dentară la Clinica Opran urmărește un zâmbet natural, echilibrat cu trăsăturile feței și sănătatea gingiilor, fără aspect artificial.',
+        'Estetica dentară la Clinica Stomatologică Opran urmărește un zâmbet natural, echilibrat cu trăsăturile feței și sănătatea gingiilor, fără aspect artificial.',
         'Lucrăm integrat cu laboratorul propriu de tehnică dentară pentru realizarea fațetelor ceramice și a restaurărilor estetice, astfel încât culoarea, transluciditatea și textura să poată fi ajustate precis împreună cu pacientul.',
       ],
       en: [
@@ -85,7 +85,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
         'Because our dental laboratory operates inside the clinic, Dr. Adriana-Ioana Sterie and our technicians fine-tune ceramic veneer shades and morphology directly chairside, saving valuable time for international visitors.',
       ],
       fr: [
-        'L’esthétique dentaire à la Clinique Opran privilégie un sourire naturel et harmonieux, respectueux de votre morphologie faciale et de vos gencives.',
+        'L’esthétique dentaire à la Clinique Dentaire Opran privilégie un sourire naturel et harmonieux, respectueux de votre morphologie faciale et de vos gencives.',
         'La présence de notre laboratoire de prothèse intégré permet d’ajuster directement au fauteuil la teinte, la translucidité et la forme de vos facettes céramiques, tout en optimisant les délais pour nos patients venus de France.',
       ],
     },
@@ -100,8 +100,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           detail: 'Tratăm eventualele carii sau inflamații gingivale și realizăm, dacă este indicată, albirea dentară.',
         },
         {
-          title: 'Previzualizare și preparare conservatoare',
-          detail: 'Preparăm minim invaziv smalțul și realizăm amprentarea pentru laboratorul dentar.',
+          title: 'Previzualizare, preparare conservatoare și scanare',
+          detail: 'Preparăm minim invaziv smalțul și realizăm scanarea intraorală digitală în clinică, transmisă direct către laboratorul dentar.',
         },
         {
           title: 'Probă și cimentare adezivă',
@@ -118,8 +118,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           detail: 'Treating any decay or gum inflammation first and performing whitening if planned.',
         },
         {
-          title: 'Conservative Preparation & Impression',
-          detail: 'Minimally invasive enamel preparation and accurate impressions for our in-house laboratory.',
+          title: 'Conservative Preparation & 3D Intraoral Scan',
+          detail: 'Minimally invasive enamel preparation followed by in-clinic 3D intraoral scanning sent directly to our dental laboratory.',
         },
         {
           title: 'Try-In & Adhesive Bonding',
@@ -136,8 +136,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           detail: 'Détartrage, traitement des caries éventuelles et éclaircissement si indiqué.',
         },
         {
-          title: 'Préparation mini-invasive et empreinte',
-          detail: 'Préparation conservatrice de l’émail et transmission directe au laboratoire intégré.',
+          title: 'Préparation mini-invasive et scan intra-oral',
+          detail: 'Préparation conservatrice de l’émail et scan intra-oral 3D réalisé en clinique et transmis directement au laboratoire intégré.',
         },
         {
           title: 'Essayage esthétique et collage',
@@ -225,7 +225,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'scanare-intraorala-3d',
       'sterilizare',
     ],
-    doctorNames: ['Dr. Radu-Eremia Opran', 'Dr. Virginia Pungaru', 'Dr. George Stuparu'],
+    doctorNames: ['Dr. Radu-Eremia Opran', 'Dr. George Stuparu'],
     bookingSpecialtyId: 'implantology',
     cardImage: {
       src: '/images/specialties/implantologie-card.webp',
@@ -256,7 +256,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: 'Implants dentaires, greffe osseuse, sinus lift',
     },
     metaDescription: {
-      ro: 'Implanturi dentare, sinus lift și adiție osoasă la Clinica Opran București. Echipă coordonată de Dr. Radu-Eremia Opran, cu experiență clinică în România și Franța.',
+      ro: 'Implanturi dentare, sinus lift și adiție osoasă la Clinica Stomatologică Opran București. Echipă coordonată de Dr. Radu-Eremia Opran, cu experiență clinică în România și Franța.',
       en: 'Single and multiple dental implants, bone grafting, and sinus lift at Opran Dental Clinic in Bucharest, led by Dr. Radu-Eremia Opran.',
       fr: 'Implants dentaires, greffe osseuse et sinus lift à Bucarest avec le Dr Radu-Eremia Opran, chirurgien-dentiste exerçant également en France.',
     },
@@ -290,7 +290,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
         },
         {
           title: 'Etapa protetică definitivă',
-          detail: 'Amprentarea, atașarea bontului protetic și montarea coroanei din zirconiu sau ceramică.',
+          detail: 'Scanarea intraorală digitală în clinică, transmisă direct la laborator, atașarea bontului protetic și montarea coroanei din zirconiu sau ceramică.',
         },
       ],
       en: [
@@ -308,7 +308,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
         },
         {
           title: 'Prosthetic Crown Delivery',
-          detail: 'Attaching the custom abutment and final ceramic or zirconia crown.',
+          detail: 'In-clinic digital 3D scanning sent directly to our lab, custom abutment connection, and final ceramic or zirconia crown.',
         },
       ],
       fr: [
@@ -326,7 +326,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
         },
         {
           title: 'Réalisation de la couronne définitive',
-          detail: 'Prise d’empreinte, pose du pilier et scellement ou vissage de la couronne sur mesure.',
+          detail: 'Scan intra-oral numérique au cabinet transmis directement au laboratoire, pose du pilier et couronne sur mesure.',
         },
       ],
     },
@@ -407,64 +407,64 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'scanare-intraorala-3d',
       'piezochirurgie',
     ],
-    doctorNames: ['Dr. Radu-Eremia Opran', 'Dr. George Stuparu', 'Dr. Adriana-Ioana Sterie'],
+    doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
     bookingSpecialtyId: 'implantology',
     cardImage: {
       src: '/images/specialties/reabilitare-all-on-4-card.webp',
       alt: {
-        ro: 'Model ilustrativ de reabilitare dentară completă All-on-4 pe patru implanturi',
-        en: 'Illustrative All-on-4 full-arch restoration model supported on four implants',
-        fr: 'Modèle illustratif de réhabilitation complète All-on-4 sur quatre implants dentaires',
+        ro: 'Model ilustrativ de reabilitare dentară completă All-on-4 / All-on-6 pe implanturi',
+        en: 'Illustrative All-on-4 / All-on-6 full-arch restoration model supported on implants',
+        fr: 'Modèle illustratif de réhabilitation complète All-on-4 / All-on-6 sur implants dentaires',
       },
       illustrative: true,
     },
     detailImage: {
       src: '/images/specialties/reabilitare-all-on-4-detail.webp',
       alt: {
-        ro: 'Ilustrație a consultației pentru reabilitare completă All-on-4 cu model anatomic și imagistică 3D',
-        en: 'Illustrative All-on-4 consultation reviewing an anatomical full-arch model and 3D plan',
-        fr: 'Illustration d’une consultation All-on-4 présentant le modèle d’arcade complète et le bilan radiologique',
+        ro: 'Ilustrație a consultației pentru reabilitare completă All-on-4 / All-on-6 cu model anatomic și imagistică 3D',
+        en: 'Illustrative All-on-4 / All-on-6 consultation reviewing an anatomical full-arch model and 3D plan',
+        fr: 'Illustration d’une consultation All-on-4 / All-on-6 présentant le modèle d’arcade complète et le bilan radiologique',
       },
       illustrative: true,
     },
     title: {
-      ro: 'Reabilitare All-on-4',
-      en: 'All-on-4 Full-Arch Rehabilitation',
-      fr: 'Réhabilitation Complète All-on-4',
+      ro: 'Reabilitare All-on-4 / All-on-6',
+      en: 'All-on-4 / All-on-6 Full-Arch Rehabilitation',
+      fr: 'Réhabilitation Complète All-on-4 / All-on-6',
     },
     shortSubtitle: {
-      ro: 'Reabilitări orale complete cu lucrări fixe pe implanturi',
-      en: 'Full-arch fixed restorations supported on four implants',
-      fr: 'Réhabilitations complètes fixes sur implants',
+      ro: 'Dinți ficși, concepuți individualizat — reabilitări orale complete pe implanturi',
+      en: 'Fixed teeth, individually designed — full-arch restorations on 4 or 6 implants',
+      fr: 'Des dents fixes, conçues pour vous — réhabilitations complètes sur 4 ou 6 implants',
     },
     metaDescription: {
-      ro: 'Reabilitare completă a arcadei prin sistemul All-on-4 la Clinica Opran București: dinți ficși pe 4 implanturi și laborator dentar integrat.',
-      en: 'Full-arch All-on-4 dental implant restoration at Opran Dental Clinic in Bucharest with integrated radiology and in-house lab.',
-      fr: 'Réhabilitation complète All-on-4 à Bucarest avec le Dr Radu-Eremia Opran : bridge fixe sur 4 implants et laboratoire intégré.',
+      ro: 'Reabilitare completă a arcadei prin sistemul All-on-4 / All-on-6 la Clinica Stomatologică Opran București: dinți ficși pe 4 sau 6 implanturi și laborator dentar integrat.',
+      en: 'Full-arch All-on-4 / All-on-6 dental implant restoration at Opran Dental Clinic in Bucharest with integrated radiology and in-house lab.',
+      fr: 'Réhabilitation complète All-on-4 / All-on-6 à la Clinique Dentaire Opran à Bucarest : bridge fixe sur 4 ou 6 implants et laboratoire intégré.',
     },
     overview: {
       ro: [
-        'Reabilitarea de tip All-on-4 oferă pacienților cu edentație totală sau cu dinți irecuperabili posibilitatea de a recăpăta o dantură fixă pe o întreagă arcadă, sprijinită pe patru implanturi poziționate strategic.',
-        'Conceptul clinică–radiologie–laborator propriu al Clinicii Opran este esențial în reabilitările complexe, permițând adaptarea precisă a lucrărilor provizorii și definitive într-un flux coordonat.',
+        'Reabilitarea de tip All-on-4 / All-on-6 oferă pacienților cu edentație totală sau cu dinți irecuperabili posibilitatea de a recăpăta o dantură fixă pe o întreagă arcadă, sprijinită pe 4 sau 6 implanturi poziționate strategic, fiecare restaurare fiind concepută individualizat.',
+        'Conceptul clinică–radiologie–laborator propriu al Clinicii Stomatologice Opran este esențial în reabilitările complexe, permițând scanarea intraorală digitală în clinică, transmiterea directă la laborator și adaptarea precisă a lucrărilor provizorii și definitive.',
       ],
       en: [
-        'All-on-4 full-arch rehabilitation enables patients missing all teeth—or facing failing dentition—to transition to a fixed, non-removable full-arch bridge anchored on four strategically angled implants.',
-        'Our 3-in-1 Bucharest setup (surgery suites, digital radiology, and in-house laboratory) streamlines complex full-arch reconstructions with close prosthetic supervision.',
+        'All-on-4 / All-on-6 full-arch rehabilitation enables patients missing all teeth—or facing failing dentition—to transition to a fixed, non-removable full-arch bridge anchored on 4 or 6 strategically placed implants, individually designed for your anatomy.',
+        'Our 3-in-1 Bucharest setup (surgery suites, digital radiology, and in-house laboratory) streamlines complex full-arch reconstructions with in-clinic digital scanning and close prosthetic supervision.',
       ],
       fr: [
-        'La technique All-on-4 permet aux patients édentés complets ou présentant une denture non conservable de retrouver une arcade fixe sur quatre implants positionnés de manière stratégique.',
-        'Notre organisation 3-en-1 (blocs de soins, radiologie et laboratoire dentaire intégré) sécurise chaque étape prothétique de ces réhabilitations globales.',
+        'La technique All-on-4 / All-on-6 permet aux patients édentés complets ou présentant une denture non conservable de retrouver des dents fixes sur 4 ou 6 implants positionnés de manière stratégique, chaque restauration étant conçue individuellement.',
+        'Notre organisation 3-en-1 (blocs de soins, radiologie, scan intra-oral et laboratoire dentaire intégré) sécurise chaque étape prothétique de ces réhabilitations globales.',
       ],
     },
     stages: {
       ro: [
         {
           title: 'Planificare chirurgicală și protetică completă',
-          detail: 'Analiza tridimensională a oaselor maxilare, stabilirea zâmbetului și alegerea materialelor (infrastructură Titan sau Cr-Co și zirconiu).',
+          detail: 'Analiza tridimensională a oaselor maxilare, stabilirea zâmbetului și alegerea soluției (4 sau 6 implanturi, infrastructură Titan sau Cr-Co și zirconiu).',
         },
         {
-          title: 'Inserarea celor 4 implanturi',
-          detail: 'Două implanturi anterioare verticale și două implanturi posterioare înclinate pentru valorificarea optimă a osului.',
+          title: 'Inserarea celor 4 sau 6 implanturi',
+          detail: 'Implanturi anterioare verticale și implanturi posterioare poziționate strategic pentru valorificarea optimă a osului.',
         },
         {
           title: 'Lucrarea fixă provizorie',
@@ -472,17 +472,17 @@ export const SPECIALTIES: SpecialtyItem[] = [
         },
         {
           title: 'Lucrarea definitivă de înaltă rezistență',
-          detail: 'După osteointegrare (4–6 luni), se realizează puntea definitivă personalizată în laboratorul clinicii.',
+          detail: 'După osteointegrare (4–6 luni) și scanare intraorală digitală, se realizează puntea definitivă personalizată în laboratorul clinicii.',
         },
       ],
       en: [
         {
           title: 'Comprehensive Surgical & Prosthetic Planning',
-          detail: 'Full imaging evaluation and material selection (Titanium or Cr-Co bar with zirconia teeth).',
+          detail: 'Full 3D imaging evaluation and protocol selection (4 or 6 implants, Titanium or Cr-Co bar with zirconia teeth).',
         },
         {
-          title: 'Placement of Four Strategic Implants',
-          detail: 'Two straight anterior implants and two tilted posterior implants maximize native bone anchorage.',
+          title: 'Placement of Four or Six Strategic Implants',
+          detail: 'Anterior vertical implants and strategically angled posterior implants maximize native bone anchorage.',
         },
         {
           title: 'Fixed Provisional Restoration',
@@ -490,17 +490,17 @@ export const SPECIALTIES: SpecialtyItem[] = [
         },
         {
           title: 'Definitive Full-Arch Bridge',
-          detail: 'After 4–6 months of osseointegration, the custom final bridge is crafted and fitted.',
+          detail: 'After 4–6 months of osseointegration and digital intraoral scanning, the custom final bridge is crafted in our lab.',
         },
       ],
       fr: [
         {
           title: 'Planification chirurgicale et prothétique',
-          detail: 'Bilan radiologique complet et choix de l’armature (Titane ou Cr-Co avec zircone).',
+          detail: 'Bilan radiologique complet et choix de l’option adaptée (4 ou 6 implants, armature Titane ou Cr-Co avec zircone).',
         },
         {
-          title: 'Pose des quatre implants',
-          detail: 'Deux implants antérieurs droits et deux implants postérieurs inclinés optimisant le capital osseux.',
+          title: 'Pose des quatre ou six implants',
+          detail: 'Implants antérieurs droits et implants postérieurs optimisant le capital osseux disponible.',
         },
         {
           title: 'Bridge provisoire fixe',
@@ -508,7 +508,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
         },
         {
           title: 'Bridge définitif sur mesure',
-          detail: 'Après 4 à 6 mois d’ostéointégration, pose de la prothèse définitive réalisée au laboratoire.',
+          detail: 'Après 4 à 6 mois d’ostéointégration et scan intra-oral numérique, pose de la prothèse définitive réalisée au laboratoire.',
         },
       ],
     },
@@ -553,8 +553,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           a: 'Ambele oferă rezistență ridicată; structura din titan este mai ușoară și biocompatibilă, iar medicul recomandă soluția potrivită ocluziei dvs.',
         },
         {
-          q: 'Cât timp trebuie să rămân în București la prima etapă?',
-          a: 'Pentru etapa chirurgicală și protezarea provizorie, recomandăm în general un sejur de 5–7 zile lucrătoare.',
+          q: 'Este lucrarea All-on-4 / All-on-6 detașabilă de către pacient?',
+          a: 'Nu, este o punte fixă înșurubată pe implanturi; poate fi îndepărtată exclusiv de medic la controalele periodice.',
         },
       ],
       en: [
@@ -563,7 +563,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
           a: 'For surgery and provisional bridge delivery, a 5–7 working day stay is typically recommended.',
         },
         {
-          q: 'Is All-on-4 removable by the patient?',
+          q: 'Is All-on-4 / All-on-6 removable by the patient?',
           a: 'No, it is a fixed screw-retained prosthesis that only the dentist removes during periodic maintenance.',
         },
       ],
@@ -573,7 +573,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
           a: 'Pour la chirurgie et la prothèse provisoire, un séjour de 5 à 7 jours ouvrés est généralement recommandé.',
         },
         {
-          q: 'Le bridge All-on-4 est-il amovible ?',
+          q: 'Le bridge All-on-4 / All-on-6 est-il amovible ?',
           a: 'Non, il s’agit d’une prothèse fixe vissée sur les implants, démontable uniquement par le praticien lors des visites de maintenance.',
         },
       ],
@@ -586,7 +586,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'scanare-intraorala-3d',
       'lupe-magnificare-unituri-dentare',
     ],
-    doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Radu-Eremia Opran', 'Dr. Virginia Pungaru'],
+    doctorNames: ['Dr. Adriana-Ioana Sterie', 'Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
     bookingSpecialtyId: 'prosthetics',
     cardImage: {
       src: '/images/specialties/protetica-dentara-card.webp',
@@ -617,9 +617,9 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: 'Couronnes en zircone et céramique, prothèses sur implants, laboratoire intégré',
     },
     metaDescription: {
-      ro: 'Coroane din zirconiu, ceramică integrală și lucrări protetice pe implanturi realizate în colaborare cu laboratorul propriu al Clinicii Opran București.',
+      ro: 'Coroane din zirconiu, ceramică integrală și lucrări protetice pe implanturi realizate în colaborare cu laboratorul propriu al Clinicii Stomatologice Opran București.',
       en: 'Zirconia and all-ceramic crowns, bridges, and implant prosthetics crafted with our in-house dental laboratory in Bucharest.',
-      fr: 'Couronnes zircone et céramique, bridges et prothèses sur implants avec notre laboratoire intégré à Bucarest.',
+      fr: 'Couronnes zircone et céramique, bridges et prothèses sur implants avec notre laboratoire intégré à la Clinique Dentaire Opran à Bucarest.',
     },
     overview: {
       ro: [
@@ -642,8 +642,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           detail: 'Verificarea vitalității sau a tratamentului endodontic și prepararea precisă a dintelui.',
         },
         {
-          title: 'Amprentare și alegerea culorii cu laboratorul',
-          detail: 'Amprentare de precizie și stabilirea nuanței naturale în lumină clinică.',
+          title: 'Scanare intraorală și alegerea culorii cu laboratorul',
+          detail: 'Scanare intraorală 3D realizată în clinică și transmisă direct către laborator, împreună cu stabilirea nuanței naturale în lumină clinică.',
         },
         {
           title: 'Lucrare provizorie de protecție',
@@ -660,8 +660,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           detail: 'Assessing tooth structure and root health before precision crown preparation.',
         },
         {
-          title: 'Impression & Shade Selection',
-          detail: 'Accurate impressions paired with chairside shade matching alongside our dental lab.',
+          title: '3D Intraoral Scan & Shade Selection',
+          detail: 'In-clinic 3D digital scanning sent directly to our dental lab, paired with chairside shade matching.',
         },
         {
           title: 'Provisional Protection',
@@ -678,8 +678,8 @@ export const SPECIALTIES: SpecialtyItem[] = [
           detail: 'Vérification de la structure dentaire et préparation précise de la dent.',
         },
         {
-          title: 'Empreinte et prise de teinte',
-          detail: 'Empreinte de précision et choix chromatique en collaboration directe avec le laboratoire.',
+          title: 'Scan intra-oral 3D et prise de teinte',
+          detail: 'Scan numérique 3D réalisé en clinique et transmis directement au laboratoire intégré, avec choix chromatique sur place.',
         },
         {
           title: 'Prothèse provisoire',
@@ -747,7 +747,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
     slug: 'endodontie',
     videoId: 'endodontie-microscop',
     relatedTechnologySlugs: ['microscop-dentar-endodontie', 'diagnostic-digital', 'sterilizare'],
-    doctorNames: ['Dr. Tudor Dogărescu', 'Dr. Adriana-Ioana Sterie'],
+    doctorNames: ['Dr. Tudor Dogărescu'],
     bookingSpecialtyId: 'endodontics',
     cardImage: {
       src: '/images/specialties/endodontie-card.webp',
@@ -778,22 +778,22 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: 'Traitement canalaire de précision sous microscope',
     },
     metaDescription: {
-      ro: 'Tratamente și retratamente endodontice la Clinica Opran București: condensare la cald, magnificare și imagistică digitală pentru salvarea dinților naturali.',
-      en: 'Precision root canal treatments and retreatments at Opran Dental Clinic Bucharest using warm obturation and digital imaging.',
-      fr: 'Traitements et retraitements endodontiques à Bucarest : obturation 3D à chaud et imagerie numérique pour sauver vos dents.',
+      ro: 'Tratamente și retratamente endodontice la Clinica Stomatologică Opran București: motor endodontic, injectare gutapercă la cald și imagistică digitală pentru salvarea dinților naturali.',
+      en: 'Precision root canal treatments and retreatments at Opran Dental Clinic Bucharest using endodontic motor, warm gutta-percha obturation, and digital imaging.',
+      fr: 'Traitements et retraitements endodontiques à la Clinique Dentaire Opran à Bucarest : moteur endodontique, injection de gutta-percha à chaud et imagerie numérique.',
     },
     overview: {
       ro: [
         'Endodonția are ca obiectiv salvarea dinților naturali atunci când nervul dentar este inflamat sau infectat din cauza cariilor profunde ori a traumatismelor.',
-        'La Clinica Opran, tratamentele endodontice sunt realizate de medic specialist endodont folosind condensarea tridimensională la cald cu gutapercă, iar dotările sunt în curs de extindere cu microscop dentar și motor endodontic dedicate prin proiectul european.',
+        'La Clinica Stomatologică Opran, tratamentele endodontice sunt realizate de medic specialist endodont folosind motor endodontic de precizie și sistemul de injectare a gutapercii la cald pentru sigilare tridimensională, dotările fiind în curs de completare cu microscop dentar prin proiectul european.',
       ],
       en: [
         'Endodontics preserves natural teeth affected by deep decay, pulp inflammation, or root infection, avoiding unnecessary extractions.',
-        'At Opran Dental Clinic, our endodontic specialist performs warm vertical condensation root canal fillings, supported by digital imaging and upcoming microscope-assisted instrumentation.',
+        'At Opran Dental Clinic, our endodontic specialist uses a precision endodontic motor and warm gutta-percha injection system for dense 3D canal sealing, supported by digital imaging and upcoming microscope equipment via the EU project.',
       ],
       fr: [
         'L’endodontie permet de conserver la dent naturelle lorsque le nerf est enflammé ou infecté à la suite d’une carie profonde ou d’un traumatisme.',
-        'Nos traitements canalaires sont réalisés par un spécialiste avec obturation tridimensionnelle à chaud et s’appuient sur notre imagerie numérique ainsi que sur l’équipement endodontique sous microscope du projet de modernisation.',
+        'À la Clinique Dentaire Opran, nos traitements canalaires sont réalisés par un spécialiste à l’aide d’un moteur endodontique et d’un système d’injection de gutta-percha à chaud, complétés prochainement par un microscope opératoire via le projet UE.',
       ],
     },
     stages: {
@@ -912,7 +912,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'profilaxie-profesionala',
       'diagnostic-digital',
     ],
-    doctorNames: ['Dr. Ana Mindrican', 'Dr. Adriana-Ioana Sterie'],
+    doctorNames: ['Dr. Ana Mindrican'],
     bookingSpecialtyId: 'periodontics',
     cardImage: {
       src: '/images/specialties/parodontologie-card.webp',
@@ -943,9 +943,9 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: 'Diagnostic et traitement parodontal, incluant l’assistance laser',
     },
     metaDescription: {
-      ro: 'Diagnostic și tratament parodontal în București la Clinica Opran: parodontometrie, chiuretaj subgingival, grefe gingivale și suport laser pentru țesuturi moi.',
+      ro: 'Diagnostic și tratament parodontal în București la Clinica Stomatologică Opran: parodontometrie, chiuretaj subgingival, grefe gingivale și suport laser pentru țesuturi moi.',
       en: 'Periodontal charting, subgingival curettage, gum grafting, and soft-tissue laser-assisted care at Opran Dental Clinic Bucharest.',
-      fr: 'Bilan parodontal, curetage sous-gingival, greffes gingivales et thérapie assistée par laser tissus mous à Bucarest.',
+      fr: 'Bilan parodontal, curetage sous-gingival, greffes gingivales et thérapie assistée par laser tissus mous à la Clinique Dentaire Opran à Bucarest.',
     },
     overview: {
       ro: [
@@ -1107,9 +1107,9 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: 'Appareils fixes et aligneurs transparents pour enfants et adultes',
     },
     metaDescription: {
-      ro: 'Ortodonție în București la Clinica Opran: aparate dentare fixe metalice sau fizionomice și tratamente discrete cu alignere transparente.',
+      ro: 'Ortodonție în București la Clinica Stomatologică Opran: aparate dentare fixe metalice sau fizionomice și tratamente discrete cu alignere transparente.',
       en: 'Orthodontic care in Bucharest at Opran Dental Clinic: fixed aesthetic/metal braces and discreet clear aligner therapy.',
-      fr: 'Orthodontie à Bucarest : bagues fixes esthétiques ou métalliques et aligneurs transparents sur mesure.',
+      fr: 'Orthodontie à la Clinique Dentaire Opran à Bucarest : bagues fixes esthétiques ou métalliques et aligneurs transparents sur mesure.',
     },
     overview: {
       ro: [
@@ -1270,22 +1270,22 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: 'Extractions, chirurgie pré-implantaire, piézochirurgie',
     },
     metaDescription: {
-      ro: 'Chirurgie orală și maxilo-facială la Clinica Opran București: extracții molari de minte incluși, rezecții apicale, adiții osoase și chirurgie preimplantară.',
-      en: 'Oral and maxillofacial surgery in Bucharest at Opran Dental Clinic: impacted wisdom teeth, apicoectomy, bone grafting, and pre-implant procedures.',
-      fr: 'Chirurgie orale et maxillo-faciale à Bucarest : dents de sagesse incluses, résections apicales et chirurgie pré-implantaire.',
+      ro: 'Chirurgie orală și maxilo-facială la Clinica Stomatologică Opran București: extracții molari de minte incluși, rezecții apicale, adiții osoase și piezochirurgie.',
+      en: 'Oral and maxillofacial surgery in Bucharest at Opran Dental Clinic: impacted wisdom teeth, apicoectomy, bone grafting, and ultrasonic piezosurgery.',
+      fr: 'Chirurgie orale et maxillo-faciale à la Clinique Dentaire Opran à Bucarest : dents de sagesse incluses, résections apicales et piézochirurgie.',
     },
     overview: {
       ro: [
         'Chirurgia orală acoperă intervențiile necesare atunci când un dinte nu mai poate fi salvat, când molarii de minte provoacă înghesuiri sau infecții ori când osul maxilar trebuie pregătit pentru viitoare implanturi.',
-        'Intervențiile sunt efectuate de medic specialist chirurgie orală și maxilo-facială, în condiții stricte de asepsie, iar dotările clinicii se extind prin proiect cu tehnologie de piezochirurgie ultrasonică pentru precizie maximă în chirurgia osoasă.',
+        'Intervențiile sunt efectuate de medic specialist chirurgie orală și maxilo-facială, în condiții stricte de asepsie, utilizând tehnologia de piezochirurgie ultrasonică (piezotom) disponibilă în clinică pentru precizie maximă în chirurgia osoasă.',
       ],
       en: [
         'Oral surgery addresses teeth beyond restoration, impacted wisdom teeth, periapical cysts, and pre-implant bone preparation.',
-        'Procedures are performed by our oral and maxillofacial surgeon under strict sterilization protocols, complemented by upcoming ultrasonic piezosurgery equipment for gentle bone sculpting.',
+        'Procedures are performed by our oral and maxillofacial surgeon under strict sterilization protocols, utilizing in-clinic ultrasonic piezosurgery (piezotome) for gentle, precise bone sculpting.',
       ],
       fr: [
         'La chirurgie orale regroupe les actes nécessaires pour les dents non conservables, les dents de sagesse incluses ou la préparation osseuse avant implant.',
-        'Les interventions sont pratiquées par notre chirurgien maxillo-facial dans des conditions d’asepsie rigoureuses, renforcées par l’intégration prévue de la piézochirurgie ultrasonique.',
+        'Les interventions sont pratiquées par notre chirurgien maxillo-facial dans des conditions d’asepsie rigoureuses, à l’aide de la piézochirurgie ultrasonique (piézotome) disponible en clinique.',
       ],
     },
     stages: {
@@ -1397,92 +1397,92 @@ export const SPECIALTIES: SpecialtyItem[] = [
     },
   },
   {
-    slug: 'profilaxie-si-pedodontie',
+    slug: 'profilaxie',
     relatedTechnologySlugs: [
       'profilaxie-profesionala',
       'sterilizare',
       'diagnostic-digital',
     ],
-    doctorNames: ['Dr. Virginia Pungaru', 'Dr. Adriana-Ioana Sterie', 'Dr. Radu-Eremia Opran'],
-    bookingSpecialtyId: 'prevention',
+    doctorNames: ['Dr. Ana Mindrican', 'Dr. Adriana-Ioana Sterie', 'Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
+    bookingSpecialtyId: 'prophylaxis',
     cardImage: {
-      src: '/images/specialties/profilaxie-si-pedodontie-card.webp',
+      src: '/images/specialties/profilaxie-card.webp',
       alt: {
-        ro: 'Imagine ilustrativă pentru profilaxie și pedodonție — copil învățând periajul dentar corect',
-        en: 'Illustrative preventive and pediatric dentistry visual showing child brushing instruction',
-        fr: 'Visuel illustratif de prophylaxie et pédodontie montrant un enfant apprenant le brossage',
+        ro: 'Imagine ilustrativă pentru profilaxie dentară — igienizare cu ultrasunete și Airflow',
+        en: 'Illustrative dental prophylaxis visual showing ultrasonic scaling and Airflow cleaning',
+        fr: 'Visuel illustratif de prophylaxie dentaire montrant détartrage et aéropolissage Airflow',
       },
       illustrative: true,
     },
     detailImage: {
-      src: '/images/specialties/profilaxie-si-pedodontie-detail.webp',
+      src: '/images/specialties/profilaxie-detail.webp',
       alt: {
-        ro: 'Ilustrație clinică pentru consultație prietenoasă de pedodonție și educație pentru igiena orală',
-        en: 'Illustrative child-friendly pediatric dental visit demonstrating gentle preventive care',
-        fr: 'Illustration d’une consultation de pédodontie pédagogique dans un climat rassurant',
+        ro: 'Ilustrație clinică pentru ședință de profilaxie profesională și prevenție dentară',
+        en: 'Illustrative professional dental hygiene and preventive prophylaxis consultation',
+        fr: 'Illustration d’une séance de prophylaxie professionnelle et de prévention bucco-dentaire',
       },
       illustrative: true,
     },
     title: {
-      ro: 'Profilaxie și Pedodonție',
-      en: 'Preventive & Pediatric Dentistry',
-      fr: 'Prophylaxie et Pédodontie',
+      ro: 'Profilaxie Dentară',
+      en: 'Dental Prophylaxis & Hygiene',
+      fr: 'Prophylaxie Dentaire',
     },
     shortSubtitle: {
-      ro: 'Igienizare profesională, prevenție și tratamente blânde pentru copii',
-      en: 'Professional dental hygiene, prevention, and gentle care for children',
-      fr: 'Hygiène professionnelle, prévention et soins doux pour les enfants',
+      ro: 'Detartraj cu ultrasunete, Airflow (jet de pulbere pentru pete), periaj și fluorizare',
+      en: 'Ultrasonic scaling, Airflow stain removal, polishing, and preventive checkups',
+      fr: 'Détartrage ultrasonique, Airflow (jet de poudre anti-taches), polissage et prévention',
     },
     metaDescription: {
-      ro: 'Profilaxie dentară și pedodonție la Clinica Opran București: detartraj cu ultrasunete, igienizare profesională, sigilări dentare și îngrijire blândă pentru copii.',
-      en: 'Preventive hygiene and pediatric dentistry in Bucharest at Opran Dental Clinic: ultrasonic scaling, fluoride, sealants, and gentle care for children.',
-      fr: 'Prophylaxie et pédodontie à Bucarest : détartrage, aéropolissage, scellement des sillons et soins adaptés aux enfants.',
+      ro: 'Profilaxie dentară completă la Clinica Stomatologică Opran București: detartraj cu ultrasunete, Airflow cu pulbere pentru îndepărtarea petelor, periaj profesional și fluorizare.',
+      en: 'Professional dental prophylaxis in Bucharest at Opran Dental Clinic: ultrasonic scaling, Airflow powder-jet cleaning, polishing, and periodontal maintenance.',
+      fr: 'Prophylaxie dentaire à la Clinique Dentaire Opran à Bucarest : détartrage ultrasonique, aéropolissage Airflow, polissage et maintenance.',
     },
     overview: {
       ro: [
-        'Prevenția rămâne cel mai simplu și eficient tratament stomatologic. Igienizările profesionale periodice mențin sănătatea gingiilor și prelungesc durata de viață a obturațiilor, coroanelor și implanturilor.',
-        'Pentru cei mici, oferim o abordare calmă și răbdătoare (pedodonție), axată pe acomodare, sigilări dentare și tratarea timpurie a dinților temporari și permanenți.',
+        'Prevenția rămâne cel mai simplu și eficient tratament stomatologic. Igienizările profesionale periodice la Clinica Stomatologică Opran mențin sănătatea gingiilor și prelungesc durata de viață a obturațiilor, fațetelor, coroanelor și implanturilor.',
+        'Protocolul complet combină detartrajul cu ultrasunete cu aparatul Airflow (jet fin de pulbere și apă pentru îndepărtarea blândă a biofilmului și a petelor dentare), periajul profesional, fluorizarea și recomandări personalizate de igienă orală.',
       ],
       en: [
-        'Preventive dentistry is the safest way to avoid complex dental procedures. Twice-yearly professional cleanings protect gums, preserve natural enamel, and maintain existing veneers, crowns, and implants.',
-        'For younger patients, our team creates a calm, welcoming environment focused on positive early habits, fissure sealants, and gentle pediatric care.',
+        'Preventive dentistry is the safest way to avoid complex dental procedures. Twice-yearly professional cleanings at Opran Dental Clinic protect gums, preserve natural enamel, and maintain existing veneers, crowns, and implants.',
+        'Our complete hygiene protocol pairs ultrasonic scaling with in-clinic Airflow powder-jet polishing to gently lift bacterial biofilm and surface stains, followed by fluoridation and tailored home-care guidance.',
       ],
       fr: [
-        'La prévention demeure le meilleur traitement dentaire. Un nettoyage professionnel tous les 6 mois protège les gencives et prolonge la durée de vie des restaurations et implants.',
-        'Pour les enfants, notre équipe adopte une approche rassurante et progressive : découverte du cabinet, scellement des sillons et soins adaptés.',
+        'La prévention demeure le meilleur traitement dentaire. Un nettoyage professionnel tous les 6 mois à la Clinique Dentaire Opran protège les gencives et prolonge la durée de vie des restaurations et implants.',
+        'Notre protocole associe détartrage ultrasonique, aéropolissage Airflow (jet de poudre fine anti-taches), polissage professionnel et fluoration personnalisée.',
       ],
     },
     stages: {
       ro: [
         {
           title: 'Control periodic și evaluare gingivală',
-          detail: 'Verificarea dinților, a lucrărilor existente și a igienei orale.',
+          detail: 'Verificarea dinților, a lucrărilor existente, a implanturilor și a sănătății parodontale.',
         },
         {
-          title: 'Igienizare profesională completă',
-          detail: 'Detartraj cu ultrasunete, îndepărtarea colorațiilor, periaj profesional și fluorizare.',
+          title: 'Detartraj cu ultrasunete și Airflow',
+          detail: 'Îndepărtarea tartrului, a plăcii bacteriene și a petelor extrinseci cu ajutorul jetului fin de pulbere Airflow.',
         },
         {
-          title: 'Prevenție pediatrică (sigilări, fluorizări)',
-          detail: 'Protejarea molarilor definitivi nou erupți împotriva cariilor de șanțuri și fosete.',
+          title: 'Periaj profesional și fluorizare',
+          detail: 'Finisarea suprafețelor dentare și aplicarea topică de fluor atunci când este indicată.',
         },
         {
-          title: 'Recomandări personalizate',
-          detail: 'Alegerea tehnicii de periaj, a periuțelor interdentare și a programului de control.',
+          title: 'Recomandări personalizate de igienă',
+          detail: 'Alegerea tehnicii de periaj, a periuțelor interdentare și stabilirea intervalului optim de control.',
         },
       ],
       en: [
         {
-          title: 'Routine Checkup & Screening',
-          detail: 'Checking natural teeth, fillings, crowns, and gingival health.',
+          title: 'Routine Checkup & Gum Screening',
+          detail: 'Checking natural teeth, restorations, implants, and gingival health.',
         },
         {
-          title: 'Comprehensive Hygiene Session',
-          detail: 'Ultrasonic scaling, stain removal, polishing, and topical fluoride when indicated.',
+          title: 'Ultrasonic Scaling & Airflow Cleaning',
+          detail: 'Removing tartar, bacterial biofilm, and surface stains gently with our Airflow powder-jet system.',
         },
         {
-          title: 'Pediatric Prevention',
-          detail: 'Protective fissure sealants on newly erupted permanent molars and gentle decay care.',
+          title: 'Polishing & Topical Fluoridation',
+          detail: 'Smoothing enamel surfaces and applying fluoride protection when clinically indicated.',
         },
         {
           title: 'Personalized Home-Care Plan',
@@ -1492,15 +1492,15 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: [
         {
           title: 'Contrôle périodique',
-          detail: 'Examen des dents, restaurations et de la santé gingivale.',
+          detail: 'Examen des dents, restaurations, implants et de la santé gingivale.',
         },
         {
-          title: 'Prophylaxie complète',
-          detail: 'Détartrage ultrasonore, élimination des colorations et polissage.',
+          title: 'Détartrage ultrasonique & Airflow',
+          detail: 'Élimination du tartre, du biofilm bactérien et des colorations par jet de poudre fine Airflow.',
         },
         {
-          title: 'Prévention pédiatrique',
-          detail: 'Scellement des sillons des molaires permanentes et soins en douceur.',
+          title: 'Polissage & fluoration',
+          detail: 'Lissage de l’émail et application protectrice de fluor selon l’indication clinique.',
         },
         {
           title: 'Conseils personnalisés',
@@ -1511,18 +1511,18 @@ export const SPECIALTIES: SpecialtyItem[] = [
     indications: {
       ro: [
         'Control și igienizare periodică la fiecare 6 luni;',
-        'Întreținerea lucrărilor protetice și a implanturilor;',
-        'Monitorizarea erupției dentare și protecția molarilor la copii și adolescenți.',
+        'Îndepărtarea petelor de cafea, ceai sau nicotină cu Airflow;',
+        'Întreținerea lucrărilor protetice, a fațetelor și a implanturilor dentare.',
       ],
       en: [
-        'Routine checkup and hygiene every 6 months;',
-        'Maintenance of dental implants, veneers, and crowns;',
-        'Monitoring tooth eruption and cavity prevention in children.',
+        'Routine checkup and professional hygiene every 6 months;',
+        'Removal of coffee, tea, or extrinsic enamel staining with Airflow;',
+        'Maintenance of dental implants, veneers, and ceramic crowns.',
       ],
       fr: [
         'Bilan et prophylaxie tous les 6 mois ;',
-        'Maintenance des implants, facettes et couronnes ;',
-        'Suivi de l’éruption dentaire et prévention carieuse chez l’enfant.',
+        'Élimination des colorations liées au café, au thé ou au tabac par Airflow ;',
+        'Maintenance des implants, facettes et couronnes céramiques.',
       ],
     },
     limitations: {
@@ -1537,6 +1537,170 @@ export const SPECIALTIES: SpecialtyItem[] = [
       fr: [
         'Le détartrage professionnel complète sans remplacer l’hygiène quotidienne à domicile ;',
         'Les caries profondes ou parodontites nécessitent des soins curatifs spécifiques.',
+      ],
+    },
+    faqs: {
+      ro: [
+        {
+          q: 'Cât de des este recomandată ședința de profilaxie?',
+          a: 'În general o dată la 6 luni pentru adulții cu gingii sănătoase, sau la 3–4 luni în cazul pacienților cu implanturi ori istoric parodontal.',
+        },
+      ],
+      en: [
+        {
+          q: 'How often is professional prophylaxis recommended?',
+          a: 'Typically every 6 months for healthy gums, or every 3–4 months for implant and periodontal maintenance.',
+        },
+      ],
+      fr: [
+        {
+          q: 'À quelle fréquence prévoir une séance de prophylaxie ?',
+          a: 'En général tous les 6 mois, ou tous les 3 à 4 mois pour la maintenance implantaire et parodontale.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'pedodontie',
+    relatedTechnologySlugs: [
+      'profilaxie-profesionala',
+      'sterilizare',
+      'diagnostic-digital',
+    ],
+    doctorNames: ['Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
+    bookingSpecialtyId: 'pedodontics',
+    cardImage: {
+      src: '/images/specialties/profilaxie-si-pedodontie-card.webp',
+      alt: {
+        ro: 'Imagine ilustrativă pentru pedodonție — copil învățând periajul dentar corect',
+        en: 'Illustrative pediatric dentistry visual showing child brushing instruction',
+        fr: 'Visuel illustratif de pédodontie montrant un enfant apprenant le brossage',
+      },
+      illustrative: true,
+    },
+    detailImage: {
+      src: '/images/specialties/profilaxie-si-pedodontie-detail.webp',
+      alt: {
+        ro: 'Ilustrație clinică pentru consultație prietenoasă de pedodonție și educație pentru igiena orală',
+        en: 'Illustrative child-friendly pediatric dental visit demonstrating gentle preventive care',
+        fr: 'Illustration d’une consultation de pédodontie pédagogique dans un climat rassurant',
+      },
+      illustrative: true,
+    },
+    title: {
+      ro: 'Pedodonție (Stomatologie Copii)',
+      en: 'Pediatric Dentistry (Pedodontics)',
+      fr: 'Pédodontie (Dentisterie Pédiatrique)',
+    },
+    shortSubtitle: {
+      ro: 'Tratamente blânde pentru copii, sigilări dentare și monitorizarea erupției',
+      en: 'Gentle dental care for children, fissure sealants, and eruption monitoring',
+      fr: 'Soins doux pour les enfants, scellement des sillons et suivi de l’éruption',
+    },
+    metaDescription: {
+      ro: 'Pedodonție la Clinica Stomatologică Opran București: acomodare blândă, profilaxie copil, sigilări dentare și tratamente pentru dinți temporari și permanenți.',
+      en: 'Pediatric dentistry in Bucharest at Opran Dental Clinic: gentle introduction, fissure sealants, child prophylaxis, and care for primary teeth.',
+      fr: 'Pédodontie à la Clinique Dentaire Opran à Bucarest : accueil rassurant, prophylaxie enfant, scellement des sillons et soins adaptés.',
+    },
+    overview: {
+      ro: [
+        'Pedodonția se ocupă de sănătatea orală a copiilor și adolescenților, punând accent pe o experiență pozitivă, calmă și fără teamă în cabinetul stomatologic.',
+        'La Clinica Stomatologică Opran oferim ședințe de acomodare, profilaxie adaptată vârstei, sigilări ale molarilor pentru prevenirea cariilor și tratamente blânde ale dinților temporari și permanenți.',
+      ],
+      en: [
+        'Pediatric dentistry focuses on children’s and teens’ oral health through calm, patient-paced visits designed to build lifelong confidence in dental care.',
+        'At Opran Dental Clinic, our team provides gentle accommodation visits, child prophylaxis, protective fissure sealants on newly erupted molars, and careful treatment of primary and young permanent teeth.',
+      ],
+      fr: [
+        'La pédodontie accompagne la santé bucco-dentaire des enfants et des adolescents dans un climat calme, ludique et rassurant.',
+        'À la Clinique Dentaire Opran, nous proposons des visites de découverte en douceur, des soins de prophylaxie adaptés, le scellement préventif des sillons et le traitement des dents temporaires et permanentes.',
+      ],
+    },
+    stages: {
+      ro: [
+        {
+          title: 'Vizită de acomodare și evaluare blândă',
+          detail: 'Familiarizarea copilului cu cabinetul și verificarea erupției și a dinților temporari/permanenți.',
+        },
+        {
+          title: 'Profilaxie copil și educație de periaj',
+          detail: 'Periaj profesional blând, Airflow adaptat copiilor, fluorizare și exersarea periajului corect.',
+        },
+        {
+          title: 'Sigilări dentare preventive',
+          detail: 'Protejarea șanțurilor și fosetelor molarilor definitivi și temporari împotriva cariilor.',
+        },
+        {
+          title: 'Tratamente conservative pentru copii',
+          detail: 'Obturații și tratamente specifice dinților temporari într-o atmosferă calmă și răbdătoare.',
+        },
+      ],
+      en: [
+        {
+          title: 'Gentle Introduction & Checkup',
+          detail: 'Helping your child feel comfortable while checking tooth eruption and enamel health.',
+        },
+        {
+          title: 'Child Prophylaxis & Brushing Habits',
+          detail: 'Gentle polishing, kid-friendly hygiene instruction, and topical fluoride protection.',
+        },
+        {
+          title: 'Protective Fissure Sealants',
+          detail: 'Sealing deep grooves on primary and newly erupted permanent molars against decay.',
+        },
+        {
+          title: 'Conservative Pediatric Restorations',
+          detail: 'Gentle fillings and primary tooth care in a supportive, unhurried setting.',
+        },
+      ],
+      fr: [
+        {
+          title: 'Visite de découverte et bilan doux',
+          detail: 'Accueil rassurant de l’enfant et suivi de l’éruption des dents temporaires et permanentes.',
+        },
+        {
+          title: 'Prophylaxie enfant et apprentissage du brossage',
+          detail: 'Polissage doux, conseils ludiques d’hygiène et fluoration si indiquée.',
+        },
+        {
+          title: 'Scellement préventif des sillons',
+          detail: 'Protection des molaires nouvellement apparues contre les caries.',
+        },
+        {
+          title: 'Soins conservateurs adaptés aux enfants',
+          detail: 'Obturations douces et suivi attentif de la denture mixte.',
+        },
+      ],
+    },
+    indications: {
+      ro: [
+        'Prima vizită de acomodare și controale periodice la 6 luni;',
+        'Sigilarea molarilor permanenți la 6–7 ani și a premolarilor/molarilor de 12 ani;',
+        'Tratamentul cariilor pe dinți de lapte sau dinți permanenți tineri.',
+      ],
+      en: [
+        'First dental introduction visits and regular 6-month checkups;',
+        'Fissure sealing of permanent molars around age 6–7 and 12;',
+        'Treatment of cavities on primary or young permanent teeth.',
+      ],
+      fr: [
+        'Première visite de découverte et contrôles semestriels ;',
+        'Scellement des sillons des molaires permanentes vers 6–7 ans et 12 ans ;',
+        'Traitement des caries sur dents de lait ou dents permanentes immatures.',
+      ],
+    },
+    limitations: {
+      ro: [
+        'Succesul prevenției depinde de periajul zilnic supravegheat de părinți și de limitarea gustărilor dulci;',
+        'Anomaliile de aliniere sau mușcătură sunt evaluate împreună cu medicul ortodont.',
+      ],
+      en: [
+        'Long-term cavity prevention depends on parent-supervised daily brushing and balanced nutrition;',
+        'Bite or alignment concerns are coordinated early with our orthodontic specialists.',
+      ],
+      fr: [
+        'La prévention repose sur un brossage quotidien supervisé par les parents et une alimentation équilibrée ;',
+        'Les anomalies d’alignement sont évaluées conjointement avec nos orthodontistes.',
       ],
     },
     faqs: {
