@@ -912,7 +912,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'profilaxie-profesionala',
       'diagnostic-digital',
     ],
-    doctorNames: ['Dr. Ana Mindrican'],
+    doctorNames: ['Dr. Anca Mindrican'],
     bookingSpecialtyId: 'periodontics',
     cardImage: {
       src: '/images/specialties/parodontologie-card.webp',
@@ -1403,7 +1403,7 @@ export const SPECIALTIES: SpecialtyItem[] = [
       'sterilizare',
       'diagnostic-digital',
     ],
-    doctorNames: ['Dr. Ana Mindrican', 'Dr. Adriana-Ioana Sterie', 'Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
+    doctorNames: ['Dr. Anca Mindrican', 'Dr. Adriana-Ioana Sterie', 'Dr. Mariana Smădu', 'Dr. Virginia Pungaru'],
     bookingSpecialtyId: 'prophylaxis',
     cardImage: {
       src: '/images/specialties/profilaxie-card.webp',

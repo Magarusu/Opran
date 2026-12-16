@@ -34,7 +34,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'Medic dentist cu peste 30 de ani de experiență de la absolvire (1994), Dr. Radu-Eremia Opran practică și în Franța (La Crèche) și asigură consultații directe în limbile română, franceză, engleză și spaniolă.',
     franceBadge: 'Practică RO & FR',
-    staffSectionTitle: 'Management & Relații Pacienți',
+    staffSectionTitle: 'Asistență Medicală, Management & Relații Pacienți',
   },
   en: {
     langLabel: 'Languages:',
@@ -48,7 +48,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'With over 30 years of dental experience (graduated 1994) and active clinical practice in France (La Crèche), Dr. Radu-Eremia Opran consults fluently in Romanian, French, English, and Spanish.',
     franceBadge: 'Practices in RO & FR',
-    staffSectionTitle: 'Management & Patient Coordination',
+    staffSectionTitle: 'Clinical Support, Management & Patient Coordination',
   },
   fr: {
     langLabel: 'Langues :',
@@ -62,7 +62,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'Exerçant également en France (SEL Dr Radu Opran, La Crèche) avec plus de 30 ans d’expérience (diplômé en 1994), le Dr Radu-Eremia Opran vous accueille directement en français pour vos soins d’implantologie et de prothèse.',
     franceBadge: 'Exercice France & Roumanie',
-    staffSectionTitle: 'Direction & Coordination Patients',
+    staffSectionTitle: 'Assistance Clinique, Direction & Coordination Patients',
   },
 }
 
@@ -127,9 +127,11 @@ export const TeamGrid: React.FC<{
               <div className="p-5 space-y-2">
                 <h2 className="text-base font-semibold text-[#2E6B5A]">{m.name}</h2>
                 <p className="text-xs font-medium text-[#4F8F77] leading-snug">{m.role[locale]}</p>
-                <p className="text-xs text-slate-500">
-                  <strong>{t.langLabel}</strong> {m.languages[locale]}
-                </p>
+                {m.languages && (
+                  <p className="text-xs text-slate-500">
+                    <strong>{t.langLabel}</strong> {m.languages[locale]}
+                  </p>
+                )}
                 {m.bio && (
                   <p className="text-xs text-slate-600 leading-relaxed pt-1 line-clamp-3">
                     {m.bio[locale]}
@@ -178,9 +180,11 @@ export const TeamGrid: React.FC<{
                     <p className="text-xs font-medium text-[#4F8F77] leading-snug">
                       {m.role[locale]}
                     </p>
-                    <p className="text-xs text-slate-500">
-                      <strong>{t.langLabel}</strong> {m.languages[locale]}
-                    </p>
+                    {m.languages && (
+                      <p className="text-xs text-slate-500">
+                        <strong>{t.langLabel}</strong> {m.languages[locale]}
+                      </p>
+                    )}
                     {m.bio && (
                       <p className="text-xs text-slate-600 leading-relaxed pt-1">
                         {m.bio[locale]}
@@ -231,12 +235,14 @@ export const TeamGrid: React.FC<{
             <div className="p-6 space-y-5 text-sm text-slate-700">
               {selected.bio && <p className="leading-relaxed text-slate-800">{selected.bio[locale]}</p>}
 
-              <div className="flex items-center gap-2 text-xs font-medium text-[#2E6B5A] bg-[#F4F7F4] px-3.5 py-2 rounded">
-                <Languages className="w-4 h-4 shrink-0" />
-                <span>
-                  {t.langLabel} {selected.languages[locale]}
-                </span>
-              </div>
+              {selected.languages && (
+                <div className="flex items-center gap-2 text-xs font-medium text-[#2E6B5A] bg-[#F4F7F4] px-3.5 py-2 rounded">
+                  <Languages className="w-4 h-4 shrink-0" />
+                  <span>
+                    {t.langLabel} {selected.languages[locale]}
+                  </span>
+                </div>
+              )}
 
               {selected.education && (
                 <div className="space-y-1.5">

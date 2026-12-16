@@ -510,7 +510,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <div className="p-5 space-y-1.5">
                   <h3 className="text-base font-semibold text-[#2E6B5A]">{member.name}</h3>
                   <p className="text-xs font-medium text-[#4F8F77]">{member.role[loc]}</p>
-                  <p className="text-xs text-slate-500">{member.languages[loc]}</p>
+                  {member.languages && (
+                    <p className="text-xs text-slate-500">{member.languages[loc]}</p>
+                  )}
                 </div>
               </div>
             ))}

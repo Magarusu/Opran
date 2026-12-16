@@ -297,7 +297,9 @@ export default async function SpecialtyDetailPage({
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#2E6B5A] truncate">{doc.name}</p>
                   <p className="text-xs text-[#4F8F77] line-clamp-2">{doc.role[loc]}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{doc.languages[loc]}</p>
+                  {doc.languages && (
+                    <p className="text-[11px] text-slate-500 mt-0.5">{doc.languages[loc]}</p>
+                  )}
                 </div>
               </Link>
             ))}

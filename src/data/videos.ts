@@ -91,8 +91,8 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
     id: 'fatete-ceramice',
     priority: 2,
     specialtySlug: 'estetica-dentara',
-    videoSrc: '/videos/procedures/fatete-ceramice.mp4',
-    posterSrc: '/images/videos/fatete-ceramice-poster.jpg',
+    videoSrc: '/videos/procedures/fatete-ceramice.mp4?v=2',
+    posterSrc: '/images/videos/fatete-ceramice-poster.jpg?v=2',
     durationLabel: '0:20',
     title: {
       ro: '02. Fațetele ceramice: etapele restaurării estetice',
@@ -307,8 +307,8 @@ export const PROCEDURE_VIDEOS: ProcedureVideo[] = [
     id: 'ortodontie-alignere',
     priority: 5,
     specialtySlug: 'ortodontie',
-    videoSrc: '/videos/procedures/ortodontie-alignere.mp4',
-    posterSrc: '/images/videos/ortodontie-alignere-poster.jpg',
+    videoSrc: '/videos/procedures/ortodontie-alignere.mp4?v=2',
+    posterSrc: '/images/videos/ortodontie-alignere-poster.jpg?v=2',
     durationLabel: '0:20',
     title: {
       ro: '05. Ortodonție digitală: tratamentul cu alignere transparente',

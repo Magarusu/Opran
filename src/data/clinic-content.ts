@@ -464,7 +464,7 @@ export interface TeamMember {
   hasCv: boolean
   serviceIds: SpecialtyId[]
   role: Record<Locale, string>
-  languages: Record<Locale, string>
+  languages?: Record<Locale, string>
   bio?: Record<Locale, string>
   education?: Record<Locale, string>
   highlights?: Record<Locale, string[]>
@@ -574,9 +574,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     hasCv: false,
     serviceIds: ['orthodontics', 'aesthetics', 'implantology', 'prosthetics', 'prophylaxis', 'pedodontics'],
     role: {
-      ro: 'Medic Primar Ortodont • Competență Radiologie-Diagnostic',
-      en: 'Senior Orthodontist • Diagnostic Radiology',
-      fr: 'Orthodontiste Senior • Radiologie Diagnostique',
+      ro: 'Medic Primar Dentist • Medic Primar Ortodont • Competență Radio-Diagnostic',
+      en: 'Senior General Dentist • Senior Orthodontist • Diagnostic Radiology Competence',
+      fr: 'Chirurgien-Dentiste Senior • Orthodontiste Senior • Compétence Radio-Diagnostic',
     },
     languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
   },
@@ -624,17 +624,57 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
   },
   {
-    name: 'Dr. Ana Mindrican',
+    name: 'Dr. Anca Mindrican',
     initials: 'AM',
-    photo: null,
-    hasCv: false,
+    photo: '/images/clinic/doctors/dr-anca-mindrican.jpg',
+    hasCv: true,
     serviceIds: ['periodontics', 'prophylaxis'],
     role: {
       ro: 'Medic Specialist • Parodontologie',
       en: 'Specialist • Periodontics',
       fr: 'Spécialiste • Parodontologie',
     },
-    languages: { ro: 'Română, Engleză', en: 'Romanian, English', fr: 'Roumain, Anglais' },
+    languages: {
+      ro: 'Română, Engleză, Franceză, Spaniolă',
+      en: 'Romanian, English, French, Spanish',
+      fr: 'Roumain, Anglais, Français, Espagnol',
+    },
+    education: {
+      ro: 'UMF „Carol Davila” București — Facultatea de Medicină Dentară (2013) • Rezidențiat în Parodontologie (2015–2018)',
+      en: 'Carol Davila University of Medicine and Pharmacy, Bucharest — Faculty of Dental Medicine (2013) • Residency in Periodontology (2015–2018)',
+      fr: 'UMF « Carol Davila » Bucarest — Faculté de Médecine Dentaire (2013) • Internat en Parodontologie (2015–2018)',
+    },
+    bio: {
+      ro: 'Medic specialist parodontologie cu 13 ani de experiență în medicina dentară, dedicată prevenției, diagnosticului și tratamentului afecțiunilor parodontale, precum și abordărilor moderne de management al țesuturilor moi.',
+      en: 'Specialist in periodontology with 13 years of clinical experience in dentistry, dedicated to the prevention, diagnosis, and treatment of periodontal disease as well as modern soft tissue management.',
+      fr: 'Spécialiste en parodontologie forte de 13 ans d’expérience en médecine dentaire, dédiée à la prévention, au diagnostic et au traitement des affections parodontales ainsi qu’aux approches modernes de gestion des tissus mous.',
+    },
+    highlights: {
+      ro: [
+        'Soft Tissue Management — Dr. Vanessa Frazão, București (9–10 noiembrie 2026)',
+        'EuroPerio 11, Viena (14–17 mai 2025)',
+        'Soft Tissue Management – A 4-Day Odyssey — Dr. Ricardo Kern, București (2–5 octombrie 2023)',
+        'iPerio Masterclass by Prof. Giulio Rasperini, Piacenza (11–15 iulie 2022)',
+        '3rd International Symposium, Florența (7–8 februarie 2020)',
+        '2nd International Symposium San Raffaele, Florența (9–10 februarie 2018)',
+      ],
+      en: [
+        'Soft Tissue Management — Dr. Vanessa Frazão, Bucharest (November 9–10, 2026)',
+        'EuroPerio 11, Vienna (May 14–17, 2025)',
+        'Soft Tissue Management – A 4-Day Odyssey — Dr. Ricardo Kern, Bucharest (October 2–5, 2023)',
+        'iPerio Masterclass by Prof. Giulio Rasperini, Piacenza (July 11–15, 2022)',
+        '3rd International Symposium, Florence (February 7–8, 2020)',
+        '2nd International Symposium San Raffaele, Florence (February 9–10, 2018)',
+      ],
+      fr: [
+        'Soft Tissue Management — Dr Vanessa Frazão, Bucarest (9–10 novembre 2026)',
+        'EuroPerio 11, Vienne (14–17 mai 2025)',
+        'Soft Tissue Management – A 4-Day Odyssey — Dr Ricardo Kern, Bucarest (2–5 octobre 2023)',
+        'iPerio Masterclass par le Prof. Giulio Rasperini, Piacenza (11–15 juillet 2022)',
+        '3rd International Symposium, Florence (7–8 février 2020)',
+        '2nd International Symposium San Raffaele, Florence (9–10 février 2018)',
+      ],
+    },
   },
   {
     name: 'Dr. Andrei Grama',
@@ -695,7 +735,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Dr. George Stuparu',
     initials: 'GS',
-    photo: '/images/clinic/doctors/dr-george-stuparu.png',
+    photo: '/images/clinic/doctors/dr-george-stuparu.jpg',
     hasCv: true,
     serviceIds: ['surgery', 'implantology'],
     role: {
@@ -742,9 +782,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const CLINIC_STAFF: TeamMember[] = [
   {
-    name: 'Florina Berevoescu',
-    initials: 'FB',
-    photo: '/images/clinic/doctors/florina-berevoescu.jpg',
+    name: 'Florina Cămăraș',
+    initials: 'FC',
+    photo: '/images/clinic/doctors/florina-camaras.jpg',
     hasCv: false,
     serviceIds: [],
     role: {
@@ -757,6 +797,18 @@ export const CLINIC_STAFF: TeamMember[] = [
       ro: 'Office managerul clinicii. Vă ajută cu programările și cu informațiile de care aveți nevoie pentru vizita la clinică.',
       en: 'Clinic Office Manager. Assists you with scheduling appointments and all the information you need for your visit.',
       fr: 'Office manager de la clinique. Elle vous accompagne pour vos prises de rendez-vous et toutes les informations nécessaires à votre visite.',
+    },
+  },
+  {
+    name: 'Mihaela Rădulescu',
+    initials: 'MR',
+    photo: '/images/clinic/doctors/mihaela-radulescu.jpg',
+    hasCv: false,
+    serviceIds: [],
+    role: {
+      ro: 'Asistent Medical Coordonator',
+      en: 'Coordinating Dental Assistant',
+      fr: 'Assistante Médicale Coordinatrice',
     },
   },
 ]
