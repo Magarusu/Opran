@@ -718,7 +718,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <p className="text-xs font-medium text-[#3D7A66] leading-snug">
                     {member.role[loc]}
                   </p>
-                  <p className="text-xs text-stone-500">{member.languages[loc]}</p>
+                  {member.languages && (
+                    <p className="text-xs text-stone-500">{member.languages[loc]}</p>
+                  )}
                 </div>
               </Link>
             ))}

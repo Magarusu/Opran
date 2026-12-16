@@ -34,7 +34,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'Medic dentist cu peste 30 de ani de experiență de la absolvire (1994), Dr. Radu-Eremia Opran practică și în Franța (La Crèche) și asigură consultații directe în limbile română, franceză, engleză și spaniolă.',
     franceBadge: 'Practică RO & FR',
-    staffSectionTitle: 'Management & Relații Pacienți',
+    staffSectionTitle: 'Asistență Medicală, Management & Relații Pacienți',
   },
   en: {
     langLabel: 'Languages:',
@@ -48,7 +48,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'With over 30 years of dental experience (graduated 1994) and active clinical practice in France (La Crèche), Dr. Radu-Eremia Opran consults fluently in Romanian, French, English, and Spanish.',
     franceBadge: 'Practices in RO & FR',
-    staffSectionTitle: 'Management & Patient Coordination',
+    staffSectionTitle: 'Clinical Support, Management & Patient Coordination',
   },
   fr: {
     langLabel: 'Langues :',
@@ -62,7 +62,7 @@ const UI_COPY: Record<
     franceSpotlightBody:
       'Exerçant également en France (SEL Dr Radu Opran, La Crèche) avec plus de 30 ans d’expérience (diplômé en 1994), le Dr Radu-Eremia Opran vous accueille directement en français pour vos soins d’implantologie et de prothèse.',
     franceBadge: 'Exercice France & Roumanie',
-    staffSectionTitle: 'Direction & Coordination Patients',
+    staffSectionTitle: 'Assistance Clinique, Direction & Coordination Patients',
   },
 }
 
@@ -141,9 +141,11 @@ export const TeamGrid: React.FC<{
                   <p className="text-xs font-medium text-[#3D7A66] leading-snug">
                     {m.role[locale]}
                   </p>
-                  <p className="text-xs text-stone-500">
-                    <strong className="text-stone-700">{t.langLabel}</strong> {m.languages[locale]}
-                  </p>
+                  {m.languages && (
+                    <p className="text-xs text-stone-500">
+                      <strong className="text-stone-700">{t.langLabel}</strong> {m.languages[locale]}
+                    </p>
+                  )}
                   {m.bio && (
                     <p className="text-xs text-stone-600 leading-relaxed pt-1 line-clamp-3">
                       {m.bio[locale]}
@@ -206,10 +208,12 @@ export const TeamGrid: React.FC<{
                     <p className="text-xs font-medium text-[#3D7A66] leading-snug">
                       {m.role[locale]}
                     </p>
-                    <p className="text-xs text-stone-500">
-                      <strong className="text-stone-700">{t.langLabel}</strong>{' '}
-                      {m.languages[locale]}
-                    </p>
+                    {m.languages && (
+                      <p className="text-xs text-stone-500">
+                        <strong className="text-stone-700">{t.langLabel}</strong>{' '}
+                        {m.languages[locale]}
+                      </p>
+                    )}
                     {m.bio && (
                       <p className="text-xs text-stone-600 leading-relaxed pt-1">
                         {m.bio[locale]}
@@ -267,12 +271,14 @@ export const TeamGrid: React.FC<{
                 <p className="leading-relaxed text-[#182320]">{selected.bio[locale]}</p>
               )}
 
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#1B4D3E] bg-[#F3F5F2] px-4 py-2 rounded-full">
-                <Languages className="w-4 h-4 shrink-0 text-[#3D7A66]" />
-                <span>
-                  {t.langLabel} {selected.languages[locale]}
-                </span>
-              </div>
+              {selected.languages && (
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-[#1B4D3E] bg-[#F3F5F2] px-4 py-2 rounded-full">
+                  <Languages className="w-4 h-4 shrink-0 text-[#3D7A66]" />
+                  <span>
+                    {t.langLabel} {selected.languages[locale]}
+                  </span>
+                </div>
+              )}
 
               {selected.education && (
                 <div className="space-y-1.5">

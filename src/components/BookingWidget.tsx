@@ -443,7 +443,9 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold truncate">{m.name}</div>
                     <div className="text-[11px] text-[#3D7A66] truncate">{m.role[locale]}</div>
-                    <div className="text-[10px] text-stone-500 mt-0.5">{m.languages[locale]}</div>
+                    {m.languages && (
+                      <div className="text-[10px] text-stone-500 mt-0.5">{m.languages[locale]}</div>
+                    )}
                     {!available && (
                       <div className="mt-1 inline-block text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-600">
                         {c.notOfferedLabel}
