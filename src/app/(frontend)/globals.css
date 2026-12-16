@@ -44,29 +44,13 @@
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
   --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
 }
 
 @layer utilities {
-  .clinic-triangle-bottom {
-    clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
-  }
-  .clinic-triangle-top {
-    clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 100%, 0 100%);
-  }
-  .hero-triptych {
-    height: auto;
-  }
-  .hero-overlay-band {
-    margin-top: 0;
-  }
-  @media (min-width: 48rem) {
-    .hero-triptych {
-      height: clamp(640px, min(41vw, 80vh), 1500px);
-    }
-    .hero-overlay-band {
-      margin-top: calc(-1 * clamp(200px, min(12vw, 22vh), 320px));
-    }
+  .font-display {
+    font-family: var(--font-display);
   }
   .container {
     width: 100%;
@@ -236,6 +220,7 @@
 
 html {
   opacity: 0;
+  scroll-behavior: smooth;
 }
 
 html[data-theme='dark'],

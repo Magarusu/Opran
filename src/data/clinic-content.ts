@@ -766,6 +766,7 @@ export interface TariffItem {
   category: Record<Locale, string>
   name: Record<Locale, string>
   priceLabel: string
+  eurLabel?: string
   unitPriceRon: number
   unitPriceEur: number
   isRange?: boolean
@@ -857,6 +858,7 @@ export const TARIFF_CATALOG: TariffItem[] = [
     category: { ro: 'Implantologie', en: 'Implantology', fr: 'Implantologie' },
     name: { ro: 'Adiție os / membrană', en: 'Bone graft / membrane', fr: 'Greffe osseuse / membrane' },
     priceLabel: '2.000 – 3.500 lei',
+    eurLabel: '~€400 – €700',
     unitPriceRon: 2000,
     unitPriceEur: 400,
     isRange: true,

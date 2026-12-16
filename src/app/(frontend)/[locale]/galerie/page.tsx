@@ -2,6 +2,7 @@ import React from 'react'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { GALLERY_ITEMS } from '@/data/clinic-content'
+import { GalleryGrid } from '@/components/GalleryGrid'
 
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
   ro: {
@@ -31,35 +32,19 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
   const c = COPY[loc]
 
   return (
-    <div className="bg-white py-14 sm:py-20">
-      <div className="container max-w-5xl space-y-10">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
+      <div className="container max-w-6xl space-y-10">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
-          <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
+          <p className="text-stone-600 max-w-2xl leading-relaxed">{c.subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {GALLERY_ITEMS.map((item) => (
-            <div
-              key={item.src}
-              className="rounded-md overflow-hidden border border-slate-200 bg-white shadow-sm group"
-            >
-              <div className="h-48 overflow-hidden bg-slate-100">
-                <img
-                  src={item.src}
-                  alt={item.label[loc]}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-4">
-                <p className="text-sm font-medium text-[#2E6B5A]">{item.label[loc]}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <GalleryGrid items={GALLERY_ITEMS} locale={loc} />
       </div>
     </div>
   )

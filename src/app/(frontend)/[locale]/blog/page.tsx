@@ -161,14 +161,16 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   }
 
   return (
-    <div className="bg-white py-14 sm:py-20">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
       <div className="container max-w-5xl space-y-10">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
-          <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
+          <p className="text-stone-600 max-w-2xl leading-relaxed">{c.subtitle}</p>
         </div>
 
         {cmsPosts.length > 0 && (
@@ -177,15 +179,15 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
               <Link
                 key={post.slug}
                 href={`/posts/${post.slug}`}
-                className="p-6 rounded-md border border-slate-200 hover:border-[#2E6B5A] bg-white space-y-3 transition-colors"
+                className="p-6 rounded-2xl border border-stone-200/80 hover:border-[#1B4D3E] bg-white space-y-3 transition-all shadow-2xs hover:shadow-md"
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#4F8F77]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#3D7A66]">
                   <BookOpen className="w-3.5 h-3.5" />
                   {post.tag}
                 </span>
-                <h2 className="text-xl font-semibold text-[#2E6B5A]">{post.title}</h2>
+                <h2 className="font-display text-xl font-semibold text-[#182320]">{post.title}</h2>
                 {post.excerpt && (
-                  <p className="text-sm text-slate-600 leading-relaxed">{post.excerpt}</p>
+                  <p className="text-sm text-stone-600 leading-relaxed">{post.excerpt}</p>
                 )}
               </Link>
             ))}
@@ -196,19 +198,19 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           {c.posts.map((post) => (
             <article
               key={post.title}
-              className="p-6 rounded-md border border-slate-200 bg-[#F4F7F4]/40 flex flex-col justify-between gap-4"
+              className="p-6 sm:p-7 rounded-2xl border border-stone-200/80 bg-white flex flex-col justify-between gap-4 shadow-2xs hover:shadow-md transition-all"
             >
               <div className="space-y-2.5">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#4F8F77]">
-                  <BookOpen className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3F5F2] text-[#1B4D3E]">
+                  <BookOpen className="w-3 h-3" />
                   {post.tag}
                 </span>
-                <h2 className="text-xl font-semibold text-[#2E6B5A]">{post.title}</h2>
-                <p className="text-sm text-slate-600 leading-relaxed">{post.excerpt}</p>
+                <h2 className="font-display text-xl font-semibold text-[#182320]">{post.title}</h2>
+                <p className="text-sm text-stone-600 leading-relaxed">{post.excerpt}</p>
               </div>
               <Link
                 href={localizedPath(loc, `/tratamente/${post.specialtySlug}`)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] hover:text-[#4F8F77] uppercase tracking-wider"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B4D3E] hover:text-[#3D7A66] uppercase tracking-wider"
               >
                 <span>{c.readSpecialty}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

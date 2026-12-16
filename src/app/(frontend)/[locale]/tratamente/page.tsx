@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { SPECIALTIES } from '@/data/specialties'
 import { SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
-import { SpecialtyCard } from '@/components/SpecialtyCard'
+import { TreatmentsCatalog } from '@/components/TreatmentsCatalog'
 import { ArrowRight } from 'lucide-react'
 
 const COPY: Record<
@@ -103,41 +103,37 @@ export default async function TreatmentsHubPage({
   const c = COPY[loc]
 
   return (
-    <div className="bg-white py-14 sm:py-20">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
       <div className="container max-w-6xl space-y-12">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
-          <p className="text-slate-600 max-w-3xl leading-relaxed">{c.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
+          <p className="text-stone-600 max-w-3xl leading-relaxed">{c.subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SPECIALTIES.map((sp) => (
-            <SpecialtyCard
-              key={sp.slug}
-              specialty={sp}
-              locale={loc}
-              priorityBadge={c.priorityBadge}
-              videoBadge={c.videoBadge}
-              exploreLabel={c.explore}
-              illustrativeLabel={c.illustrativeBadge}
-            />
-          ))}
-        </div>
+        <TreatmentsCatalog
+          specialties={SPECIALTIES}
+          locale={loc}
+          priorityBadge={c.priorityBadge}
+          videoBadge={c.videoBadge}
+          exploreLabel={c.explore}
+        />
 
-        <p className="text-xs text-slate-500">{c.illustrativeNote}</p>
+        <p className="text-xs text-stone-500">{c.illustrativeNote}</p>
 
-        <section className="bg-[#235446] text-white rounded-md p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <h2 className="text-xl sm:text-2xl font-semibold">{c.ctaTitle}</h2>
-            <p className="text-sm text-slate-300">{c.ctaBody}</p>
+        <section className="bg-gradient-to-br from-[#1B4D3E] to-[#133A2E] text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 max-w-2xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold">{c.ctaTitle}</h2>
+            <p className="text-sm sm:text-base text-stone-200">{c.ctaBody}</p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href={localizedPath(loc, '/programari')}
-              className="inline-flex items-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#DCECE4] text-[#133A2E] text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-sm"
             >
               <span>{c.bookBtn}</span>
               <ArrowRight className="w-4 h-4" />
@@ -145,7 +141,7 @@ export default async function TreatmentsHubPage({
             {SHOW_COST_CALCULATOR_LINKS && (
               <Link
                 href={localizedPath(loc, '/calculator-costuri')}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-full transition-colors"
               >
                 <span>{c.calcBtn}</span>
               </Link>

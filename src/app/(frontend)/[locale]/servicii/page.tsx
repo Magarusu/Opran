@@ -66,14 +66,16 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   const c = COPY[loc]
 
   return (
-    <div className="bg-white py-14 sm:py-20">
-      <div className="container max-w-5xl space-y-12">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
+      <div className="container max-w-6xl space-y-12">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
-          <p className="text-slate-600 max-w-2xl">{c.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
+          <p className="text-stone-600 max-w-2xl leading-relaxed">{c.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -85,7 +87,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               priorityBadge={c.priorityBadge}
               videoBadge={c.videoBadge}
               exploreLabel={c.details}
-              illustrativeLabel={c.illustrativeBadge}
+              standardBadge={loc === 'ro' ? 'Specialitate clinică' : loc === 'en' ? 'Clinical Specialty' : 'Spécialité clinique'}
             />
           ))}
         </div>
@@ -93,7 +95,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
         <div className="pt-2">
           <Link
             href={localizedPath(loc, SHOW_COST_CALCULATOR_LINKS ? '/calculator-costuri' : '/programari')}
-            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-[#1B4D3E] hover:bg-[#133A2E] text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-colors shadow-sm"
           >
             <span>{SHOW_COST_CALCULATOR_LINKS ? c.calcCta : c.cta}</span>
             <ArrowRight className="w-4 h-4" />

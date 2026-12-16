@@ -32,14 +32,16 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
   const c = COPY[loc]
 
   return (
-    <div className="bg-white py-14 sm:py-20">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
       <div className="container max-w-6xl space-y-10">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
-          <p className="text-slate-600 max-w-3xl">{c.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
+          <p className="text-stone-600 max-w-3xl leading-relaxed">{c.subtitle}</p>
         </div>
 
         <TeamGrid members={TEAM_MEMBERS} staff={CLINIC_STAFF} locale={loc} />

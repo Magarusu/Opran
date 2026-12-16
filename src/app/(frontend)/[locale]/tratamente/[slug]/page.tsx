@@ -18,6 +18,7 @@ import {
   UserCheck,
   Cpu,
   HelpCircle,
+  ChevronDown,
 } from 'lucide-react'
 
 const UI_COPY: Record<
@@ -144,7 +145,7 @@ export default async function SpecialtyDetailPage({
   }
 
   return (
-    <div className="bg-white py-12 sm:py-16">
+    <div className="bg-[#FAF9F6] py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -152,19 +153,21 @@ export default async function SpecialtyDetailPage({
 
       <div className="container max-w-5xl space-y-12">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-200 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-stone-200/80 pb-10">
           <div className="lg:col-span-7 space-y-4">
             <Link
               href={localizedPath(loc, '/tratamente')}
-              className="inline-flex items-center text-xs font-semibold text-[#4F8F77] hover:text-[#2E6B5A]"
+              className="inline-flex items-center text-xs font-semibold text-[#3D7A66] hover:text-[#1B4D3E]"
             >
               {ui.backToAll}
             </Link>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
               {sp.shortSubtitle[loc]}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{sp.title[loc]}</h1>
-            <div className="space-y-3 text-slate-700 leading-relaxed">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#182320] leading-tight">
+              {sp.title[loc]}
+            </h1>
+            <div className="space-y-3 text-stone-700 leading-relaxed">
               {sp.overview[loc].map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -173,7 +176,7 @@ export default async function SpecialtyDetailPage({
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href={`${localizedPath(loc, '/programari')}?specialitate=${sp.bookingSpecialtyId}`}
-                className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#1B4D3E] hover:bg-[#133A2E] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-sm"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{ui.bookBtn}</span>
@@ -181,7 +184,7 @@ export default async function SpecialtyDetailPage({
               {SHOW_COST_CALCULATOR_LINKS && (
                 <Link
                   href={localizedPath(loc, '/calculator-costuri')}
-                  className="inline-flex items-center gap-2 border border-[#2E6B5A] text-[#2E6B5A] hover:bg-[#F4F7F4] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                  className="inline-flex items-center gap-2 border border-stone-300 bg-white text-[#1B4D3E] hover:bg-[#F3F5F2] text-sm font-semibold px-6 py-3 rounded-full transition-colors"
                 >
                   <Calculator className="w-4 h-4" />
                   <span>{ui.calcBtn}</span>
@@ -190,37 +193,37 @@ export default async function SpecialtyDetailPage({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] rounded-md overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+          <div className="lg:col-span-5 space-y-2">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-stone-200/80 shadow-md bg-white">
               <img
                 src={sp.detailImage.src}
                 alt={sp.detailImage.alt[loc]}
                 className="w-full h-full object-cover"
               />
-              {sp.detailImage.illustrative && (
-                <span className="absolute bottom-2.5 right-2.5 bg-slate-900/70 backdrop-blur-xs text-white text-[10px] font-medium px-2.5 py-0.5 rounded-sm">
-                  {ui.illustrativeBadge}
-                </span>
-              )}
             </div>
+            {sp.detailImage.illustrative && (
+              <p className="text-[11px] text-stone-500 text-right">{ui.illustrativeBadge}</p>
+            )}
           </div>
         </div>
 
         {/* Treatment Stages */}
         <section className="space-y-5">
-          <h2 className="text-2xl font-semibold text-[#2E6B5A]">{ui.stagesTitle}</h2>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#182320]">
+            {ui.stagesTitle}
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {sp.stages[loc].map((st, idx) => (
               <div
                 key={st.title}
-                className="p-5 rounded-md border border-slate-200 bg-[#F4F7F4]/50 flex items-start gap-4"
+                className="p-6 rounded-2xl border border-stone-200/80 bg-white flex items-start gap-4 shadow-2xs"
               >
-                <span className="w-8 h-8 rounded-full bg-[#2E6B5A] text-white text-sm font-semibold flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#1B4D3E] text-white text-sm font-semibold flex items-center justify-center shrink-0">
                   {idx + 1}
                 </span>
                 <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-[#2E6B5A]">{st.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{st.detail}</p>
+                  <h3 className="text-base font-semibold text-[#182320]">{st.title}</h3>
+                  <p className="text-sm text-stone-600 leading-relaxed">{st.detail}</p>
                 </div>
               </div>
             ))}
@@ -229,27 +232,27 @@ export default async function SpecialtyDetailPage({
 
         {/* Indications & Limitations */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-md border border-slate-200 bg-white space-y-3">
-            <h2 className="text-lg font-semibold text-[#2E6B5A] flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[#4F8F77]" />
+          <div className="p-6 sm:p-7 rounded-2xl border border-stone-200/80 bg-white space-y-3 shadow-2xs">
+            <h2 className="font-display text-xl font-semibold text-[#182320] flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-[#1B4D3E]" />
               <span>{ui.indicationsTitle}</span>
             </h2>
-            <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
+            <ul className="space-y-2 text-sm text-stone-700 leading-relaxed">
               {sp.indications[loc].map((ind) => (
                 <li key={ind} className="flex items-start gap-2">
-                  <span className="text-[#4F8F77] font-bold">•</span>
+                  <span className="text-[#3D7A66] font-bold">•</span>
                   <span>{ind}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-6 rounded-md border border-amber-200 bg-amber-50/40 space-y-3">
-            <h2 className="text-lg font-semibold text-[#2E6B5A] flex items-center gap-2">
+          <div className="p-6 sm:p-7 rounded-2xl border border-amber-200/80 bg-amber-50/50 space-y-3 shadow-2xs">
+            <h2 className="font-display text-xl font-semibold text-[#182320] flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-amber-700" />
               <span>{ui.limitationsTitle}</span>
             </h2>
-            <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
+            <ul className="space-y-2 text-sm text-stone-700 leading-relaxed">
               {sp.limitations[loc].map((lim) => (
                 <li key={lim} className="flex items-start gap-2">
                   <span className="text-amber-700 font-bold">•</span>
@@ -263,7 +266,9 @@ export default async function SpecialtyDetailPage({
         {/* Video Guide (if applicable) */}
         {video && (
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold text-[#2E6B5A]">{ui.videoTitle}</h2>
+            <h2 className="font-display text-2xl font-semibold text-[#182320]">
+              {ui.videoTitle}
+            </h2>
             <div className="max-w-2xl">
               <ProcedureVideoCard video={video} locale={loc} showSpecialtyLink={false} />
             </div>
@@ -272,8 +277,8 @@ export default async function SpecialtyDetailPage({
 
         {/* Assigned Doctors */}
         <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-[#2E6B5A] flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-[#4F8F77]" />
+          <h2 className="font-display text-2xl font-semibold text-[#182320] flex items-center gap-2">
+            <UserCheck className="w-5 h-5 text-[#3D7A66]" />
             <span>{ui.doctorsTitle}</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -281,23 +286,25 @@ export default async function SpecialtyDetailPage({
               <Link
                 key={doc.name}
                 href={localizedPath(loc, '/echipa')}
-                className="p-4 rounded-md border border-slate-200 hover:border-[#2E6B5A] bg-white flex items-center gap-4 transition-colors"
+                className="p-4 rounded-2xl border border-stone-200/80 hover:border-[#1B4D3E] bg-white flex items-center gap-4 transition-all shadow-2xs hover:shadow-sm"
               >
-                <div className="w-14 h-14 rounded-full bg-[#F4F7F4] overflow-hidden shrink-0 flex items-center justify-center border border-slate-200">
+                <div className="w-14 h-14 rounded-full bg-[#F3F5F2] overflow-hidden shrink-0 flex items-center justify-center border border-stone-200">
                   {doc.photo ? (
                     <img
                       src={doc.photo}
                       alt={doc.name}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-[50%_15%]"
                     />
                   ) : (
-                    <span className="text-sm font-semibold text-[#2E6B5A]">{doc.initials}</span>
+                    <span className="font-display text-sm font-semibold text-[#1B4D3E]">
+                      {doc.initials}
+                    </span>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#2E6B5A] truncate">{doc.name}</p>
-                  <p className="text-xs text-[#4F8F77] line-clamp-2">{doc.role[loc]}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{doc.languages[loc]}</p>
+                  <p className="text-sm font-semibold text-[#182320] truncate">{doc.name}</p>
+                  <p className="text-xs text-[#3D7A66] line-clamp-2">{doc.role[loc]}</p>
+                  <p className="text-[11px] text-stone-500 mt-0.5">{doc.languages[loc]}</p>
                 </div>
               </Link>
             ))}
@@ -306,8 +313,8 @@ export default async function SpecialtyDetailPage({
 
         {/* Related Technologies */}
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-[#2E6B5A] flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-[#4F8F77]" />
+          <h2 className="font-display text-2xl font-semibold text-[#182320] flex items-center gap-2">
+            <Cpu className="w-5 h-5 text-[#3D7A66]" />
             <span>{ui.techTitle}</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -318,39 +325,47 @@ export default async function SpecialtyDetailPage({
                 <Link
                   key={tSlug}
                   href={localizedPath(loc, `/tehnologie/${tSlug}`)}
-                  className="p-4 rounded-md border border-slate-200 hover:border-[#2E6B5A] bg-[#F4F7F4]/50 flex items-center justify-between gap-3 group"
+                  className="p-5 rounded-2xl border border-stone-200/80 hover:border-[#1B4D3E] bg-white flex items-center justify-between gap-3 group shadow-2xs hover:shadow-sm transition-all"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[#2E6B5A]">{tech.shortLabel[loc]}</p>
-                    <p className="text-xs text-slate-600 line-clamp-1">{tech.summary[loc]}</p>
+                    <p className="text-sm font-semibold text-[#182320] group-hover:text-[#1B4D3E]">
+                      {tech.shortLabel[loc]}
+                    </p>
+                    <p className="text-xs text-stone-600 line-clamp-1">{tech.summary[loc]}</p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#4F8F77] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#3D7A66] group-hover:translate-x-1 transition-transform shrink-0" />
                 </Link>
               )
             })}
           </div>
         </section>
 
-        {/* FAQs */}
+        {/* Interactive FAQ Accordions */}
         <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-[#2E6B5A] flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-[#4F8F77]" />
+          <h2 className="font-display text-2xl font-semibold text-[#182320] flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[#3D7A66]" />
             <span>{ui.faqTitle}</span>
           </h2>
           <div className="space-y-3">
-            {sp.faqs[loc].map((item) => (
-              <div
+            {sp.faqs[loc].map((item, idx) => (
+              <details
                 key={item.q}
-                className="p-5 rounded-md border border-slate-200 bg-white space-y-1.5"
+                open={idx === 0}
+                className="group rounded-2xl border border-stone-200/80 bg-white overflow-hidden shadow-2xs"
               >
-                <h3 className="text-base font-semibold text-[#2E6B5A]">{item.q}</h3>
-                <p className="text-sm text-slate-700 leading-relaxed">{item.a}</p>
-              </div>
+                <summary className="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-semibold text-base text-[#182320] hover:text-[#1B4D3E]">
+                  <span>{item.q}</span>
+                  <ChevronDown className="w-4 h-4 text-[#3D7A66] shrink-0 group-open:rotate-180 transition-transform" />
+                </summary>
+                <div className="px-5 pb-5 pt-0 text-sm text-stone-700 leading-relaxed border-t border-stone-100 mt-0 pt-3">
+                  {item.a}
+                </div>
+              </details>
             ))}
           </div>
         </section>
 
-        <p className="text-xs text-slate-500 border-t border-slate-200 pt-6">{ui.disclaimer}</p>
+        <p className="text-xs text-stone-500 border-t border-stone-200/80 pt-6">{ui.disclaimer}</p>
       </div>
     </div>
   )

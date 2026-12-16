@@ -545,19 +545,19 @@ export default async function InternationalPatientsPage({
   const stepIcons = [MessageSquare, Calendar, Building2, FileCheck2]
 
   return (
-    <div className="bg-white py-12 sm:py-16">
+    <div className="bg-[#FAF9F6] py-12 sm:py-16">
       <div className="container max-w-6xl space-y-16">
         {/* 1. Hero / Intro */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center border-b border-slate-200 pb-12">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center border-b border-stone-200/80 pb-12">
           <div className="lg:col-span-7 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
               {c.eyebrow}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A] leading-tight">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#182320] leading-tight">
               {c.title}
             </h1>
-            <p className="text-base sm:text-lg font-medium text-[#4F8F77]">{c.tagline}</p>
-            <div className="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-[#3D7A66]">{c.tagline}</p>
+            <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed">
               {c.introParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -565,54 +565,54 @@ export default async function InternationalPatientsPage({
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href={localizedPath(loc, '/programari')}
-                className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#1B4D3E] hover:bg-[#133A2E] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-sm"
               >
                 <span>{c.heroCtaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href={localizedPath(loc, '/tratamente')}
-                className="inline-flex items-center gap-2 border border-[#2E6B5A] text-[#2E6B5A] hover:bg-[#F4F7F4] text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 border border-stone-300 bg-white text-[#1B4D3E] hover:bg-[#F3F5F2] text-sm font-semibold px-6 py-3 rounded-full transition-colors"
               >
                 <span>{c.heroCtaSecondary}</span>
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[3/2] rounded-md overflow-hidden border border-slate-200 shadow-md bg-slate-100">
+          <div className="lg:col-span-5 space-y-2">
+            <div className="relative aspect-[3/2] rounded-2xl overflow-hidden border border-stone-200/80 shadow-md bg-white">
               <img
                 src="/images/international/bucharest-welcome-hero.webp"
                 alt={c.heroImageAlt}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute bottom-2.5 right-2.5 bg-slate-900/70 backdrop-blur-xs text-white text-[10px] font-medium px-2.5 py-0.5 rounded-sm">
-                {c.illustrativeBadge}
-              </span>
             </div>
+            <p className="text-[11px] text-stone-500 text-right">{c.illustrativeBadge}</p>
           </div>
         </section>
 
         {/* 2. Parcursul pacientului international */}
         <section className="space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#2E6B5A]">{c.journeyTitle}</h2>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#182320]">
+            {c.journeyTitle}
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {c.journeySteps.map((step, idx) => {
               const Icon = stepIcons[idx] ?? Stethoscope
               return (
                 <div
                   key={step.number}
-                  className="p-6 rounded-md bg-[#F4F7F4] border border-slate-200 space-y-3"
+                  className="p-6 sm:p-7 rounded-2xl bg-white border border-stone-200/80 shadow-2xs space-y-3"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#2E6B5A] text-white flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#1B4D3E] text-white flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-lg font-semibold text-[#2E6B5A]">
+                    <h3 className="font-display text-lg font-semibold text-[#182320]">
                       {step.number}. {step.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">{step.body}</p>
+                  <p className="text-sm text-stone-600 leading-relaxed">{step.body}</p>
                 </div>
               )
             })}
@@ -620,24 +620,24 @@ export default async function InternationalPatientsPage({
         </section>
 
         {/* 3. Sectiunea dedicata Frantei — portret real Dr. Radu-Eremia Opran */}
-        <section className="bg-[#235446] text-white rounded-md p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <section className="bg-gradient-to-br from-[#1B4D3E] to-[#133A2E] text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-xl">
           <div className="md:col-span-4 lg:col-span-3 flex justify-center md:justify-start">
-            <div className="w-48 sm:w-56 aspect-[4/5] rounded-md overflow-hidden border-2 border-[#CBE5DA]/40 shadow-lg bg-[#1B4237]">
+            <div className="w-48 sm:w-56 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#DCECE4]/40 shadow-lg bg-[#0F2D24]">
               <img
                 src="/images/clinic/doctors/dr-radu-opran.jpg"
                 alt={c.francePortraitAlt}
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-[50%_15%]"
               />
             </div>
           </div>
 
           <div className="md:col-span-8 lg:col-span-9 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#CBE5DA] flex items-center gap-2">
-              <Languages className="w-4 h-4 shrink-0" />
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#DCECE4] flex items-center gap-2">
+              <Languages className="w-4 h-4 shrink-0 text-[#C8B08E]" />
               <span>{c.franceEyebrow}</span>
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold">{c.franceTitle}</h2>
-            <div className="space-y-2.5 text-sm sm:text-base text-slate-200 leading-relaxed">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold">{c.franceTitle}</h2>
+            <div className="space-y-2.5 text-sm sm:text-base text-stone-200 leading-relaxed">
               {c.franceParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -645,7 +645,7 @@ export default async function InternationalPatientsPage({
             <div className="pt-2">
               <Link
                 href={localizedPath(loc, '/echipa')}
-                className="inline-flex items-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-white hover:bg-[#DCECE4] text-[#133A2E] text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-sm"
               >
                 <span>{c.franceCta}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -656,40 +656,39 @@ export default async function InternationalPatientsPage({
 
         {/* 4. Organizarea vizitelor succesive */}
         <section className="space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#2E6B5A] flex items-center gap-2.5">
-            <Clock className="w-6 h-6 text-[#4F8F77] shrink-0" />
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#182320] flex items-center gap-2.5">
+            <Clock className="w-6 h-6 text-[#3D7A66] shrink-0" />
             <span>{c.visitsTitle}</span>
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Estetica dentara si protetica */}
-            <div className="rounded-md border border-slate-200 bg-white overflow-hidden shadow-xs flex flex-col">
-              <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden">
+            <div className="rounded-2xl border border-stone-200/80 bg-white overflow-hidden shadow-2xs flex flex-col">
+              <div className="relative aspect-[16/9] bg-[#F3F5F2] overflow-hidden">
                 <img
                   src={c.aestheticVisit.image}
                   alt={c.aestheticVisit.imageAlt}
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute bottom-2.5 right-2.5 bg-slate-900/70 backdrop-blur-xs text-white text-[10px] font-medium px-2.5 py-0.5 rounded-sm">
-                  {c.illustrativeBadge}
-                </span>
               </div>
               <div className="p-6 space-y-4 flex-1 flex flex-col">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-[#2E6B5A]">{c.aestheticVisit.title}</h3>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-sm bg-[#F4F7F4] text-[#2E6B5A] border border-[#CBE5DA]">
+                    <h3 className="font-display text-lg font-semibold text-[#182320]">
+                      {c.aestheticVisit.title}
+                    </h3>
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#DCECE4]/70 text-[#133A2E]">
                       {c.aestheticVisit.duration}
                     </span>
                   </div>
-                  <p className="text-xs text-[#4F8F77] font-medium">{c.aestheticVisit.subtitle}</p>
+                  <p className="text-xs text-[#3D7A66] font-medium">{c.aestheticVisit.subtitle}</p>
                 </div>
 
                 <ol className="space-y-2.5 pt-1">
                   {c.aestheticVisit.steps.map((step, i) => (
-                    <li key={step} className="flex items-center gap-3 text-sm text-slate-700">
-                      <span className="w-6 h-6 rounded-full bg-[#2E6B5A] text-white text-xs font-semibold flex items-center justify-center shrink-0">
+                    <li key={step} className="flex items-center gap-3 text-sm text-stone-700">
+                      <span className="w-6 h-6 rounded-full bg-[#1B4D3E] text-white text-xs font-semibold flex items-center justify-center shrink-0">
                         {i + 1}
                       </span>
                       <span>{step}</span>
@@ -700,64 +699,63 @@ export default async function InternationalPatientsPage({
             </div>
 
             {/* Implantologie si reabilitare All-on-4 */}
-            <div className="rounded-md border border-slate-200 bg-white overflow-hidden shadow-xs flex flex-col">
-              <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden">
+            <div className="rounded-2xl border border-stone-200/80 bg-white overflow-hidden shadow-2xs flex flex-col">
+              <div className="relative aspect-[16/9] bg-[#F3F5F2] overflow-hidden">
                 <img
                   src={c.implantVisit.image}
                   alt={c.implantVisit.imageAlt}
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute bottom-2.5 right-2.5 bg-slate-900/70 backdrop-blur-xs text-white text-[10px] font-medium px-2.5 py-0.5 rounded-sm">
-                  {c.illustrativeBadge}
-                </span>
               </div>
               <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-lg font-semibold text-[#2E6B5A]">{c.implantVisit.title}</h3>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-sm bg-[#F4F7F4] text-[#2E6B5A] border border-[#CBE5DA]">
+                      <h3 className="font-display text-lg font-semibold text-[#182320]">
+                        {c.implantVisit.title}
+                      </h3>
+                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#DCECE4]/70 text-[#133A2E]">
                         {c.implantVisit.badge}
                       </span>
                     </div>
-                    <p className="text-xs text-[#4F8F77] font-medium">{c.implantVisit.subtitle}</p>
+                    <p className="text-xs text-[#3D7A66] font-medium">{c.implantVisit.subtitle}</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {c.implantVisit.phases.map((ph) => (
                       <div
                         key={ph.label}
-                        className="p-3.5 rounded-sm bg-[#F4F7F4] border border-slate-200 space-y-1"
+                        className="p-3.5 rounded-xl bg-[#F3F5F2] border border-stone-200/70 space-y-1"
                       >
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#2E6B5A]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]">
                           {ph.label}
                         </p>
-                        <p className="text-sm font-semibold text-[#4F8F77]">{ph.duration}</p>
-                        <p className="text-xs text-slate-600 leading-relaxed">{ph.detail}</p>
+                        <p className="text-sm font-semibold text-[#3D7A66]">{ph.duration}</p>
+                        <p className="text-xs text-stone-600 leading-relaxed">{ph.detail}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-500 pt-1">{c.implantVisit.validationNote}</p>
+                <p className="text-xs text-stone-500 pt-1">{c.implantVisit.validationNote}</p>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-md border border-amber-200 bg-amber-50/60 flex items-start gap-3">
+          <div className="p-5 rounded-2xl border border-amber-200/80 bg-amber-50/60 flex items-start gap-3">
             <Info className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{c.visitsDisclaimer}</p>
+            <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">{c.visitsDisclaimer}</p>
           </div>
         </section>
 
         {/* 5. Recuperarea si planificarea calatoriei de intoarcere */}
-        <section className="rounded-md border border-slate-200 bg-[#F4F7F4]/70 p-6 sm:p-8 space-y-4">
-          <h2 className="text-xl sm:text-2xl font-semibold text-[#2E6B5A] flex items-center gap-2.5">
-            <ShieldAlert className="w-6 h-6 text-[#4F8F77] shrink-0" />
+        <section className="rounded-2xl border border-stone-200/80 bg-[#F3F5F2] p-6 sm:p-8 space-y-4">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#182320] flex items-center gap-2.5">
+            <ShieldAlert className="w-6 h-6 text-[#3D7A66] shrink-0" />
             <span>{c.recoveryTitle}</span>
           </h2>
-          <div className="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl">
+          <div className="space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed max-w-4xl">
             {c.recoveryParagraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -767,16 +765,16 @@ export default async function InternationalPatientsPage({
         {/* 6. Planificati calatoria in Bucuresti */}
         <section className="space-y-6">
           <div className="space-y-2 max-w-4xl">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#2E6B5A] flex items-center gap-2.5">
-              <MapPin className="w-6 h-6 text-[#4F8F77] shrink-0" />
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#182320] flex items-center gap-2.5">
+              <MapPin className="w-6 h-6 text-[#3D7A66] shrink-0" />
               <span>{c.travelTitle}</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{c.travelIntro}</p>
+            <p className="text-sm sm:text-base text-stone-700 leading-relaxed">{c.travelIntro}</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-4 rounded-md overflow-hidden border border-slate-200 bg-white flex flex-col">
-              <div className="relative aspect-[4/3] bg-slate-100">
+            <div className="lg:col-span-4 rounded-2xl overflow-hidden border border-stone-200/80 bg-white flex flex-col shadow-2xs">
+              <div className="relative aspect-[4/3] bg-[#F3F5F2]">
                 <img
                   src="/images/clinic/gallery/calitate-2.jpg"
                   alt={c.clinicFacadeAlt}
@@ -784,8 +782,8 @@ export default async function InternationalPatientsPage({
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-4 text-xs text-slate-600 space-y-1">
-                <p className="font-semibold text-[#2E6B5A]">{CLINIC_CONTACT.address}</p>
+              <div className="p-5 text-xs text-stone-600 space-y-1">
+                <p className="font-semibold text-[#1B4D3E]">{CLINIC_CONTACT.address}</p>
                 <p>
                   {loc === 'ro'
                     ? 'Program clinică L–V: 09:00 – 20:00'
@@ -796,27 +794,27 @@ export default async function InternationalPatientsPage({
               </div>
             </div>
 
-            <div className="lg:col-span-4 p-6 rounded-md border border-slate-200 bg-white space-y-3">
-              <h3 className="text-base font-semibold text-[#2E6B5A] flex items-center gap-2">
-                <Plane className="w-5 h-5 text-[#4F8F77] shrink-0" />
+            <div className="lg:col-span-4 p-6 rounded-2xl border border-stone-200/80 bg-white space-y-3 shadow-2xs">
+              <h3 className="font-display text-base font-semibold text-[#182320] flex items-center gap-2">
+                <Plane className="w-5 h-5 text-[#3D7A66] shrink-0" />
                 <span>{c.airportTitle}</span>
               </h3>
-              <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+              <ul className="space-y-2.5 text-sm text-stone-700 leading-relaxed">
                 {c.airportBullets.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <TrainFront className="w-4 h-4 text-[#4F8F77] shrink-0 mt-1" />
+                    <TrainFront className="w-4 h-4 text-[#3D7A66] shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="lg:col-span-4 p-6 rounded-md border border-slate-200 bg-white space-y-3">
-              <h3 className="text-base font-semibold text-[#2E6B5A] flex items-center gap-2">
-                <Hotel className="w-5 h-5 text-[#4F8F77] shrink-0" />
+            <div className="lg:col-span-4 p-6 rounded-2xl border border-stone-200/80 bg-white space-y-3 shadow-2xs">
+              <h3 className="font-display text-base font-semibold text-[#182320] flex items-center gap-2">
+                <Hotel className="w-5 h-5 text-[#3D7A66] shrink-0" />
                 <span>{c.accommodationTitle}</span>
               </h3>
-              <div className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+              <div className="space-y-2.5 text-sm text-stone-700 leading-relaxed">
                 {c.accommodationParagraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -827,26 +825,26 @@ export default async function InternationalPatientsPage({
 
         {/* 7 & 8. Checklist inainte de calatorie + Documentatie & Rambursare */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <section className="lg:col-span-7 p-6 sm:p-8 rounded-md border border-[#2E6B5A]/30 bg-[#F4F7F4] space-y-5">
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#2E6B5A] flex items-center gap-2.5">
-              <CheckSquare className="w-6 h-6 text-[#4F8F77] shrink-0" />
+          <section className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-[#1B4D3E]/20 bg-[#F3F5F2] space-y-5">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#182320] flex items-center gap-2.5">
+              <CheckSquare className="w-6 h-6 text-[#3D7A66] shrink-0" />
               <span>{c.checklistTitle}</span>
             </h2>
-            <p className="text-sm text-slate-700 leading-relaxed">{c.checklistIntro}</p>
-            <ul className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <p className="text-sm text-stone-700 leading-relaxed">{c.checklistIntro}</p>
+            <ul className="space-y-2.5 text-sm text-stone-700 leading-relaxed">
               {c.checklistItems.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <span className="text-[#2E6B5A] font-bold">✓</span>
+                  <span className="text-[#1B4D3E] font-bold">✓</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-sm text-slate-700 flex flex-wrap items-center gap-1.5 pt-1">
-              <Phone className="w-4 h-4 text-[#2E6B5A] shrink-0" />
+            <p className="text-sm text-stone-700 flex flex-wrap items-center gap-1.5 pt-1">
+              <Phone className="w-4 h-4 text-[#1B4D3E] shrink-0" />
               <span>{c.checklistContactPrefix}</span>
               <a
                 href={`tel:${CLINIC_CONTACT.phoneHref}`}
-                className="font-semibold text-[#2E6B5A] hover:underline"
+                className="font-semibold text-[#1B4D3E] hover:underline"
               >
                 {CLINIC_CONTACT.phoneDisplay}
               </a>
@@ -856,7 +854,7 @@ export default async function InternationalPatientsPage({
               <a
                 href={c.downloadHref}
                 download
-                className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#1B4D3E] hover:bg-[#133A2E] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-xs"
               >
                 <Download className="w-4 h-4" />
                 <span>{c.downloadLabel}</span>
@@ -864,13 +862,13 @@ export default async function InternationalPatientsPage({
             </div>
           </section>
 
-          <section className="lg:col-span-5 p-6 sm:p-8 rounded-md border border-slate-200 bg-white space-y-4 flex flex-col justify-between">
+          <section className="lg:col-span-5 p-6 sm:p-8 rounded-2xl border border-stone-200/80 bg-white space-y-4 flex flex-col justify-between shadow-2xs">
             <div className="space-y-4">
-              <h2 className="text-xl font-semibold text-[#2E6B5A] flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5 text-[#4F8F77] shrink-0" />
+              <h2 className="font-display text-xl font-semibold text-[#182320] flex items-center gap-2">
+                <FileCheck2 className="w-5 h-5 text-[#3D7A66] shrink-0" />
                 <span>{c.reimbursementTitle}</span>
               </h2>
-              <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
+              <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
                 {c.reimbursementParagraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -880,11 +878,11 @@ export default async function InternationalPatientsPage({
         </div>
 
         {/* 9. Closing CTA Banner */}
-        <section className="bg-[#235446] text-white rounded-md p-8 sm:p-10 space-y-5">
+        <section className="bg-gradient-to-br from-[#1B4D3E] to-[#133A2E] text-white rounded-3xl p-8 sm:p-10 space-y-5 shadow-xl">
           <div className="space-y-2 max-w-3xl">
-            <h2 className="text-2xl sm:text-3xl font-semibold">{c.closingTitle}</h2>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold">{c.closingTitle}</h2>
             {c.closingParagraphs.map((p) => (
-              <p key={p} className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              <p key={p} className="text-sm sm:text-base text-stone-200 leading-relaxed">
                 {p}
               </p>
             ))}
@@ -893,7 +891,7 @@ export default async function InternationalPatientsPage({
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href={localizedPath(loc, '/programari')}
-              className="inline-flex items-center gap-2 bg-[#4F8F77] hover:bg-[#3E7762] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#DCECE4] text-[#133A2E] text-sm font-semibold px-6 py-3 rounded-full transition-colors shadow-sm"
             >
               <span>{c.closingCtaPrimary}</span>
               <ArrowRight className="w-4 h-4" />
@@ -901,7 +899,7 @@ export default async function InternationalPatientsPage({
             {SHOW_COST_CALCULATOR_LINKS && (
               <Link
                 href={localizedPath(loc, '/calculator-costuri')}
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-full transition-colors"
               >
                 <Calculator className="w-4 h-4" />
                 <span>{c.closingCtaSecondary}</span>
@@ -909,7 +907,7 @@ export default async function InternationalPatientsPage({
             )}
             <Link
               href={localizedPath(loc, '/contact')}
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-sm transition-colors"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-semibold px-5 py-3 rounded-full transition-colors"
             >
               <span>{c.closingCtaContact}</span>
             </Link>

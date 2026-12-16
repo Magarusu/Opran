@@ -35,50 +35,52 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
   const h = HEADINGS[locale as Locale]
 
   return (
-    <div className="bg-white py-12 sm:py-16">
+    <div className="bg-[#FAF9F6] py-12 sm:py-16">
       <div className="container max-w-4xl space-y-10">
         {/* Header Block */}
-        <div className="space-y-3 border-b border-slate-200 pb-8">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#003399]">
             PR București-Ilfov 2021–2027 • {PROJECT_EU_DATA.mysmis}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{h.title}</h1>
-          <p className="text-slate-600">{h.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#182320]">
+            {h.title}
+          </h1>
+          <p className="text-stone-600">{h.subtitle}</p>
         </div>
 
         {/* Mandatory Project Data Table (Fișa de cerințe privind identitatea vizuală, 16.11.2026, p. 3) */}
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-[#2E6B5A]">{h.tableTitle}</h2>
-          <div className="overflow-x-auto border border-slate-200 rounded-md">
+          <h2 className="font-display text-xl font-semibold text-[#182320]">{h.tableTitle}</h2>
+          <div className="overflow-x-auto border border-stone-200/90 rounded-2xl bg-white shadow-2xs">
             <table className="w-full text-sm text-left border-collapse">
               <tbody>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A] w-1/3">Numele proiectului</th>
-                  <td className="p-4 text-slate-800">„{PROJECT_EU_DATA.title}”</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E] w-1/3">Numele proiectului</th>
+                  <td className="p-4 text-stone-800">„{PROJECT_EU_DATA.title}”</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Beneficiar</th>
-                  <td className="p-4 text-slate-800 font-medium">{PROJECT_EU_DATA.beneficiary}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Beneficiar</th>
+                  <td className="p-4 text-stone-800 font-medium">{PROJECT_EU_DATA.beneficiary}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Codul proiectului</th>
-                  <td className="p-4 text-slate-800 font-semibold">{PROJECT_EU_DATA.mysmis}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Codul proiectului</th>
+                  <td className="p-4 text-stone-800 font-semibold">{PROJECT_EU_DATA.mysmis}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Program de finanțare</th>
-                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.program}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Program de finanțare</th>
+                  <td className="p-4 text-stone-800">{PROJECT_EU_DATA.program}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Locul de implementare</th>
-                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.location}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Locul de implementare</th>
+                  <td className="p-4 text-stone-800">{PROJECT_EU_DATA.location}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Data începerii și finalizării</th>
-                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.periodNote[locale as Locale]}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Data începerii și finalizării</th>
+                  <td className="p-4 text-stone-800">{PROJECT_EU_DATA.periodNote[locale as Locale]}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Obiectivele proiectului</th>
-                  <td className="p-4 text-slate-800 space-y-2">
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Obiectivele proiectului</th>
+                  <td className="p-4 text-stone-800 space-y-2">
                     <p>
                       <strong>Obiectivul general:</strong> {PROJECT_EU_DATA.generalObjective}
                     </p>
@@ -92,23 +94,23 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
                     </ul>
                   </td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Rezultatele preconizate</th>
-                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.expectedResults}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Rezultatele preconizate</th>
+                  <td className="p-4 text-stone-800">{PROJECT_EU_DATA.expectedResults}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Valoarea totală a proiectului</th>
-                  <td className="p-4 text-slate-800 font-semibold">{PROJECT_EU_DATA.totalValue}</td>
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Valoarea totală a proiectului</th>
+                  <td className="p-4 text-stone-800 font-semibold">{PROJECT_EU_DATA.totalValue}</td>
                 </tr>
-                <tr className="border-b border-slate-200">
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">
+                <tr className="border-b border-stone-200/80">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">
                     Cofinanțarea Uniunii Europene
                   </th>
-                  <td className="p-4 text-slate-800">{PROJECT_EU_DATA.euContribution}</td>
+                  <td className="p-4 text-stone-800">{PROJECT_EU_DATA.euContribution}</td>
                 </tr>
                 <tr>
-                  <th className="bg-[#F4F7F4] p-4 font-semibold text-[#2E6B5A]">Celelalte surse de finanțare</th>
-                  <td className="p-4 text-slate-800 space-y-1">
+                  <th className="bg-[#F3F5F2] p-4 font-semibold text-[#1B4D3E]">Celelalte surse de finanțare</th>
+                  <td className="p-4 text-stone-800 space-y-1">
                     <p>{PROJECT_EU_DATA.nationalContribution}</p>
                     <p>{PROJECT_EU_DATA.ownContribution}</p>
                   </td>
@@ -119,8 +121,8 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
         </section>
 
         {/* Mandatory Exact Institutional Links Paragraph (MIV p. 33 & Fisa pct. 6 lit. b) */}
-        <section className="bg-[#F4F7F4] border-l-4 border-[#003399] p-6 rounded-r-md space-y-4">
-          <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
+        <section className="bg-[#F3F5F2] border-l-4 border-[#003399] p-6 rounded-r-2xl space-y-4">
+          <p className="text-sm sm:text-base text-stone-800 leading-relaxed">
             Pentru informații detaliate despre Programul Regional București-Ilfov 2021-2027, vă
             invităm să vizitați{' '}
             <a
@@ -157,7 +159,7 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
               href={PROJECT_EU_DATA.pressReleaseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#2E6B5A] hover:text-[#4F8F77] underline underline-offset-4"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B4D3E] hover:text-[#3D7A66] underline underline-offset-4"
             >
               <FileText className="w-4 h-4" />
               <span>Comunicat de presă privind începerea implementării proiectului (10.10.2026)</span>
@@ -168,14 +170,14 @@ export default async function ProjectEuPage({ params }: { params: Promise<{ loca
 
         {/* Implementation Progress Feed */}
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-[#2E6B5A]">{h.updatesTitle}</h2>
-          <div className="border border-slate-200 rounded-md p-5 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <h2 className="font-display text-xl font-semibold text-[#182320]">{h.updatesTitle}</h2>
+          <div className="border border-stone-200/80 rounded-2xl bg-white p-6 flex items-start gap-3.5 shadow-2xs">
+            <CheckCircle2 className="w-5 h-5 text-[#1B4D3E] shrink-0 mt-0.5" />
             <div className="space-y-1 text-sm">
-              <p className="font-semibold text-[#2E6B5A]">
+              <p className="font-semibold text-[#182320]">
                 07.10.2026 — Semnarea Contractului de Finanțare & Lansarea Proiectului
               </p>
-              <p className="text-slate-600">
+              <p className="text-stone-600">
                 A fost publicat anunțul de începere a implementării proiectului MySMIS 339392 și au
                 fost demarate procedurile de modernizare tehnologică și internaționalizare.
               </p>

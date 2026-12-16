@@ -2,8 +2,10 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isValidLocale, LOCALES, type Locale } from '@/lib/i18n'
+import { MivHeaderBand } from '@/components/MivHeaderBand'
 import { ClinicHeader } from '@/components/ClinicHeader'
 import { ClinicFooter } from '@/components/ClinicFooter'
+import { MobileStickyBar } from '@/components/MobileStickyBar'
 import { CookieConsentBanner } from '@/components/CookieConsentBanner'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -96,10 +98,15 @@ export default async function LocaleLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900" data-locale={locale}>
+    <div
+      className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#182320] pb-[70px] sm:pb-0"
+      data-locale={locale}
+    >
+      <MivHeaderBand locale={locale as Locale} />
       <ClinicHeader locale={locale as Locale} />
       <main className="flex-1">{children}</main>
       <ClinicFooter locale={locale as Locale} />
+      <MobileStickyBar locale={locale as Locale} />
       <CookieConsentBanner locale={locale as Locale} />
     </div>
   )

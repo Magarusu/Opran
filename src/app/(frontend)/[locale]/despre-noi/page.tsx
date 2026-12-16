@@ -67,30 +67,32 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const c = COPY[loc]
 
   return (
-    <div className="bg-white py-14 sm:py-20">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
       <div className="container max-w-4xl space-y-10">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77]">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66]">
             {c.eyebrow}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
         </div>
 
-        <div className="space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
+        <div className="bg-white rounded-3xl border border-stone-200/80 p-7 sm:p-10 space-y-5 text-stone-700 leading-relaxed text-base sm:text-lg shadow-2xs">
           <p>{c.p1}</p>
           <p>{c.p2}</p>
           <p>{c.p3}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F4F7F4] p-6 sm:p-8 rounded-md border border-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F3F5F2] p-6 sm:p-8 rounded-3xl border border-stone-200/80">
           {c.points.map((pt, i) => (
-            <div key={pt} className="flex items-start gap-3">
-              <div className="w-7 h-7 rounded-full bg-[#2E6B5A] text-white flex items-center justify-center shrink-0 mt-0.5">
-                {i % 3 === 0 && <Award className="w-3.5 h-3.5" />}
-                {i % 3 === 1 && <Clock className="w-3.5 h-3.5" />}
-                {i % 3 === 2 && <ShieldCheck className="w-3.5 h-3.5" />}
+            <div key={pt} className="flex items-start gap-3.5 bg-white/80 rounded-2xl p-4 border border-stone-200/60">
+              <div className="w-8 h-8 rounded-full bg-[#1B4D3E] text-white flex items-center justify-center shrink-0 mt-0.5">
+                {i % 3 === 0 && <Award className="w-4 h-4" />}
+                {i % 3 === 1 && <Clock className="w-4 h-4" />}
+                {i % 3 === 2 && <ShieldCheck className="w-4 h-4" />}
               </div>
-              <p className="text-sm text-slate-800 leading-relaxed">{pt}</p>
+              <p className="text-sm text-stone-800 leading-relaxed">{pt}</p>
             </div>
           ))}
         </div>
@@ -98,7 +100,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div>
           <Link
             href={localizedPath(loc, '/programari')}
-            className="inline-flex items-center gap-2 bg-[#2E6B5A] hover:bg-[#235446] text-white text-sm font-semibold px-6 py-3 rounded-sm transition-colors"
+            className="inline-flex items-center gap-2 bg-[#1B4D3E] hover:bg-[#133A2E] text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-colors shadow-sm"
           >
             <span>{c.cta}</span>
             <ArrowRight className="w-4 h-4" />

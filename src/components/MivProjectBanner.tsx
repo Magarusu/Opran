@@ -66,14 +66,14 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
   const c = BANNER_COPY[locale]
 
   return (
-    <section className="py-12 bg-[#F4F7F4]" aria-label={c.title}>
+    <section className="py-12 lg:py-16 bg-[#F3F5F2]" aria-label={c.title}>
       <div className="container">
         <Link
           href={localizedPath(locale, '/proiect-ue')}
-          className="block rounded-md overflow-hidden border border-slate-300 bg-white shadow-md hover:shadow-xl transition-shadow group"
+          className="block rounded-2xl overflow-hidden border border-stone-200/90 bg-white shadow-sm hover:shadow-md transition-all group"
         >
           {/* Top White Band with 4 Official Logos */}
-          <div className="bg-white px-4 sm:px-8 py-3 border-b border-slate-200 flex items-center justify-between gap-3 sm:gap-6">
+          <div className="bg-white px-4 sm:px-8 py-3.5 border-b border-stone-200/80 flex items-center justify-between gap-3 sm:gap-6">
             <img
               src="/brand/miv/ue-cofinantat-horizontal.png"
               alt={c.altEu}
@@ -97,33 +97,35 @@ export const MivProjectBanner: React.FC<{ locale: Locale }> = ({ locale }) => {
           </div>
 
           {/* Center Visual Area */}
-          <div className="bg-gradient-to-r from-[#2E6B5A] via-[#3B7D69] to-[#2E6B5A] text-white px-6 sm:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="bg-gradient-to-r from-[#1B4D3E] via-[#235D4B] to-[#133A2E] text-white px-6 sm:px-10 py-8 sm:py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#CBE5DA] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#DCECE4] font-semibold">
                 {c.eyebrow}
               </p>
-              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{c.title}</h3>
-              <p className="text-sm text-slate-200 leading-relaxed">{c.subtitle}</p>
+              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight">
+                {c.title}
+              </h3>
+              <p className="text-sm text-stone-200 leading-relaxed">{c.subtitle}</p>
             </div>
-            <span className="inline-flex items-center gap-2 bg-white text-[#2E6B5A] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-sm group-hover:bg-[#CBE5DA] group-hover:text-[#235446] transition-colors shrink-0">
+            <span className="inline-flex items-center gap-2 bg-white text-[#1B4D3E] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full group-hover:bg-[#DCECE4] group-hover:text-[#133A2E] transition-colors shrink-0 shadow-xs">
               <span>{c.cta}</span>
               <ArrowRight className="w-4 h-4" />
             </span>
           </div>
 
           {/* Bottom Strip: Clinic Logo Left + Web Address Right (per MIV p. 36) */}
-          <div className="bg-white px-4 sm:px-8 py-2.5 flex items-center justify-between border-t border-slate-200">
-            <div className="flex items-center gap-2">
+          <div className="bg-white px-4 sm:px-8 py-3 flex items-center justify-between border-t border-stone-200/80">
+            <div className="flex items-center gap-2.5">
               <img
                 src="/brand/sigla-opran-color.svg"
                 alt={c.clinicName}
                 className="h-6 w-auto object-contain"
               />
-              <span className="text-xs font-semibold text-[#2E6B5A] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#1B4D3E] uppercase tracking-wider">
                 {c.clinicName}
               </span>
             </div>
-            <span className="text-xs sm:text-sm font-semibold text-[#2E6B5A]">www.opran.ro</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#1B4D3E]">www.opran.ro</span>
           </div>
         </Link>
       </div>

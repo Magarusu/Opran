@@ -71,21 +71,23 @@ export default async function VideoLibraryPage({
   const c = COPY[loc]
 
   return (
-    <div className="bg-white py-14 sm:py-20">
+    <div className="bg-[#FAF9F6] py-14 sm:py-20">
       <div className="container max-w-6xl space-y-10">
-        <div className="space-y-3 border-b border-slate-200 pb-8">
+        <div className="space-y-3 border-b border-stone-200/80 pb-8">
           <Link
             href={localizedPath(loc, '/tehnologie')}
-            className="inline-flex items-center text-xs font-semibold text-[#4F8F77] hover:text-[#2E6B5A] mb-2"
+            className="inline-flex items-center text-xs font-semibold text-[#3D7A66] hover:text-[#1B4D3E] mb-2"
           >
             {c.backLink}
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8F77] flex items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3D7A66] flex items-center gap-2">
             <Film className="w-3.5 h-3.5" />
             <span>{c.eyebrow}</span>
           </p>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A]">{c.title}</h1>
-          <p className="text-slate-600 max-w-3xl leading-relaxed">{c.subtitle}</p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#182320]">
+            {c.title}
+          </h1>
+          <p className="text-stone-600 max-w-3xl leading-relaxed">{c.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -94,7 +96,7 @@ export default async function VideoLibraryPage({
           ))}
         </div>
 
-        <p className="text-xs text-slate-500 border-t border-slate-200 pt-6">{c.notice}</p>
+        <p className="text-xs text-stone-500 border-t border-stone-200/80 pt-6">{c.notice}</p>
       </div>
     </div>
   )
