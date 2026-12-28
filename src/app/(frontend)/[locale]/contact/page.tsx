@@ -5,6 +5,7 @@ import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { CLINIC_CONTACT, FOOTER_LABELS } from '@/data/clinic-content'
 import { ContactForm } from '@/components/ContactForm'
+import { FacebookIcon, InstagramIcon } from '@/components/SocialIcons'
 import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { MapPin, Phone, Mail, Train, Bus, MessageCircle, Clock, Calendar } from 'lucide-react'
 
@@ -131,6 +132,28 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <Mail className="w-4 h-4 text-[#4F8F77] shrink-0" />
                 <a href={CLINIC_CONTACT.emailHref} className="text-[#2E6B5A]">
                   {CLINIC_CONTACT.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-4 pt-2">
+                <a
+                  href={CLINIC_CONTACT.facebookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] hover:text-[#4F8F77] transition-colors"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href={CLINIC_CONTACT.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2E6B5A] hover:text-[#4F8F77] transition-colors"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                  <span>Instagram</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5 pt-2">

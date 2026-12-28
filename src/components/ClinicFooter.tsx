@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { type Locale, localizedPath } from '@/lib/i18n'
 import { NAV_LABELS, FOOTER_LABELS, CLINIC_CONTACT, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { CookieSettingsButton } from '@/components/CookieSettingsButton'
+import { FacebookIcon, InstagramIcon } from '@/components/SocialIcons'
 import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
 
 const CLINIC_ALT: Record<Locale, string> = {
@@ -140,6 +141,28 @@ export const ClinicFooter: React.FC<{ locale: Locale }> = ({ locale }) => {
               <Mail className="w-4 h-4 text-[#CBE5DA] shrink-0" />
               <a href={CLINIC_CONTACT.emailHref} className="hover:text-white break-all">
                 {CLINIC_CONTACT.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-3 pt-2">
+              <a
+                href={CLINIC_CONTACT.facebookHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="inline-flex items-center gap-1.5 text-xs text-[#CBE5DA] hover:text-white transition-colors"
+              >
+                <FacebookIcon className="w-4 h-4" />
+                <span>Facebook</span>
+              </a>
+              <a
+                href={CLINIC_CONTACT.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="inline-flex items-center gap-1.5 text-xs text-[#CBE5DA] hover:text-white transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>Instagram</span>
               </a>
             </li>
           </ul>

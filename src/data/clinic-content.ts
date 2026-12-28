@@ -8,6 +8,8 @@ export const CLINIC_CONTACT = {
   phoneDisplay: '+40 721 842 904',
   phoneHref: 'tel:+40721842904',
   whatsappHref: 'https://wa.me/40721842904',
+  facebookHref: 'https://www.facebook.com/profile.php?id=61596761057703',
+  instagramHref: 'https://www.instagram.com/clinicaopran/',
   email: 'florina@opran.ro',
   emailHref: 'mailto:florina@opran.ro',
   address: 'Str. Știrbei Vodă nr. 94, et. 1, ap. 2, Sector 1, 010118 București',

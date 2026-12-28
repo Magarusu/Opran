@@ -8,6 +8,7 @@ import { NAV_LABELS, CLINIC_CONTACT, SHOW_COST_CALCULATOR_LINKS } from '@/data/c
 import { SPECIALTIES } from '@/data/specialties'
 import { TECHNOLOGIES } from '@/data/technologies'
 import { MivHeaderBand } from './MivHeaderBand'
+import { FacebookIcon, InstagramIcon } from './SocialIcons'
 import { Menu, X, Phone, Video, Calculator, MessageCircle, ChevronDown } from 'lucide-react'
 
 const HEADER_BRAND: Record<Locale, { alt: string; city: string; address: string }> = {
@@ -103,6 +104,27 @@ export const ClinicHeader: React.FC<{ locale: Locale }> = ({ locale }) => {
             </div>
 
             <div className="flex items-center gap-3">
+              <div className="hidden sm:flex items-center gap-2.5 text-slate-200">
+                <a
+                  href={CLINIC_CONTACT.facebookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="hover:text-[#CBE5DA] transition-colors"
+                >
+                  <FacebookIcon className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={CLINIC_CONTACT.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="hover:text-[#CBE5DA] transition-colors"
+                >
+                  <InstagramIcon className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <span className="hidden sm:inline text-white/25">|</span>
               {SHOW_COST_CALCULATOR_LINKS && (
                 <>
                   <Link
