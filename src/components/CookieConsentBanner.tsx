@@ -5,12 +5,7 @@ import Link from 'next/link'
 import { type Locale, localizedPath } from '@/lib/i18n'
 import { COOKIE_LABELS, FOOTER_LABELS } from '@/data/clinic-content'
 import { ShieldCheck } from 'lucide-react'
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { loadGtm, pushDataLayer } from '@/lib/gtm'
 
 function updateGtagConsent(analyticsGranted: boolean) {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
@@ -20,6 +15,14 @@ function updateGtagConsent(analyticsGranted: boolean) {
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     })
+  }
+  pushDataLayer({
+    event: 'consent_update',
+    consent_analytics: analyticsGranted ? 'granted' : 'denied',
+    consent_marketing: 'denied',
+  })
+  if (analyticsGranted) {
+    loadGtm()
   }
 }
 

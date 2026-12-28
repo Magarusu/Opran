@@ -9,6 +9,7 @@ import {
   type SpecialtyId,
 } from '@/data/clinic-content'
 import { Calendar, Video, Building2, CheckCircle2, ShieldCheck, Phone, MessageCircle } from 'lucide-react'
+import { isGtmLoaded, pushDataLayer } from '@/lib/gtm'
 
 const COPY: Record<
   Locale,
@@ -215,6 +216,13 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
       if (!res.ok || !data.ok) {
         setErrorMsg(data.error || c.errorMsg)
       } else {
+        if (isGtmLoaded()) {
+          pushDataLayer({
+            event: 'programare_trimisa',
+            form_name: mode === 'video' ? 'evaluare_initiala' : 'programare',
+            page_language: locale,
+          })
+        }
         setReferenceCode(data.referenceCode || 'OPR')
       }
     } catch {

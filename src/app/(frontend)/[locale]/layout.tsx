@@ -5,6 +5,7 @@ import { isValidLocale, LOCALES, type Locale } from '@/lib/i18n'
 import { ClinicHeader } from '@/components/ClinicHeader'
 import { ClinicFooter } from '@/components/ClinicFooter'
 import { CookieConsentBanner } from '@/components/CookieConsentBanner'
+import { GtmTracker } from '@/components/GtmTracker'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const LOCALE_META: Record<
@@ -92,6 +93,7 @@ export default async function LocaleLayout({
       <main className="flex-1">{children}</main>
       <ClinicFooter locale={locale as Locale} />
       <CookieConsentBanner locale={locale as Locale} />
+      <GtmTracker locale={locale as Locale} />
     </div>
   )
 }
