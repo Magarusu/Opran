@@ -265,7 +265,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [notes, setNotes] = useState('')
-  const [gdprConsent, setGdprConsent] = useState(true)
+  const [gdprConsent, setGdprConsent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [referenceCode, setReferenceCode] = useState('')
@@ -655,6 +655,7 @@ export const CostCalculatorWidget: React.FC<{ locale: Locale }> = ({ locale }) =
                 setReferenceCode('')
                 setErrorMsg('')
                 setShowRequestForm(false)
+                setGdprConsent(false)
               }}
               className="w-full inline-flex items-center justify-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 py-1.5"
             >

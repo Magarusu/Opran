@@ -10,6 +10,8 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
+import { isValidLocale, type Locale } from '@/lib/i18n'
+import { getServerSideURL } from '@/utilities/getURL'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
@@ -44,6 +46,7 @@ export async function generateStaticParams() {
 
 type Args = {
   params: Promise<{
+    locale?: string
     slug?: string
   }>
 }
@@ -86,14 +89,29 @@ export default async function Page({ params: paramsPromise }: Args) {
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = 'home' } = await paramsPromise
+  const { locale = 'ro', slug = 'home' } = await paramsPromise
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
   const page = await queryPageBySlug({
     slug: decodedSlug,
   })
+  const baseMeta = await generateMeta({ doc: page })
+  const baseUrl = getServerSideURL()
+  const normalizedPath = decodedSlug === 'home' ? '' : `/${decodedSlug}`
 
-  return generateMeta({ doc: page })
+  return {
+    ...baseMeta,
+    alternates: {
+      canonical: `${baseUrl}/${loc}${normalizedPath}`,
+      languages: {
+        ro: `${baseUrl}/ro${normalizedPath}`,
+        en: `${baseUrl}/en${normalizedPath}`,
+        fr: `${baseUrl}/fr${normalizedPath}`,
+        'x-default': `${baseUrl}/ro${normalizedPath}`,
+      },
+    },
+  }
 }
 
 const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {

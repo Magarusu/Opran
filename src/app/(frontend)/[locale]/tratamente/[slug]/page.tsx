@@ -8,7 +8,7 @@ import { TEAM_MEMBERS, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { getTechnologyBySlug } from '@/data/technologies'
 import { PROCEDURE_VIDEOS } from '@/data/videos'
 import { ProcedureVideoCard } from '@/components/ProcedureVideoCard'
-import { getServerSideURL } from '@/utilities/getURL'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import {
   ArrowRight,
   Calendar,
@@ -99,20 +99,13 @@ export async function generateMetadata({
   const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   const sp = getSpecialtyBySlug(slug)
   if (!sp) return {}
-  const baseUrl = getServerSideURL()
 
-  return {
-    title: `${sp.title[loc]} | Clinica Stomatologică Opran`,
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: `/tratamente/${sp.slug}`,
+    title: sp.title[loc],
     description: sp.metaDescription[loc],
-    alternates: {
-      canonical: `${baseUrl}/${loc}/tratamente/${sp.slug}`,
-      languages: {
-        ro: `${baseUrl}/ro/tratamente/${sp.slug}`,
-        en: `${baseUrl}/en/tratamente/${sp.slug}`,
-        fr: `${baseUrl}/fr/tratamente/${sp.slug}`,
-      },
-    },
-  }
+  })
 }
 
 export default async function SpecialtyDetailPage({

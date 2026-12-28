@@ -1,9 +1,11 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { BookOpen, ArrowRight } from 'lucide-react'
 
 const BLOG_COPY: Record<
@@ -127,6 +129,22 @@ const BLOG_COPY: Record<
       },
     ],
   },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const c = BLOG_COPY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/blog',
+    title: c.title,
+    description: c.subtitle,
+  })
 }
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {

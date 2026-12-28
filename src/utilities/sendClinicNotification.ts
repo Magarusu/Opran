@@ -1,5 +1,5 @@
 export interface ClinicNotificationPayload {
-  type: 'booking_request' | 'quote_request'
+  type: 'booking_request' | 'quote_request' | 'contact_message'
   referenceCode: string
   subject: string
   summaryLines: string[]

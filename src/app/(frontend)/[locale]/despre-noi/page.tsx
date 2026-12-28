@@ -1,7 +1,9 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { Award, ShieldCheck, Clock, ArrowRight } from 'lucide-react'
 
 const COPY: Record<
@@ -58,6 +60,22 @@ const COPY: Record<
     ],
     cta: 'Prendre rendez-vous',
   },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const c = COPY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/despre-noi',
+    title: c.title,
+    description: c.p1,
+  })
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

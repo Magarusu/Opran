@@ -6,6 +6,7 @@ import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { SPECIALTIES } from '@/data/specialties'
 import { SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { SpecialtyCard } from '@/components/SpecialtyCard'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { ArrowRight } from 'lucide-react'
 
 const COPY: Record<
@@ -86,10 +87,12 @@ export async function generateMetadata({
   const { locale } = await params
   const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   const c = COPY[loc]
-  return {
-    title: `${c.title} | Clinica Stomatologică Opran`,
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/tratamente',
+    title: c.title,
     description: c.subtitle,
-  }
+  })
 }
 
 export default async function TreatmentsHubPage({

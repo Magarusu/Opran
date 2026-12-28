@@ -52,21 +52,12 @@ export async function generateMetadata({
   return {
     title: meta.title,
     description: meta.description,
-    alternates: {
-      canonical: `${baseUrl}/${loc}`,
-      languages: {
-        ro: `${baseUrl}/ro`,
-        en: `${baseUrl}/en`,
-        fr: `${baseUrl}/fr`,
-      },
-    },
     openGraph: {
       type: 'website',
       locale: meta.ogLocale,
       siteName: meta.siteName,
       title: meta.title,
       description: meta.description,
-      url: `${baseUrl}/${loc}`,
       images: [
         {
           url: `${baseUrl}/images/clinic/opran-og.jpg`,

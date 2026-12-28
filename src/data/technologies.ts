@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/i18n'
 
-export type ProcurementStatus = 'operational' | 'in_procurement'
+export type ProcurementStatus = 'operational' | 'in_procurement' | 'mixed'
 
 export interface TechnologyItem {
   slug: string
@@ -14,6 +14,8 @@ export interface TechnologyItem {
   whatItIs: Record<Locale, string>
   patientBenefits: Record<Locale, string[]>
   clinicalApplications: Record<Locale, string[]>
+  activeEquipment?: Record<Locale, string>
+  projectEquipment?: Record<Locale, string>
   procurementNote?: Record<Locale, string>
 }
 
@@ -21,14 +23,17 @@ export const PROCUREMENT_BADGE: Record<Locale, Record<ProcurementStatus, string>
   ro: {
     operational: 'Dotare activă în clinică',
     in_procurement: 'În curs de achiziție prin proiect',
+    mixed: 'Dotare activă + achiziție prin proiect',
   },
   en: {
     operational: 'Active in clinic',
     in_procurement: 'Under procurement via EU project',
+    mixed: 'Active equipment + EU project procurement',
   },
   fr: {
     operational: 'Équipement actif en clinique',
     in_procurement: 'En cours d’acquisition via le projet UE',
+    mixed: 'Équipement actif + acquisition projet UE',
   },
 }
 
@@ -113,10 +118,20 @@ export const TECHNOLOGIES: TechnologyItem[] = [
   },
   {
     slug: 'microscop-dentar-endodontie',
-    procurementStatus: 'operational',
+    procurementStatus: 'mixed',
     imageSrc: '/images/videos/endodontie-microscop-step2.png',
     isIllustrativeImage: true,
     relatedSpecialtySlugs: ['endodontie', 'protetica-dentara'],
+    activeEquipment: {
+      ro: 'Motor endodontic & sistem gutapercă la cald',
+      en: 'Endodontic motor & warm gutta-percha system',
+      fr: 'Moteur endodontique & gutta-percha à chaud',
+    },
+    projectEquipment: {
+      ro: 'Microscop dentar & echipamente endo suplimentare (MySMIS 339392)',
+      en: 'Dental microscope & additional endo units (MySMIS 339392)',
+      fr: 'Microscope dentaire & unités endo supplémentaires (MySMIS 339392)',
+    },
     title: {
       ro: 'Endodonție de precizie: motor endodontic, gutapercă la cald și microscop dentar',
       en: 'Precision Endodontics: Endodontic Motor, Warm Gutta-Percha & Dental Microscope',
@@ -311,10 +326,20 @@ export const TECHNOLOGIES: TechnologyItem[] = [
   },
   {
     slug: 'diagnostic-digital',
-    procurementStatus: 'operational',
+    procurementStatus: 'mixed',
     imageSrc: '/images/clinic/gallery/radiologie-1.jpg',
     isIllustrativeImage: false,
     relatedSpecialtySlugs: ['implantologie', 'endodontie', 'chirurgie-orala', 'ortodontie'],
+    activeEquipment: {
+      ro: 'Radiologie digitală în clinică',
+      en: 'In-clinic digital radiology',
+      fr: 'Radiologie numérique en clinique',
+    },
+    projectEquipment: {
+      ro: 'Imagistică intraorală cu senzori & cameră intraorală cu monitor (MySMIS 339392)',
+      en: 'Intraoral imaging sensors & chairside camera with monitor (MySMIS 339392)',
+      fr: 'Capteurs d’imagerie intra-orale & caméra avec écran (MySMIS 339392)',
+    },
     title: {
       ro: 'Diagnostic digital: radiologie, imagistică intraorală și cameră cu monitor',
       en: 'Digital Diagnostics: Radiology, Intraoral Imaging & Chairside Camera',
@@ -570,10 +595,20 @@ export const TECHNOLOGIES: TechnologyItem[] = [
   },
   {
     slug: 'sterilizare',
-    procurementStatus: 'operational',
+    procurementStatus: 'mixed',
     imageSrc: '/images/clinic/gallery/calitate-1.jpg',
     isIllustrativeImage: false,
     relatedSpecialtySlugs: ['chirurgie-orala', 'implantologie', 'endodontie', 'profilaxie', 'pedodontie'],
+    activeEquipment: {
+      ro: 'Protocol activ de sterilizare & autoclav existent',
+      en: 'Active sterilization workflow & existing autoclave',
+      fr: 'Protocole actif de stérilisation & autoclave existant',
+    },
+    projectEquipment: {
+      ro: 'Autoclav nou & baie cu ultrasunete (MySMIS 339392)',
+      en: 'New autoclave & ultrasonic bath (MySMIS 339392)',
+      fr: 'Nouvel autoclave & bain ultrasonore (MySMIS 339392)',
+    },
     title: {
       ro: 'Sterilizare: autoclav, baie cu ultrasunete și sigilarea instrumentarului',
       en: 'Sterilization: Autoclave, Ultrasonic Bath & Instrument Sealing',

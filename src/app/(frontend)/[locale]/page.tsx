@@ -1,7 +1,9 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import {
   FEATURED_PROCEDURES,
   TEAM_MEMBERS,
@@ -86,7 +88,7 @@ const HOME_COPY: Record<
     pillars: [
       {
         title: '3 Cabinete Funcționale',
-        text: 'Echipă multidisciplinară de 8 medici cu consultații în română și engleză.',
+        text: 'Echipă multidisciplinară de 8 medici cu consultații în română, engleză și franceză.',
       },
       {
         title: 'Estetică & Implantologie',
@@ -108,7 +110,8 @@ const HOME_COPY: Record<
     techStripCta: 'Explorează secțiunea Tehnologie',
     videoLibraryCta: 'Bibliotecă video (6 ghiduri)',
     teamTitle: 'Echipa Medicală (8 Medici)',
-    teamSub: 'Consultații în română și engleză (plus franceză și spaniolă cu Dr. Radu-Eremia Opran).',
+    teamSub:
+      'Consultații în română și engleză (plus franceză și spaniolă cu Dr. Radu-Eremia Opran și Dr. Anca Mindrican).',
     teamCta: 'Vezi toți cei 8 medici',
     founderEyebrow: 'TRADIȚIE DIN ANUL 2000 • ROMÂNIA & FRANȚA',
     founderTitle: 'Dr. Radu-Eremia Opran — Practică clinică în România și Franța',
@@ -163,7 +166,7 @@ const HOME_COPY: Record<
     pillars: [
       {
         title: '3 Treatment Suites',
-        text: 'Multidisciplinary team of 8 doctors consulting in English and Romanian.',
+        text: 'Multidisciplinary team of 8 doctors consulting in English, Romanian, and French.',
       },
       {
         title: 'Aesthetics & Implants',
@@ -185,7 +188,8 @@ const HOME_COPY: Record<
     techStripCta: 'Explore Technology Section',
     videoLibraryCta: 'Video Library (6 guides)',
     teamTitle: 'Multidisciplinary Team (8 Doctors)',
-    teamSub: 'All 8 doctors consult in English and Romanian (plus French & Spanish with Dr. Radu-Eremia Opran).',
+    teamSub:
+      'All 8 doctors consult in English and Romanian (plus French & Spanish with Dr. Radu-Eremia Opran and Dr. Anca Mindrican).',
     teamCta: 'View all 8 doctors',
     founderEyebrow: 'ESTABLISHED IN 2000 • ROMANIA & FRANCE',
     founderTitle: 'Dr. Radu-Eremia Opran — Clinical Practice in Romania & France',
@@ -240,7 +244,7 @@ const HOME_COPY: Record<
     pillars: [
       {
         title: '3 Salles de Soins',
-        text: 'Équipe pluridisciplinaire de 8 médecins (consultations en roumain et anglais).',
+        text: 'Équipe pluridisciplinaire de 8 médecins (consultations en roumain, anglais et français).',
       },
       {
         title: 'Esthétique & Implants',
@@ -262,7 +266,8 @@ const HOME_COPY: Record<
     techStripCta: 'Découvrir nos technologies',
     videoLibraryCta: 'Vidéothèque (6 guides)',
     teamTitle: 'Équipe Pluridisciplinaire (8 Médecins)',
-    teamSub: 'Consultations en roumain et anglais — et directement en français avec le Dr Radu-Eremia Opran.',
+    teamSub:
+      'Consultations en roumain et anglais — et directement en français et espagnol avec le Dr Radu-Eremia Opran et le Dr Anca Mindrican.',
     teamCta: 'Voir les 8 praticiens',
     founderEyebrow: 'FONDÉE EN 2000 • ROUMANIE & FRANCE',
     founderTitle: 'Dr Radu-Eremia Opran — Pratique clinique en Roumanie et en France',
@@ -299,6 +304,39 @@ const HOME_COPY: Record<
     mapOpenLabel: 'Ouvrir dans Google Maps →',
     mapTitle: 'Carte de la Clinique Dentaire Opran — 94 rue Știrbei Vodă, Bucarest',
   },
+}
+
+const HOME_META: Record<Locale, { fullTitle: string; description: string }> = {
+  ro: {
+    fullTitle: 'Clinica Stomatologică Opran | București — Est. 2000',
+    description:
+      'Estetică dentară, implantologie, radiologie și laborator dentar propriu în centrul Bucureștiului. Echipă multidisciplinară de 8 medici. Proiect cofinanțat UE MySMIS 339392.',
+  },
+  en: {
+    fullTitle: 'Opran Dental Clinic | Bucharest — Est. 2000',
+    description:
+      'Aesthetic dentistry, dental implants, digital imaging, and in-house dental laboratory in central Bucharest. Multidisciplinary team of 8 doctors.',
+  },
+  fr: {
+    fullTitle: 'Clinique Dentaire Opran | Bucarest — Est. 2000',
+    description:
+      'Esthétique dentaire, implantologie, imagerie numérique et laboratoire dentaire intégré au cœur de Bucarest. Équipe pluridisciplinaire de 8 médecins.',
+  },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '',
+    fullTitle: HOME_META[loc].fullTitle,
+    description: HOME_META[loc].description,
+  })
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

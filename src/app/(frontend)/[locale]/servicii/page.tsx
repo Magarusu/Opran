@@ -1,7 +1,9 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { SPECIALTIES } from '@/data/specialties'
 import { SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
 import { SpecialtyCard } from '@/components/SpecialtyCard'
@@ -57,6 +59,22 @@ const COPY: Record<
     videoBadge: 'Guide vidéo inclus',
     illustrativeBadge: 'Illustratif',
   },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const c = COPY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/servicii',
+    title: c.title,
+    description: c.subtitle,
+  })
 }
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {

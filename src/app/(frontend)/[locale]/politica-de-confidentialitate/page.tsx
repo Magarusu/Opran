@@ -1,7 +1,25 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { PRIVACY_POLICY } from '@/data/legal'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const doc = PRIVACY_POLICY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/politica-de-confidentialitate',
+    title: doc.title,
+    description: doc.intro,
+  })
+}
 
 export default async function PrivacyPolicyPage({
   params,

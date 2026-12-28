@@ -12,6 +12,7 @@ import {
 } from '@/data/technologies'
 import { getSpecialtyBySlug } from '@/data/specialties'
 import { SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { ArrowLeft, ArrowRight, CheckCircle2, Calendar, ShieldCheck, Info } from 'lucide-react'
 
 const UI_COPY: Record<
@@ -70,10 +71,12 @@ export async function generateMetadata({
   const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   const tech = getTechnologyBySlug(slug)
   if (!tech) return {}
-  return {
-    title: `${tech.title[loc]} | Clinica Stomatologică Opran`,
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: `/tehnologie/${tech.slug}`,
+    title: tech.title[loc],
     description: tech.summary[loc],
-  }
+  })
 }
 
 export default async function TechnologyDetailPage({
@@ -88,6 +91,7 @@ export default async function TechnologyDetailPage({
   if (!tech) notFound()
 
   const ui = UI_COPY[loc]
+  const isMixed = tech.procurementStatus === 'mixed'
   const badge = PROCUREMENT_BADGE[loc][tech.procurementStatus]
   const isProcurement = tech.procurementStatus === 'in_procurement'
 
@@ -105,16 +109,35 @@ export default async function TechnologyDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-slate-200 pb-10">
           <div className="lg:col-span-7 space-y-4">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-semibold ${
-                isProcurement
-                  ? 'bg-amber-50 text-amber-900 border border-amber-300'
-                  : 'bg-[#F4F7F4] text-[#2E6B5A] border border-[#CBE5DA]'
-              }`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{badge}</span>
-            </span>
+            {isMixed && tech.activeEquipment && tech.projectEquipment ? (
+              <div className="space-y-2 rounded-md border border-slate-200 bg-[#F8FAF9] p-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 text-xs">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-semibold bg-[#F4F7F4] text-[#2E6B5A] border border-[#CBE5DA] shrink-0 w-fit">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>{PROCUREMENT_BADGE[loc].operational}</span>
+                  </span>
+                  <span className="text-slate-700">{tech.activeEquipment[loc]}</span>
+                </div>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 text-xs pt-2 border-t border-slate-200/80">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm font-semibold bg-amber-50 text-amber-900 border border-amber-300 shrink-0 w-fit">
+                    <Info className="w-3.5 h-3.5" />
+                    <span>{PROCUREMENT_BADGE[loc].in_procurement}</span>
+                  </span>
+                  <span className="text-amber-950/90">{tech.projectEquipment[loc]}</span>
+                </div>
+              </div>
+            ) : (
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-semibold ${
+                  isProcurement
+                    ? 'bg-amber-50 text-amber-900 border border-amber-300'
+                    : 'bg-[#F4F7F4] text-[#2E6B5A] border border-[#CBE5DA]'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>{badge}</span>
+              </span>
+            )}
             <h1 className="text-3xl sm:text-4xl font-semibold text-[#2E6B5A] leading-tight">
               {tech.title[loc]}
             </h1>

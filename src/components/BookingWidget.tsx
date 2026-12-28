@@ -154,7 +154,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [notes, setNotes] = useState('')
-  const [gdpr, setGdpr] = useState(true)
+  const [gdpr, setGdpr] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [referenceCode, setReferenceCode] = useState('')
@@ -252,6 +252,7 @@ export const BookingWidget: React.FC<{ locale: Locale }> = ({ locale }) => {
           onClick={() => {
             setReferenceCode('')
             setErrorMsg('')
+            setGdpr(false)
           }}
           className="px-5 py-2.5 bg-[#2E6B5A] text-white text-sm font-semibold rounded-sm hover:bg-[#235446]"
         >

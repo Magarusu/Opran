@@ -722,7 +722,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: 'Dr. Tudor Dogărescu',
     initials: 'TD',
-    photo: null,
+    photo: '/images/clinic/doctors/dr-tudor-dogarescu.jpg',
     hasCv: false,
     serviceIds: ['endodontics'],
     role: {
@@ -1336,31 +1336,77 @@ export const DEMO_TESTIMONIALS = [
 ]
 
 export const PROJECT_EU_DATA = {
-  title: 'Modernizare tehnologică Clinica Stomatologică Opran',
+  title: {
+    ro: '„Modernizare tehnologică Clinica Stomatologică Opran”',
+    en: '“Technological Modernization of Opran Dental Clinic” (official title: „Modernizare tehnologică Clinica Stomatologică Opran”)',
+    fr: '« Modernisation technologique de la Clinique Dentaire Opran » (titre officiel : « Modernizare tehnologică Clinica Stomatologică Opran »)',
+  } as Record<Locale, string>,
   beneficiary: 'CLINICA STOMATOLOGICA OPRAN S.R.L.',
   mysmis: 'MySMIS 339392',
-  program: 'Programul Regional București-Ilfov 2021–2027 (Prioritatea 1, Obiectiv specific RSO1.3, Acțiunea 1.8, apel PR BI P1/1.8/1/2024)',
-  location: 'Municipiul București, Sector 1, Str. Știrbei Vodă nr. 94, et. 1, ap. 2',
+  program: {
+    ro: 'Programul Regional București-Ilfov 2021–2027 (Prioritatea 1, Obiectiv specific RSO1.3, Acțiunea 1.8, apel PR BI P1/1.8/1/2024)',
+    en: 'Bucharest-Ilfov Regional Programme 2021–2027 (Priority 1, Specific Objective RSO1.3, Action 1.8, Call PR BI P1/1.8/1/2024)',
+    fr: 'Programme Régional Bucarest-Ilfov 2021–2027 (Priorité 1, Objectif spécifique RSO1.3, Action 1.8, Appel PR BI P1/1.8/1/2024)',
+  } as Record<Locale, string>,
+  location: {
+    ro: 'Municipiul București, Sector 1, Str. Știrbei Vodă nr. 94, et. 1, ap. 2',
+    en: 'Bucharest, Sector 1, 94 Știrbei Vodă St., 1st Floor, Suite 2, Romania',
+    fr: 'Bucarest, Secteur 1, 94 rue Știrbei Vodă, 1er étage, Appt. 2, Roumanie',
+  } as Record<Locale, string>,
   period: '01.10.2026 – 30.09.2027',
   periodNote: {
     ro: '01.10.2026 – 30.09.2027 (Contract de finanțare semnat la 07.10.2026)',
     en: '01.10.2026 – 30.09.2027 (Grant agreement signed on 07.10.2026)',
     fr: '01.10.2026 – 30.09.2027 (Contrat de financement signé le 07.10.2026)',
-  },
-  totalValue: '1.433.499,77 lei',
+  } as Record<Locale, string>,
+  totalValue: {
+    ro: '1.433.499,77 lei',
+    en: '1,433,499.77 RON (lei)',
+    fr: '1 433 499,77 RON (lei)',
+  } as Record<Locale, string>,
   eligibleValue: '1.424.811,72 lei',
-  euContribution: '455.935,06 lei – valoarea eligibilă nerambursabilă din partea Uniunii Europene (Fondul European de Dezvoltare Regională)',
-  nationalContribution: '683.902,59 lei – valoarea eligibilă nerambursabilă din buget de stat',
-  ownContribution: '284.974,07 lei – contribuția proprie a Beneficiarului la cheltuielile eligibile; 8.688,05 lei – cheltuieli neeligibile suportate de Beneficiar',
-  generalObjective:
-    'Creșterea competitivității și sustenabilității CLINICA STOMATOLOGICĂ OPRAN S.R.L. prin modernizarea infrastructurii medicale, achiziția de echipamente de ultimă generație, adoptarea unor soluții sustenabile și eficiente energetic și dezvoltarea vizibilității clinicii pe piețele internaționale.',
-  specificObjectives: [
-    'Modernizarea și extinderea capacității tehnologice prin achiziția de echipamente stomatologice de ultimă generație;',
-    'Tranziția către un model de funcționare mai sustenabil și eficient energetic, cu consum redus de resurse;',
-    'Internaționalizarea clinicii prin certificarea sistemului de management al calității ISO 9001, dezvoltarea prezenței digitale și promovarea pe piețele externe.',
-  ],
-  expectedResults:
-    'Achiziția și integrarea în activitatea clinicii a 26 de echipamente și dotări stomatologice moderne, grupate în 25 de poziții de investiție (două unituri dentare, autoclav, compresor, fiziodispenser, aparat de piezochirurgie, sisteme de aspirație, aparat de imagistică intraorală cu senzori, două scanere intraorale, echipamente pentru endodonție, cameră intraorală cu monitor, sistem de obturare gutapercă, microscop, micromotor, baie cu ultrasunete, lupe, lămpi de fotopolimerizare, laser dentar și sistem de iluminat LED).',
+  euContribution: {
+    ro: '455.935,06 lei – valoarea eligibilă nerambursabilă din partea Uniunii Europene (Fondul European de Dezvoltare Regională)',
+    en: '455,935.06 RON – non-reimbursable eligible funding from the European Union (European Regional Development Fund – ERDF)',
+    fr: '455 935,06 RON – financement éligible non remboursable de l’Union européenne (Fonds européen de développement régional – FEDER)',
+  } as Record<Locale, string>,
+  nationalContribution: {
+    ro: '683.902,59 lei – valoarea eligibilă nerambursabilă din buget de stat',
+    en: '683,902.59 RON – non-reimbursable eligible funding from the Romanian State Budget',
+    fr: '683 902,59 RON – financement éligible non remboursable issu du budget national roumain',
+  } as Record<Locale, string>,
+  ownContribution: {
+    ro: '284.974,07 lei – contribuția proprie a Beneficiarului la cheltuielile eligibile; 8.688,05 lei – cheltuieli neeligibile suportate de Beneficiar',
+    en: '284,974.07 RON – Beneficiary’s own co-financing for eligible expenses; 8,688.05 RON – non-eligible expenses covered by the Beneficiary',
+    fr: '284 974,07 RON – contribution propre du Bénéficiaire aux dépenses éligibles ; 8 688,05 RON – dépenses non éligibles prises en charge par le Bénéficiaire',
+  } as Record<Locale, string>,
+  generalObjective: {
+    ro: 'Creșterea competitivității și sustenabilității CLINICA STOMATOLOGICĂ OPRAN S.R.L. prin modernizarea infrastructurii medicale, achiziția de echipamente de ultimă generație, adoptarea unor soluții sustenabile și eficiente energetic și dezvoltarea vizibilității clinicii pe piețele internaționale.',
+    en: 'Increasing the competitiveness and sustainability of CLINICA STOMATOLOGICĂ OPRAN S.R.L. by modernizing medical infrastructure, acquiring next-generation dental equipment, adopting sustainable and energy-efficient solutions, and expanding the clinic’s visibility on international markets.',
+    fr: 'Accroître la compétitivité et la durabilité de CLINICA STOMATOLOGICĂ OPRAN S.R.L. grâce à la modernisation de l’infrastructure médicale, l’acquisition d’équipements dentaires de dernière génération, l’adoption de solutions durables et économes en énergie, ainsi que le développement de la visibilité internationale de la clinique.',
+  } as Record<Locale, string>,
+  specificObjectives: {
+    ro: [
+      'Modernizarea și extinderea capacității tehnologice prin achiziția de echipamente stomatologice de ultimă generație;',
+      'Tranziția către un model de funcționare mai sustenabil și eficient energetic, cu consum redus de resurse;',
+      'Internaționalizarea clinicii prin certificarea sistemului de management al calității ISO 9001, dezvoltarea prezenței digitale și promovarea pe piețele externe.',
+    ],
+    en: [
+      'Modernizing and expanding technological capacity through the acquisition of next-generation dental equipment;',
+      'Transitioning toward a more sustainable and energy-efficient operating model with reduced resource consumption;',
+      'Internationalizing the clinic through ISO 9001 quality management system certification, digital presence development, and promotion in external markets.',
+    ],
+    fr: [
+      'Moderniser et étendre la capacité technologique par l’acquisition d’équipements dentaires de dernière génération ;',
+      'Opérer la transition vers un modèle de fonctionnement plus durable et économe en énergie, à consommation réduite de ressources ;',
+      'Internationaliser la clinique grâce à la certification du système de management de la qualité ISO 9001, au développement de sa présence numérique et à sa promotion sur les marchés étrangers.',
+    ],
+  } as Record<Locale, string[]>,
+  expectedResults: {
+    ro: 'Achiziția și integrarea în activitatea clinicii a 26 de echipamente și dotări stomatologice moderne, grupate în 25 de poziții de investiție (două unituri dentare, autoclav, compresor, fiziodispenser, aparat de piezochirurgie, sisteme de aspirație, aparat de imagistică intraorală cu senzori, două scanere intraorale, echipamente pentru endodonție, cameră intraorală cu monitor, sistem de obturare gutapercă, microscop, micromotor, baie cu ultrasunete, lupe, lămpi de fotopolimerizare, laser dentar și sistem de iluminat LED).',
+    en: 'Acquisition and integration into clinical operations of 26 modern dental devices and assets grouped into 25 investment items (two dental units, autoclave, compressor, physiodispenser, piezosurgery unit, suction systems, intraoral imaging unit with digital sensors, two intraoral scanners, endodontic equipment, intraoral camera with monitor, warm gutta-percha obturation system, operating microscope, micromotor, ultrasonic bath, magnification loupes, curing lights, dental laser, and LED lighting system).',
+    fr: 'Acquisition et intégration dans l’activité clinique de 26 équipements et matériels dentaires modernes regroupés en 25 postes d’investissement (deux fauteuils dentaires, autoclave, compresseur, physiodispenser, appareil de piézochirurgie, systèmes d’aspiration, appareil d’imagerie intra-orale à capteurs, deux scanners intra-oraux, équipements d’endodontie, caméra intra-orale avec moniteur, système d’obturation à la gutta-percha, microscope, micromoteur, bain ultrasonore, loupes, lampes à photopolymériser, laser dentaire et système d’éclairage LED).',
+  } as Record<Locale, string>,
   pressReleaseUrl:
     'https://comunicate-proiecte.ro/comunicate-presa/clinica-stomatologica-opran-srl-release-339392',
 }

@@ -1,9 +1,27 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { COOKIE_POLICY } from '@/data/legal'
 import { CookieSettingsButton } from '@/components/CookieSettingsButton'
 import { FOOTER_LABELS } from '@/data/clinic-content'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const doc = COOKIE_POLICY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/politica-de-cookies',
+    title: doc.title,
+    description: doc.intro,
+  })
+}
 
 export default async function CookiePolicyPage({
   params,

@@ -1,8 +1,10 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { TARIFF_CATALOG, SHOW_TARIFF_EUR, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { Calculator, Info } from 'lucide-react'
 
 const COPY: Record<
@@ -60,6 +62,22 @@ const COPY: Record<
     colEur: 'Équivalent (~EUR)',
     cta: 'Ouvrir le simulateur de coût',
   },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const c = COPY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/tarife',
+    title: c.title,
+    description: c.subtitle,
+  })
 }
 
 export default async function TariffsPage({ params }: { params: Promise<{ locale: string }> }) {

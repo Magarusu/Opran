@@ -9,6 +9,7 @@ import {
   ILLUSTRATIVE_IMAGE_CAPTION,
 } from '@/data/technologies'
 import { PROCEDURE_VIDEOS } from '@/data/videos'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { ArrowRight, Cpu, Film, Info, ShieldCheck } from 'lucide-react'
 
 const HUB_COPY: Record<
@@ -81,10 +82,12 @@ export async function generateMetadata({
   const { locale } = await params
   const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   const c = HUB_COPY[loc]
-  return {
-    title: `${c.title} | Clinica Stomatologică Opran`,
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/tehnologie',
+    title: c.title,
     description: c.subtitle,
-  }
+  })
 }
 
 export default async function TechnologyHubPage({
@@ -130,8 +133,9 @@ export default async function TechnologyHubPage({
         {/* 9 Technology Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {TECHNOLOGIES.map((tech) => {
-            const badgeText = PROCUREMENT_BADGE[loc][tech.procurementStatus]
+            const isMixed = tech.procurementStatus === 'mixed'
             const isProcurement = tech.procurementStatus === 'in_procurement'
+            const badgeText = PROCUREMENT_BADGE[loc][tech.procurementStatus]
 
             return (
               <article
@@ -144,16 +148,29 @@ export default async function TechnologyHubPage({
                     alt={tech.title[loc]}
                     className="w-full h-full object-cover"
                   />
-                  <span
-                    className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-[11px] font-semibold shadow-xs ${
-                      isProcurement
-                        ? 'bg-amber-50/95 text-amber-900 border border-amber-300'
-                        : 'bg-[#235446]/90 text-[#CBE5DA]'
-                    }`}
-                  >
-                    <ShieldCheck className="w-3 h-3" />
-                    <span>{badgeText}</span>
-                  </span>
+                  {isMixed ? (
+                    <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[10px] font-semibold shadow-xs bg-[#235446]/90 text-[#CBE5DA]">
+                        <ShieldCheck className="w-3 h-3 shrink-0" />
+                        <span>{PROCUREMENT_BADGE[loc].operational}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[10px] font-semibold shadow-xs bg-amber-50/95 text-amber-900 border border-amber-300">
+                        <Info className="w-3 h-3 shrink-0" />
+                        <span>{PROCUREMENT_BADGE[loc].in_procurement}</span>
+                      </span>
+                    </div>
+                  ) : (
+                    <span
+                      className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-[11px] font-semibold shadow-xs ${
+                        isProcurement
+                          ? 'bg-amber-50/95 text-amber-900 border border-amber-300'
+                          : 'bg-[#235446]/90 text-[#CBE5DA]'
+                      }`}
+                    >
+                      <ShieldCheck className="w-3 h-3" />
+                      <span>{badgeText}</span>
+                    </span>
+                  )}
                   {tech.isIllustrativeImage && (
                     <span className="absolute bottom-2 right-2 bg-slate-900/75 text-white text-[10px] font-medium px-2 py-0.5 rounded-sm">
                       {loc === 'ro' ? 'Ilustrativ' : loc === 'en' ? 'Illustrative' : 'Illustratif'}
@@ -162,10 +179,28 @@ export default async function TechnologyHubPage({
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <h2 className="text-lg font-semibold text-[#2E6B5A] leading-snug">
                       {tech.title[loc]}
                     </h2>
+                    {isMixed && tech.activeEquipment && tech.projectEquipment && (
+                      <div className="space-y-1.5 rounded-sm border border-slate-200 bg-[#F8FAF9] p-3 text-[11px]">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="inline-flex items-center gap-1 font-semibold text-[#2E6B5A]">
+                            <ShieldCheck className="w-3 h-3 shrink-0" />
+                            <span>{PROCUREMENT_BADGE[loc].operational}:</span>
+                          </span>
+                          <span className="text-slate-700 pl-4">{tech.activeEquipment[loc]}</span>
+                        </div>
+                        <div className="flex flex-col gap-0.5 pt-1 border-t border-slate-200/80">
+                          <span className="inline-flex items-center gap-1 font-semibold text-amber-900">
+                            <Info className="w-3 h-3 shrink-0" />
+                            <span>{PROCUREMENT_BADGE[loc].in_procurement}:</span>
+                          </span>
+                          <span className="text-amber-950/90 pl-4">{tech.projectEquipment[loc]}</span>
+                        </div>
+                      </div>
+                    )}
                     <p className="text-sm text-slate-600 leading-relaxed">{tech.summary[loc]}</p>
                   </div>
 

@@ -1,7 +1,9 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import { isValidLocale, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { GALLERY_ITEMS } from '@/data/clinic-content'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 
 const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }> = {
   ro: {
@@ -22,6 +24,22 @@ const COPY: Record<Locale, { eyebrow: string; title: string; subtitle: string }>
     subtitle:
       'Découvrez notre clinique située Str. Știrbei Vodă 94 à Bucarest : 3 salles de soins, radiologie et laboratoire intégré.',
   },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const loc: Locale = isValidLocale(locale) ? locale : 'ro'
+  const c = COPY[loc]
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/galerie',
+    title: c.title,
+    description: c.subtitle,
+  })
 }
 
 export default async function GalleryPage({ params }: { params: Promise<{ locale: string }> }) {

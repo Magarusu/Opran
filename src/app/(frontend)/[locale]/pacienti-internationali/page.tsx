@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
 import { CLINIC_CONTACT, SHOW_COST_CALCULATOR_LINKS } from '@/data/clinic-content'
-import { getServerSideURL } from '@/utilities/getURL'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import {
   ArrowRight,
   Building2,
@@ -516,20 +516,13 @@ export async function generateMetadata({
   const { locale } = await params
   const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   const c = COPY[loc]
-  const baseUrl = getServerSideURL()
 
-  return {
-    title: c.metaTitle,
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/pacienti-internationali',
+    fullTitle: c.metaTitle,
     description: c.metaDescription,
-    alternates: {
-      canonical: `${baseUrl}/${loc}/pacienti-internationali`,
-      languages: {
-        ro: `${baseUrl}/ro/pacienti-internationali`,
-        en: `${baseUrl}/en/pacienti-internationali`,
-        fr: `${baseUrl}/fr/pacienti-internationali`,
-      },
-    },
-  }
+  })
 }
 
 export default async function InternationalPatientsPage({

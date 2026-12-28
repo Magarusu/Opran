@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { isValidLocale, localizedPath, type Locale } from '@/lib/i18n'
 import { PROCEDURE_VIDEOS } from '@/data/videos'
 import { ProcedureVideoCard } from '@/components/ProcedureVideoCard'
+import { buildLocalePageMetadata } from '@/utilities/localeMetadata'
 import { Film } from 'lucide-react'
 
 const COPY: Record<
@@ -54,10 +55,12 @@ export async function generateMetadata({
   const { locale } = await params
   const loc: Locale = isValidLocale(locale) ? locale : 'ro'
   const c = COPY[loc]
-  return {
-    title: `${c.title} | Clinica Stomatologică Opran`,
+  return buildLocalePageMetadata({
+    locale: loc,
+    path: '/tehnologie/biblioteca-video',
+    title: c.title,
     description: c.subtitle,
-  }
+  })
 }
 
 export default async function VideoLibraryPage({

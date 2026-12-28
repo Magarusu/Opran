@@ -11,6 +11,7 @@ import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { BookingRequests } from './collections/BookingRequests'
 import { QuoteRequests } from './collections/QuoteRequests'
+import { ContactMessages } from './collections/ContactMessages'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
@@ -64,7 +65,7 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users, BookingRequests, QuoteRequests],
+  collections: [Pages, Posts, Media, Categories, Users, BookingRequests, QuoteRequests, ContactMessages],
   localization: {
     locales: [
       { label: 'Română', code: 'ro' },
