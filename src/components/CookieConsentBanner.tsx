@@ -7,21 +7,21 @@ import { COOKIE_LABELS, FOOTER_LABELS } from '@/data/clinic-content'
 import { ShieldCheck } from 'lucide-react'
 import { loadGtm, pushDataLayer } from '@/lib/gtm'
 
-function updateGtagConsent(analyticsGranted: boolean) {
+function updateGtagConsent(analyticsGranted: boolean, marketingGranted: boolean) {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('consent', 'update', {
       analytics_storage: analyticsGranted ? 'granted' : 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
+      ad_storage: marketingGranted ? 'granted' : 'denied',
+      ad_user_data: marketingGranted ? 'granted' : 'denied',
+      ad_personalization: marketingGranted ? 'granted' : 'denied',
     })
   }
   pushDataLayer({
     event: 'consent_update',
     consent_analytics: analyticsGranted ? 'granted' : 'denied',
-    consent_marketing: 'denied',
+    consent_marketing: marketingGranted ? 'granted' : 'denied',
   })
-  if (analyticsGranted) {
+  if (analyticsGranted || marketingGranted) {
     loadGtm()
   }
 }
@@ -44,7 +44,7 @@ export const CookieConsentBanner: React.FC<{ locale: Locale }> = ({ locale }) =>
         setVisible(true)
       } else {
         const parsed = JSON.parse(saved)
-        updateGtagConsent(Boolean(parsed?.analytics))
+        updateGtagConsent(Boolean(parsed?.analytics), Boolean(parsed?.marketing))
       }
     } catch {
       setVisible(true)
@@ -55,20 +55,21 @@ export const CookieConsentBanner: React.FC<{ locale: Locale }> = ({ locale }) =>
     return () => window.removeEventListener('opran:open-cookie-settings', onOpenSettings)
   }, [])
 
-  const handleChoice = (analyticsGranted: boolean) => {
+  const handleChoice = (granted: boolean) => {
     try {
       localStorage.setItem(
         'opran_gdpr_consent_v2',
         JSON.stringify({
           necessary: true,
-          analytics: analyticsGranted,
+          analytics: granted,
+          marketing: granted,
           timestamp: new Date().toISOString(),
         }),
       )
     } catch {
       // ignore storage errors in private browsing
     }
-    updateGtagConsent(analyticsGranted)
+    updateGtagConsent(granted, granted)
     setVisible(false)
   }
 
